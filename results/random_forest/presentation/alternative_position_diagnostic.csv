@@ -1,0 +1,14 @@
+actual_position,support,players_with_alternatives,exact_primary,errors,first_alternative_available_on_error,second_alternative_available_on_error,third_alternative_available_on_error,first_alternative_match,second_alternative_match,third_alternative_match,exact_or_listed_alternative
+CAM,817,687,390,427,370,153,0,208,33,0,631
+CB,2485,669,2304,181,148,41,0,110,13,0,2427
+CDM,1130,1012,656,474,417,79,0,283,28,0,967
+CM,1606,1232,1291,315,252,55,0,173,13,0,1477
+GK,1544,0,1544,0,0,0,0,0,0,0,1544
+LB,1032,561,865,167,137,28,0,75,13,0,953
+LM,823,823,300,523,523,427,138,201,66,1,568
+LW,290,290,9,281,281,194,59,92,66,21,188
+RB,1089,635,898,191,144,41,0,68,10,0,976
+RM,762,762,162,600,600,480,157,225,57,4,448
+RW,303,303,10,293,293,215,63,56,57,17,140
+ST,1855,606,1746,109,91,31,0,30,5,0,1781
+ALL,13736,7580,10175,3561,3256,1744,417,1521,361,43,12100
