@@ -1,19 +1,18 @@
-"""RBF-kernel support vector machine for the 12 FC 25 positions.
+"""Tune the RBF support vector machine on the five development folds and score the holdout.
 
-Run from the project folder after installing requirements-svm.txt:
-    .venv/Scripts/python.exe -m models.svm
-        Five-fold cross-validation over a C x gamma grid. Saves results/svm_cv.json
-        and figures/svm_grid.png.
-    .venv/Scripts/python.exe -m models.svm --test --C <value> --gamma <value>
+Run from the project root after installing requirements-svm.txt:
+    .venv/Scripts/python.exe -m models.svm.tuning
+        Five-fold cross-validation over a C x gamma grid. Saves comparison.json and
+        grid.png in results/svm/tuning/.
+    .venv/Scripts/python.exe -m models.svm.tuning --test --C <value> --gamma <value>
         Fits on all development players and scores the held-out test set once.
-        Run only after the settings are fixed. Saves results/svm_test.json.
+        Run only after the settings are fixed. Saves results/svm/held_out/metrics.json.
 
 The inputs are standardized inside the pipeline, so scikit-learn's default gamma
 ("scale") is about 1/35 = 0.029 here; the grid brackets that value.
 """
 
 import argparse
-import json
 import statistics
 import time
 
@@ -22,11 +21,9 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-from sklearn.pipeline import Pipeline
-from sklearn.svm import SVC
 
 from evaluation import evaluate_predictions
-from models.preprocessing import make_preprocessor
+from models.svm.classifier import MODEL_NAME, RESULTS_DIR, make_model, save
 from project_data import POSITION_LABELS, load_development, load_fold, load_test
 from scripts.create_splits import DEVELOPMENT_FOLDS
 from scripts.prepare_data import PROJECT
@@ -36,26 +33,11 @@ from scripts.prepare_data import PROJECT
 # gamma = 0.003, so the grid was extended by one step in both directions.
 C_VALUES = (0.1, 1, 10, 100, 1000)
 GAMMA_VALUES = (0.001, 0.003, 0.01, 0.03, 0.1, 0.3)
-RESULTS_DIR = PROJECT / "results"
-FIGURES_DIR = PROJECT / "figures"
-MODEL_NAME = "RBF support vector machine"
-
-
-def make_model(c, gamma):
-    # scikit-learn trains one binary SVM per pair of positions and combines their votes.
-    classifier = SVC(kernel="rbf", C=c, gamma=gamma, class_weight="balanced", cache_size=1000)
-    return Pipeline([("preprocess", make_preprocessor()), ("classifier", classifier)])
+TUNING_DIR = RESULTS_DIR / "tuning"
 
 
 def summarize(values):
     return {"mean": statistics.mean(values), "std": statistics.stdev(values)}
-
-
-def save(name, payload):
-    RESULTS_DIR.mkdir(exist_ok=True)
-    path = RESULTS_DIR / name
-    path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8", newline="\n")
-    print(f"Saved {path.relative_to(PROJECT)}")
 
 
 def plot_grid(results, best):
@@ -74,8 +56,8 @@ def plot_grid(results, best):
                     fontweight="bold" if is_best else "normal")
     fig.colorbar(image, ax=ax, label="macro-F1")
     fig.tight_layout()
-    FIGURES_DIR.mkdir(exist_ok=True)
-    path = FIGURES_DIR / "svm_grid.png"
+    TUNING_DIR.mkdir(parents=True, exist_ok=True)
+    path = TUNING_DIR / "grid.png"
     fig.savefig(path, dpi=150)
     plt.close(fig)
     print(f"Saved {path.relative_to(PROJECT)} (best cell in bold)")
@@ -131,7 +113,7 @@ def run_cross_validation():
     for label, s in sorted(per_class.items(), key=lambda item: -item[1]["f1-score"]):
         print(f"  {label:<4}{'':30}{s['precision']:.3f}   {s['recall']:.3f}  {s['f1-score']:.3f}")
 
-    save("svm_cv.json", {
+    save("tuning", "comparison.json", {
         "model": MODEL_NAME,
         "class_weight": "balanced",
         "selection_metric": "mean macro-F1 over the five development folds",
@@ -156,7 +138,7 @@ def run_test(c, gamma):
     scores = evaluate_predictions(test.y, model.predict(test.X))
     print(f"Test with C = {c:g}, gamma = {gamma:g}: macro-F1 {scores['macro_f1']:.3f}, "
           f"accuracy {scores['accuracy']:.3f}")
-    save("svm_test.json", {"model": MODEL_NAME, "C": c, "gamma": gamma, **scores})
+    save("held_out", "metrics.json", {"model": MODEL_NAME, "C": c, "gamma": gamma, **scores})
 
 
 def main():
