@@ -1,43 +1,30 @@
-"""Multinomial logistic regression for the 12 FC 25 positions.
+"""Tune multinomial logistic regression on the five development folds and score the holdout.
 
-Run from the project folder:
-    .venv/Scripts/python.exe -m models.logistic_regression
-        Five-fold cross-validation over C. Saves results/logistic_regression_cv.json.
-    .venv/Scripts/python.exe -m models.logistic_regression --class-weight none
-        The same search without class weights. Saves results/logistic_regression_unweighted_cv.json.
-    .venv/Scripts/python.exe -m models.logistic_regression --test --C <value>
+Run from the project root:
+    .venv/Scripts/python.exe -m models.logistic_regression.tuning
+        Five-fold cross-validation over C. Saves results/logistic_regression/tuning/comparison.json.
+    .venv/Scripts/python.exe -m models.logistic_regression.tuning --class-weight none
+        The same search without class weights. Saves tuning/comparison_unweighted.json.
+    .venv/Scripts/python.exe -m models.logistic_regression.tuning --test --C <value>
         Fits on all development players and scores the held-out test set once.
-        Run only after the settings are fixed. Saves results/logistic_regression_test.json.
+        Run only after the settings are fixed. Saves results/logistic_regression/held_out/metrics.json.
 """
 
 import argparse
-import json
 import statistics
 
-from sklearn.linear_model import LogisticRegression
-from sklearn.pipeline import Pipeline
-
 from evaluation import evaluate_predictions
-from models.preprocessing import make_preprocessor
+from models.logistic_regression.classifier import MODEL_NAME, make_model, save
 from project_data import POSITION_LABELS, load_development, load_fold, load_test
 from scripts.create_splits import DEVELOPMENT_FOLDS
-from scripts.prepare_data import PROJECT
 
 
 C_VALUES = (0.01, 0.1, 1, 10, 100)
-RESULTS_DIR = PROJECT / "results"
-MODEL_NAME = "multinomial logistic regression"
-# Command-line choice -> scikit-learn class_weight value and result file prefix.
+# Command-line choice -> scikit-learn class_weight value and result file suffix.
 CLASS_WEIGHTS = {
-    "balanced": ("balanced", "logistic_regression"),
-    "none": (None, "logistic_regression_unweighted"),
+    "balanced": ("balanced", ""),
+    "none": (None, "_unweighted"),
 }
-
-
-def make_model(c, class_weight):
-    # With the lbfgs solver, a multiclass target is fitted as one softmax model.
-    classifier = LogisticRegression(C=c, class_weight=class_weight, max_iter=5000, random_state=42)
-    return Pipeline([("preprocess", make_preprocessor()), ("classifier", classifier)])
 
 
 def summarize(values):
@@ -53,15 +40,8 @@ def cross_validate(c, class_weight):
     return scores
 
 
-def save(name, payload):
-    RESULTS_DIR.mkdir(exist_ok=True)
-    path = RESULTS_DIR / name
-    path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8", newline="\n")
-    print(f"Saved {path.relative_to(PROJECT)}")
-
-
 def run_cross_validation(weight_choice):
-    class_weight, prefix = CLASS_WEIGHTS[weight_choice]
+    class_weight, suffix = CLASS_WEIGHTS[weight_choice]
     results = []
     fold_scores = {}
     print(f"class_weight = {weight_choice}")
@@ -102,7 +82,7 @@ def run_cross_validation(weight_choice):
     for label, s in sorted(per_class.items(), key=lambda item: -item[1]["f1-score"]):
         print(f"  {label:<4}{'':30}{s['precision']:.3f}   {s['recall']:.3f}  {s['f1-score']:.3f}")
 
-    save(f"{prefix}_cv.json", {
+    save("tuning", f"comparison{suffix}.json", {
         "model": MODEL_NAME,
         "class_weight": weight_choice,
         "selection_metric": "mean macro-F1 over the five development folds",
@@ -119,14 +99,15 @@ def run_cross_validation(weight_choice):
 
 
 def run_test(c, weight_choice):
-    class_weight, prefix = CLASS_WEIGHTS[weight_choice]
+    class_weight, suffix = CLASS_WEIGHTS[weight_choice]
     development = load_development()
     test = load_test()
     model = make_model(c, class_weight).fit(development.X, development.y)
     scores = evaluate_predictions(test.y, model.predict(test.X))
     print(f"Test with C = {c:g}, class_weight = {weight_choice}: "
           f"macro-F1 {scores['macro_f1']:.3f}, accuracy {scores['accuracy']:.3f}")
-    save(f"{prefix}_test.json", {"model": MODEL_NAME, "class_weight": weight_choice, "C": c, **scores})
+    save("held_out", f"metrics{suffix}.json",
+         {"model": MODEL_NAME, "class_weight": weight_choice, "C": c, **scores})
 
 
 def main():

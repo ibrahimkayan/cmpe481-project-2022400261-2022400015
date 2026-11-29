@@ -1,14 +1,14 @@
 """Coefficients of the multinomial logistic regression, averaged over the five folds.
 
-Run from the project folder after models.logistic_regression, with the plotting
+Run from the project root after models.logistic_regression.tuning, with the plotting
 dependencies from requirements-logistic-regression.txt installed:
-    .venv/Scripts/python.exe -m models.logistic_regression_coefficients
+    .venv/Scripts/python.exe -m models.logistic_regression.report
 
-Uses the best C from results/logistic_regression_cv.json with balanced class weights.
-The inputs are standardized, so a coefficient is the change in a position's log-odds
-score for one standard deviation of that input, and coefficients are comparable
-across inputs. Saves results/logistic_regression_coefficients.json and
-figures/logistic_regression_coefficients.png.
+Uses the best C from results/logistic_regression/tuning/comparison.json with balanced
+class weights. The inputs are standardized, so a coefficient is the change in a
+position's log-odds score for one standard deviation of that input, and coefficients
+are comparable across inputs. Saves coefficients.json and coefficients.png in
+results/logistic_regression/coefficients/.
 """
 
 import json
@@ -20,13 +20,13 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from models.logistic_regression import RESULTS_DIR, make_model, save
+from models.logistic_regression.classifier import MODEL_NAME, RESULTS_DIR, make_model, save
 from project_data import load_fold
 from scripts.create_splits import DEVELOPMENT_FOLDS
 from scripts.prepare_data import PROJECT
 
 
-FIGURES_DIR = PROJECT / "figures"
+COEFFICIENTS_DIR = RESULTS_DIR / "coefficients"
 TOP_COUNT = 5
 # Rows go from the goal outward; columns follow the input groups in the README.
 POSITION_ORDER = ("GK", "CB", "LB", "RB", "CDM", "CM", "CAM", "LM", "RM", "LW", "RW", "ST")
@@ -102,15 +102,15 @@ def plot_heatmap(summary, c):
                  "standardized inputs)", fontsize=12)
     fig.colorbar(image, ax=ax, fraction=0.025, pad=0.01, label="coefficient (log-odds per 1 SD)")
     fig.tight_layout()
-    FIGURES_DIR.mkdir(exist_ok=True)
-    path = FIGURES_DIR / "logistic_regression_coefficients.png"
+    COEFFICIENTS_DIR.mkdir(parents=True, exist_ok=True)
+    path = COEFFICIENTS_DIR / "coefficients.png"
     fig.savefig(path, dpi=150)
     plt.close(fig)
     print(f"Saved {path.relative_to(PROJECT)}")
 
 
 def main():
-    cv = json.loads((RESULTS_DIR / "logistic_regression_cv.json").read_text(encoding="utf-8"))
+    cv = json.loads((RESULTS_DIR / "tuning" / "comparison.json").read_text(encoding="utf-8"))
     c = cv["best_C"]
     summary = summarize(fold_coefficients(c))
 
@@ -127,8 +127,8 @@ def main():
     unstable = sum(not v["same_sign_in_all_folds"] for p in summary.values() for v in p.values())
     print(f"\n{unstable} of {len(POSITION_ORDER) * len(FEATURE_ORDER)} coefficients change sign between folds.")
 
-    save("logistic_regression_coefficients.json", {
-        "model": "multinomial logistic regression",
+    save("coefficients", "coefficients.json", {
+        "model": MODEL_NAME,
         "C": c,
         "class_weight": "balanced",
         "note": "Coefficients on standardized inputs, mean and std over the five development folds. "
