@@ -1,0 +1,30 @@
+# CMPE 481 progress presentation study guide
+
+This branch brings the shared FC 25 setup and İbrahim's two completed methods into one checkout. Start with the [findings and explanations](findings.md), then use the source links below to answer questions or choose figures. The comparison can be extended when Sami's results are ready.
+
+## Shared setup and exploratory analysis
+
+| Open | What it contains |
+| --- | --- |
+| [Project README](../../README.md) | Dataset source, 35 inputs, 12 position labels, split and reproduction commands |
+| [Dataset audit](../../Dataset/FIFA25/nyagami_source_and_audit.json) and [preparation script](../../scripts/prepare_data.py) | Raw snapshot fingerprint, feature allowlist and how the modeling table is built |
+| [Player assignments](../../Dataset/splits.csv), [data loader](../../project_data.py) and [shared metrics](../../evaluation.py) | Exact 15% holdout and five development folds, feature and label loading, and scoring |
+| [EDA notebook](../../notebooks/random_forest_eda.ipynb), [class counts](../../results/random_forest/eda/class_balance.png) and [similar position skills](../../results/random_forest/eda/nearby_position_skills.png) | How we examined class imbalance and overlapping positions |
+
+## Model evidence
+
+| Material | Random Forest | XGBoost |
+| --- | --- | --- |
+| Training implementation | [Model code](../../models/random_forest.py) | [Model code](../../models/xgboost_classifier.py) |
+| Final settings, selection and error analysis | [Final development report](../../results/random_forest/final_search/README.md) | [Final development report](../../results/xgboost/final_search/README.md) |
+| Tuning history | [Search curve](../../results/random_forest/final_search/search_progress.png) · [All 41 trials](../../results/random_forest/final_search/comparison.csv) | [Search curve](../../results/xgboost/final_search/search_progress.png) · [All 41 trials](../../results/xgboost/final_search/comparison.csv) |
+| Per-position results | [Confusion matrix](../../results/random_forest/final_search/validation_confusion_matrix.png) · [Class metrics](../../results/random_forest/final_search/per_class_metrics.csv) | [Confusion matrix](../../results/xgboost/final_search/validation_confusion_matrix.png) · [Class metrics](../../results/xgboost/final_search/per_class_metrics.csv) |
+| Alternative positions | [Diagnostic counts](../../results/random_forest/final_search/alternative_position_diagnostic.csv) | [Diagnostic counts](../../results/xgboost/final_search/alternative_position_diagnostic.csv) |
+| Feature importance | [Chart](../../results/random_forest/final_search/feature_importance.png) · [Analysis](../../results/random_forest/final_search/feature_importance.md) | [Chart](../../results/xgboost/final_search/feature_importance.png) · [Analysis](../../results/xgboost/final_search/feature_importance.md) |
+| Source branch and commit | [model/random-forest · dc32e00](https://github.com/ibrahimkayan/cmpe481-project-2022400261-2022400015/tree/dc32e00c76577eca74f8db88edbf6afd736ff2c6) | [model/xgboost · 3a7a4ec](https://github.com/ibrahimkayan/cmpe481-project-2022400261-2022400015/tree/3a7a4ec069a7f428b5e0ab7ee1766a2e7c08871e) |
+
+## Comparison for the presentation
+
+Use [comparison.csv](comparison.csv) for the slide table and the [paired fold report](../../results/xgboost/final_search/head_to_head.md) for the comparison behind it. The CSV records the selected configurations, development scores, fold variability and source commits. Add one row per additional method after checking that its reported means use the same shared folds and inputs.
+
+The results here are from cross-validation on 13,736 development players. The shared 2,425-player holdout is reserved for the coordinated final evaluation.

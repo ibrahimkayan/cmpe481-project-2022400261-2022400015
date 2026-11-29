@@ -1,0 +1,690 @@
+{
+  "model": "xgboost",
+  "archive_size": 17,
+  "anchor": "balanced_shallow_slow",
+  "selection_rule": "highest mean validation macro-F1; earliest trial wins an exact tie",
+  "batch_size": 8,
+  "minimum_two_batch_gain": 0.003,
+  "total_trial_cap": 50,
+  "reserve_seed": 481,
+  "provenance": {
+    "shared_split_sha256": "cc9d232fce174cbd6bb6eaf40ddf0a667df21694945215fb8258cbdda7e5a926",
+    "prepared_data_sha256": "d136551b96007941f18fc8254e4df41d153b9ebe4ade102d8f341aa6a59c8282",
+    "initial_comparison_sha256": "12aa707e6acde381ea87ed4c37661eb9a6f24a6d9d971b84d69d5213598da69c",
+    "initial_predictions_sha256": "8ce5b3b8ee5ceec16550983d989d86201ffd5765f4818deea8631c0eb0a2d29b",
+    "search_plan_sha256": "db482a9d2ef5c14a6e98c9316d4cf468aee088d2787c016e008b8e7b200e88a1",
+    "numpy_version": "2.5.5",
+    "pandas_version": "3.1.1",
+    "scikit_learn_version": "1.9.1",
+    "xgboost_version": "3.4.1",
+    "archive_sha256": "28d05b3ab086ea80f700be214eff61d91a6305de77763bf4414b819d01b1183c",
+    "archive_predictions_sha256": "5dec52d27ac03cba91518973101b5daac1e52c074d077a1d9aced19ec1bf4bbf"
+  },
+  "candidates": [
+    {
+      "configuration": "followup_01",
+      "stage": "followup",
+      "batch": 1,
+      "description": "200 boosting rounds",
+      "parameters": {
+        "n_estimators": 200,
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "objective": "multi:softprob",
+        "tree_method": "hist",
+        "device": "cpu",
+        "random_state": 42,
+        "n_jobs": 4,
+        "subsample": 0.85,
+        "colsample_bytree": 0.8
+      },
+      "training_sample_weights": "balanced"
+    },
+    {
+      "configuration": "followup_02",
+      "stage": "followup",
+      "batch": 1,
+      "description": "400 boosting rounds",
+      "parameters": {
+        "n_estimators": 400,
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "objective": "multi:softprob",
+        "tree_method": "hist",
+        "device": "cpu",
+        "random_state": 42,
+        "n_jobs": 4,
+        "subsample": 0.85,
+        "colsample_bytree": 0.8
+      },
+      "training_sample_weights": "balanced"
+    },
+    {
+      "configuration": "followup_03",
+      "stage": "followup",
+      "batch": 1,
+      "description": "Depth 3",
+      "parameters": {
+        "n_estimators": 300,
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "objective": "multi:softprob",
+        "tree_method": "hist",
+        "device": "cpu",
+        "random_state": 42,
+        "n_jobs": 4,
+        "subsample": 0.85,
+        "colsample_bytree": 0.8
+      },
+      "training_sample_weights": "balanced"
+    },
+    {
+      "configuration": "followup_04",
+      "stage": "followup",
+      "batch": 1,
+      "description": "Depth 5",
+      "parameters": {
+        "n_estimators": 300,
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "objective": "multi:softprob",
+        "tree_method": "hist",
+        "device": "cpu",
+        "random_state": 42,
+        "n_jobs": 4,
+        "subsample": 0.85,
+        "colsample_bytree": 0.8
+      },
+      "training_sample_weights": "balanced"
+    },
+    {
+      "configuration": "followup_05",
+      "stage": "followup",
+      "batch": 1,
+      "description": "L2 regularization 3",
+      "parameters": {
+        "n_estimators": 300,
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "objective": "multi:softprob",
+        "tree_method": "hist",
+        "device": "cpu",
+        "random_state": 42,
+        "n_jobs": 4,
+        "subsample": 0.85,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 3
+      },
+      "training_sample_weights": "balanced"
+    },
+    {
+      "configuration": "followup_06",
+      "stage": "followup",
+      "batch": 1,
+      "description": "Minimum child weight 3",
+      "parameters": {
+        "n_estimators": 300,
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "objective": "multi:softprob",
+        "tree_method": "hist",
+        "device": "cpu",
+        "random_state": 42,
+        "n_jobs": 4,
+        "subsample": 0.85,
+        "colsample_bytree": 0.8,
+        "min_child_weight": 3
+      },
+      "training_sample_weights": "balanced"
+    },
+    {
+      "configuration": "followup_07",
+      "stage": "followup",
+      "batch": 1,
+      "description": "95% row sampling",
+      "parameters": {
+        "n_estimators": 300,
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "objective": "multi:softprob",
+        "tree_method": "hist",
+        "device": "cpu",
+        "random_state": 42,
+        "n_jobs": 4,
+        "subsample": 0.95,
+        "colsample_bytree": 0.8
+      },
+      "training_sample_weights": "balanced"
+    },
+    {
+      "configuration": "followup_08",
+      "stage": "followup",
+      "batch": 1,
+      "description": "90% feature sampling",
+      "parameters": {
+        "n_estimators": 300,
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "objective": "multi:softprob",
+        "tree_method": "hist",
+        "device": "cpu",
+        "random_state": 42,
+        "n_jobs": 4,
+        "subsample": 0.85,
+        "colsample_bytree": 0.9
+      },
+      "training_sample_weights": "balanced"
+    },
+    {
+      "configuration": "followup_09",
+      "stage": "followup",
+      "batch": 2,
+      "description": "Rate .035, 450 rounds",
+      "parameters": {
+        "n_estimators": 450,
+        "max_depth": 4,
+        "learning_rate": 0.035,
+        "objective": "multi:softprob",
+        "tree_method": "hist",
+        "device": "cpu",
+        "random_state": 42,
+        "n_jobs": 4,
+        "subsample": 0.85,
+        "colsample_bytree": 0.8
+      },
+      "training_sample_weights": "balanced"
+    },
+    {
+      "configuration": "followup_10",
+      "stage": "followup",
+      "batch": 2,
+      "description": "Rate .075, 220 rounds",
+      "parameters": {
+        "n_estimators": 220,
+        "max_depth": 4,
+        "learning_rate": 0.075,
+        "objective": "multi:softprob",
+        "tree_method": "hist",
+        "device": "cpu",
+        "random_state": 42,
+        "n_jobs": 4,
+        "subsample": 0.85,
+        "colsample_bytree": 0.8
+      },
+      "training_sample_weights": "balanced"
+    },
+    {
+      "configuration": "followup_11",
+      "stage": "followup",
+      "batch": 2,
+      "description": "Depth 3, 400 rounds",
+      "parameters": {
+        "n_estimators": 400,
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "objective": "multi:softprob",
+        "tree_method": "hist",
+        "device": "cpu",
+        "random_state": 42,
+        "n_jobs": 4,
+        "subsample": 0.85,
+        "colsample_bytree": 0.8
+      },
+      "training_sample_weights": "balanced"
+    },
+    {
+      "configuration": "followup_12",
+      "stage": "followup",
+      "batch": 2,
+      "description": "Depth 5, 200 rounds",
+      "parameters": {
+        "n_estimators": 200,
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "objective": "multi:softprob",
+        "tree_method": "hist",
+        "device": "cpu",
+        "random_state": 42,
+        "n_jobs": 4,
+        "subsample": 0.85,
+        "colsample_bytree": 0.8
+      },
+      "training_sample_weights": "balanced"
+    },
+    {
+      "configuration": "followup_13",
+      "stage": "followup",
+      "batch": 2,
+      "description": "L2 3, minimum child weight 2",
+      "parameters": {
+        "n_estimators": 300,
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "objective": "multi:softprob",
+        "tree_method": "hist",
+        "device": "cpu",
+        "random_state": 42,
+        "n_jobs": 4,
+        "subsample": 0.85,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 3,
+        "min_child_weight": 2
+      },
+      "training_sample_weights": "balanced"
+    },
+    {
+      "configuration": "followup_14",
+      "stage": "followup",
+      "batch": 2,
+      "description": "95% rows, 90% features",
+      "parameters": {
+        "n_estimators": 300,
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "objective": "multi:softprob",
+        "tree_method": "hist",
+        "device": "cpu",
+        "random_state": 42,
+        "n_jobs": 4,
+        "subsample": 0.95,
+        "colsample_bytree": 0.9
+      },
+      "training_sample_weights": "balanced"
+    },
+    {
+      "configuration": "followup_15",
+      "stage": "followup",
+      "batch": 2,
+      "description": "75% rows, 70% features",
+      "parameters": {
+        "n_estimators": 300,
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "objective": "multi:softprob",
+        "tree_method": "hist",
+        "device": "cpu",
+        "random_state": 42,
+        "n_jobs": 4,
+        "subsample": 0.75,
+        "colsample_bytree": 0.7
+      },
+      "training_sample_weights": "balanced"
+    },
+    {
+      "configuration": "followup_16",
+      "stage": "followup",
+      "batch": 2,
+      "description": "Uniform sample weights",
+      "parameters": {
+        "n_estimators": 300,
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "objective": "multi:softprob",
+        "tree_method": "hist",
+        "device": "cpu",
+        "random_state": 42,
+        "n_jobs": 4,
+        "subsample": 0.85,
+        "colsample_bytree": 0.8
+      },
+      "training_sample_weights": null
+    },
+    {
+      "configuration": "followup_17",
+      "stage": "followup",
+      "batch": 3,
+      "description": "Reserve 17",
+      "parameters": {
+        "n_estimators": 400,
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "objective": "multi:softprob",
+        "tree_method": "hist",
+        "device": "cpu",
+        "random_state": 42,
+        "n_jobs": 4,
+        "subsample": 0.9,
+        "colsample_bytree": 0.9,
+        "reg_lambda": 1,
+        "min_child_weight": 1
+      },
+      "training_sample_weights": "balanced"
+    },
+    {
+      "configuration": "followup_18",
+      "stage": "followup",
+      "batch": 3,
+      "description": "Reserve 18",
+      "parameters": {
+        "n_estimators": 400,
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "objective": "multi:softprob",
+        "tree_method": "hist",
+        "device": "cpu",
+        "random_state": 42,
+        "n_jobs": 4,
+        "subsample": 0.8,
+        "colsample_bytree": 0.9,
+        "reg_lambda": 3,
+        "min_child_weight": 1
+      },
+      "training_sample_weights": "balanced"
+    },
+    {
+      "configuration": "followup_19",
+      "stage": "followup",
+      "batch": 3,
+      "description": "Reserve 19",
+      "parameters": {
+        "n_estimators": 400,
+        "max_depth": 5,
+        "learning_rate": 0.035,
+        "objective": "multi:softprob",
+        "tree_method": "hist",
+        "device": "cpu",
+        "random_state": 42,
+        "n_jobs": 4,
+        "subsample": 0.8,
+        "colsample_bytree": 0.9,
+        "reg_lambda": 1,
+        "min_child_weight": 3
+      },
+      "training_sample_weights": "balanced"
+    },
+    {
+      "configuration": "followup_20",
+      "stage": "followup",
+      "batch": 3,
+      "description": "Reserve 20",
+      "parameters": {
+        "n_estimators": 220,
+        "max_depth": 4,
+        "learning_rate": 0.035,
+        "objective": "multi:softprob",
+        "tree_method": "hist",
+        "device": "cpu",
+        "random_state": 42,
+        "n_jobs": 4,
+        "subsample": 0.8,
+        "colsample_bytree": 0.75,
+        "reg_lambda": 3,
+        "min_child_weight": 3
+      },
+      "training_sample_weights": "balanced"
+    },
+    {
+      "configuration": "followup_21",
+      "stage": "followup",
+      "batch": 3,
+      "description": "Reserve 21",
+      "parameters": {
+        "n_estimators": 400,
+        "max_depth": 3,
+        "learning_rate": 0.035,
+        "objective": "multi:softprob",
+        "tree_method": "hist",
+        "device": "cpu",
+        "random_state": 42,
+        "n_jobs": 4,
+        "subsample": 0.9,
+        "colsample_bytree": 0.75,
+        "reg_lambda": 3,
+        "min_child_weight": 1
+      },
+      "training_sample_weights": "balanced"
+    },
+    {
+      "configuration": "followup_22",
+      "stage": "followup",
+      "batch": 3,
+      "description": "Reserve 22",
+      "parameters": {
+        "n_estimators": 220,
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "objective": "multi:softprob",
+        "tree_method": "hist",
+        "device": "cpu",
+        "random_state": 42,
+        "n_jobs": 4,
+        "subsample": 0.9,
+        "colsample_bytree": 0.75,
+        "reg_lambda": 1,
+        "min_child_weight": 1
+      },
+      "training_sample_weights": "balanced"
+    },
+    {
+      "configuration": "followup_23",
+      "stage": "followup",
+      "batch": 3,
+      "description": "Reserve 23",
+      "parameters": {
+        "n_estimators": 300,
+        "max_depth": 3,
+        "learning_rate": 0.075,
+        "objective": "multi:softprob",
+        "tree_method": "hist",
+        "device": "cpu",
+        "random_state": 42,
+        "n_jobs": 4,
+        "subsample": 0.8,
+        "colsample_bytree": 0.9,
+        "reg_lambda": 1,
+        "min_child_weight": 1
+      },
+      "training_sample_weights": "balanced"
+    },
+    {
+      "configuration": "followup_24",
+      "stage": "followup",
+      "batch": 3,
+      "description": "Reserve 24",
+      "parameters": {
+        "n_estimators": 400,
+        "max_depth": 5,
+        "learning_rate": 0.075,
+        "objective": "multi:softprob",
+        "tree_method": "hist",
+        "device": "cpu",
+        "random_state": 42,
+        "n_jobs": 4,
+        "subsample": 0.9,
+        "colsample_bytree": 0.75,
+        "reg_lambda": 3,
+        "min_child_weight": 1
+      },
+      "training_sample_weights": "balanced"
+    },
+    {
+      "configuration": "followup_25",
+      "stage": "followup",
+      "batch": 4,
+      "description": "Reserve 25",
+      "parameters": {
+        "n_estimators": 220,
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "objective": "multi:softprob",
+        "tree_method": "hist",
+        "device": "cpu",
+        "random_state": 42,
+        "n_jobs": 4,
+        "subsample": 0.8,
+        "colsample_bytree": 0.75,
+        "reg_lambda": 1,
+        "min_child_weight": 3
+      },
+      "training_sample_weights": "balanced"
+    },
+    {
+      "configuration": "followup_26",
+      "stage": "followup",
+      "batch": 4,
+      "description": "Reserve 26",
+      "parameters": {
+        "n_estimators": 220,
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "objective": "multi:softprob",
+        "tree_method": "hist",
+        "device": "cpu",
+        "random_state": 42,
+        "n_jobs": 4,
+        "subsample": 0.8,
+        "colsample_bytree": 0.75,
+        "reg_lambda": 1,
+        "min_child_weight": 3
+      },
+      "training_sample_weights": "balanced"
+    },
+    {
+      "configuration": "followup_27",
+      "stage": "followup",
+      "batch": 4,
+      "description": "Reserve 27",
+      "parameters": {
+        "n_estimators": 220,
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "objective": "multi:softprob",
+        "tree_method": "hist",
+        "device": "cpu",
+        "random_state": 42,
+        "n_jobs": 4,
+        "subsample": 0.9,
+        "colsample_bytree": 0.9,
+        "reg_lambda": 1,
+        "min_child_weight": 1
+      },
+      "training_sample_weights": "balanced"
+    },
+    {
+      "configuration": "followup_28",
+      "stage": "followup",
+      "batch": 4,
+      "description": "Reserve 28",
+      "parameters": {
+        "n_estimators": 400,
+        "max_depth": 3,
+        "learning_rate": 0.075,
+        "objective": "multi:softprob",
+        "tree_method": "hist",
+        "device": "cpu",
+        "random_state": 42,
+        "n_jobs": 4,
+        "subsample": 0.8,
+        "colsample_bytree": 0.9,
+        "reg_lambda": 3,
+        "min_child_weight": 3
+      },
+      "training_sample_weights": "balanced"
+    },
+    {
+      "configuration": "followup_29",
+      "stage": "followup",
+      "batch": 4,
+      "description": "Reserve 29",
+      "parameters": {
+        "n_estimators": 220,
+        "max_depth": 3,
+        "learning_rate": 0.075,
+        "objective": "multi:softprob",
+        "tree_method": "hist",
+        "device": "cpu",
+        "random_state": 42,
+        "n_jobs": 4,
+        "subsample": 0.8,
+        "colsample_bytree": 0.75,
+        "reg_lambda": 3,
+        "min_child_weight": 1
+      },
+      "training_sample_weights": "balanced"
+    },
+    {
+      "configuration": "followup_30",
+      "stage": "followup",
+      "batch": 4,
+      "description": "Reserve 30",
+      "parameters": {
+        "n_estimators": 220,
+        "max_depth": 4,
+        "learning_rate": 0.075,
+        "objective": "multi:softprob",
+        "tree_method": "hist",
+        "device": "cpu",
+        "random_state": 42,
+        "n_jobs": 4,
+        "subsample": 0.9,
+        "colsample_bytree": 0.75,
+        "reg_lambda": 1,
+        "min_child_weight": 3
+      },
+      "training_sample_weights": "balanced"
+    },
+    {
+      "configuration": "followup_31",
+      "stage": "followup",
+      "batch": 4,
+      "description": "Reserve 31",
+      "parameters": {
+        "n_estimators": 300,
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "objective": "multi:softprob",
+        "tree_method": "hist",
+        "device": "cpu",
+        "random_state": 42,
+        "n_jobs": 4,
+        "subsample": 0.8,
+        "colsample_bytree": 0.75,
+        "reg_lambda": 1,
+        "min_child_weight": 3
+      },
+      "training_sample_weights": "balanced"
+    },
+    {
+      "configuration": "followup_32",
+      "stage": "followup",
+      "batch": 4,
+      "description": "Reserve 32",
+      "parameters": {
+        "n_estimators": 220,
+        "max_depth": 5,
+        "learning_rate": 0.075,
+        "objective": "multi:softprob",
+        "tree_method": "hist",
+        "device": "cpu",
+        "random_state": 42,
+        "n_jobs": 4,
+        "subsample": 0.9,
+        "colsample_bytree": 0.9,
+        "reg_lambda": 3,
+        "min_child_weight": 3
+      },
+      "training_sample_weights": "balanced"
+    },
+    {
+      "configuration": "followup_33",
+      "stage": "followup",
+      "batch": 5,
+      "description": "Reserve 33",
+      "parameters": {
+        "n_estimators": 300,
+        "max_depth": 4,
+        "learning_rate": 0.075,
+        "objective": "multi:softprob",
+        "tree_method": "hist",
+        "device": "cpu",
+        "random_state": 42,
+        "n_jobs": 4,
+        "subsample": 0.8,
+        "colsample_bytree": 0.9,
+        "reg_lambda": 3,
+        "min_child_weight": 3
+      },
+      "training_sample_weights": "balanced"
+    }
+  ]
+}
