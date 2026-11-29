@@ -1,16 +1,16 @@
 """Batched development search for the Keras MLP, with the stopping rule used for the tree models.
 
 Run from the project folder after installing requirements-mlp.txt:
-    .venv/Scripts/python.exe -m models.mlp_search
-        Freezes the candidate list in results/mlp_search_plan.json before any fit, then
+    .venv/Scripts/python.exe -m models.mlp.search
+        Freezes the candidate list in results/mlp/final_search/search_plan.json before any fit, then
         evaluates the four starting architectures and batches of eight candidates on the
         shared development folds. Progress is saved after every configuration, so an
-        interrupted run resumes where it stopped. Saves results/mlp_search.json,
-        figures/mlp_search_progress.png and figures/mlp_learning_curves.png.
-    .venv/Scripts/python.exe -m models.mlp_search --test
+        interrupted run resumes where it stopped. Saves comparison.json,
+        search_progress.png and learning_curves.png in results/mlp/final_search/.
+    .venv/Scripts/python.exe -m models.mlp.search --test
         Refits the selected configuration on all development players and scores the
         held-out test set once. Run only after all project methods are frozen.
-        Saves results/mlp_test.json.
+        Saves results/mlp/held_out/metrics.json.
 
 Stopping rule: after at least two batches, stop when the best mean validation macro-F1
 improved by less than 0.003 over the last two batches combined, or when another batch
@@ -28,8 +28,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 from evaluation import evaluate_predictions
-from models.mlp import (
-    CONFIGS, FIGURES_DIR, MODEL_NAME, RESULTS_DIR, SEED, class_summary, cross_validate,
+from models.mlp.classifier import (
+    CONFIGS, MODEL_NAME, RESULTS_DIR, SEED, class_summary, cross_validate,
     fit_and_predict, fold_summary, plot_learning_curves, print_per_class, resolve, save,
 )
 from project_data import load_development, load_test
@@ -41,8 +41,9 @@ CAP = 50
 MIN_GAIN = 0.003
 RESERVE_SEED = 481
 ANCHOR = "base"
-PLAN_FILE = RESULTS_DIR / "mlp_search_plan.json"
-SEARCH_FILE = RESULTS_DIR / "mlp_search.json"
+SEARCH_DIR = RESULTS_DIR / "final_search"
+PLAN_FILE = SEARCH_DIR / "search_plan.json"
+SEARCH_FILE = SEARCH_DIR / "comparison.json"
 
 # Batch 1 changes one setting of the anchor at a time; batch 2 changes two.
 SINGLE_CHANGES = [
@@ -132,7 +133,7 @@ def freeze_plan():
         if json.loads(PLAN_FILE.read_text(encoding="utf-8")) != json.loads(json.dumps(plan)):
             raise ValueError(f"{PLAN_FILE.name} differs from this script. Keep the frozen plan.")
     else:
-        save(PLAN_FILE.name, plan)
+        save(SEARCH_DIR.name, PLAN_FILE.name, plan)
     return plan
 
 
@@ -176,7 +177,7 @@ def write_progress(plan, done, batches, stop_reason=None):
         winner = best(trials)
         payload["selected_configuration"] = winner["configuration"]
         payload["selected_settings"] = winner["settings"]
-    SEARCH_FILE.parent.mkdir(exist_ok=True)
+    SEARCH_DIR.mkdir(parents=True, exist_ok=True)
     SEARCH_FILE.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
@@ -196,8 +197,8 @@ def plot_progress(trials, batches):
     ax.grid(alpha=0.3)
     ax.legend()
     fig.tight_layout()
-    FIGURES_DIR.mkdir(exist_ok=True)
-    path = FIGURES_DIR / "mlp_search_progress.png"
+    SEARCH_DIR.mkdir(parents=True, exist_ok=True)
+    path = SEARCH_DIR / "search_progress.png"
     fig.savefig(path, dpi=150)
     plt.close(fig)
     print(f"Saved {path.relative_to(PROJECT)}")
@@ -270,7 +271,7 @@ def run_search():
     print_per_class(winner["per_class"])
     print(f"Saved {SEARCH_FILE.relative_to(PROJECT)}")
     plot_progress(trials, batches)
-    plot_learning_curves(winner["configuration"], winner["learning_curves"])
+    plot_learning_curves(winner["configuration"], winner["learning_curves"], SEARCH_DIR.name)
 
 
 def run_test():
@@ -283,7 +284,7 @@ def run_test():
     scores = evaluate_predictions(test.y, predicted)
     print(f"Test with {name}: macro-F1 {scores['macro_f1']:.3f}, accuracy {scores['accuracy']:.3f} "
           f"(restored epoch {record['best_epoch']})")
-    save("mlp_test.json", {"model": MODEL_NAME, "configuration": name, "settings": settings,
+    save("held_out", "metrics.json", {"model": MODEL_NAME, "configuration": name, "settings": settings,
                            "best_epoch": record["best_epoch"], **scores})
 
 

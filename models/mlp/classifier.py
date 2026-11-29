@@ -1,11 +1,7 @@
-"""Keras MLP for the 12 FC 25 positions.
+"""Keras MLP model, training and shared helpers for the 12 FC 25 positions.
 
-Run from the project folder after installing requirements-mlp.txt:
-    .venv/Scripts/python.exe -m models.mlp
-        Five-fold cross-validation over four starting architectures. Saves
-        results/mlp_cv.json and figures/mlp_learning_curves.png.
-
-The wider tuning search and the final held-out evaluation are in models/mlp_search.py.
+models/mlp/tuning.py compares four starting architectures, and models/mlp/search.py runs
+the wider development search and the final held-out evaluation.
 
 Every fit holds out a stratified 10% of its training rows for early stopping, on macro-F1
 or on the loss of those rows. Preprocessing and class weights use the remaining fitting
@@ -54,8 +50,7 @@ PATIENCE = 15
 SEED = 42
 CLASS_INDICES = list(range(len(POSITION_LABELS)))
 LABEL_INDEX = {label: index for index, label in enumerate(POSITION_LABELS)}
-RESULTS_DIR = PROJECT / "results"
-FIGURES_DIR = PROJECT / "figures"
+RESULTS_DIR = PROJECT / "results" / "mlp"
 MODEL_NAME = "Keras MLP"
 
 
@@ -204,14 +199,16 @@ def print_per_class(per_class):
         print(f"  {label:<4}{'':30}{s['precision']:.3f}   {s['recall']:.3f}  {s['f1-score']:.3f}")
 
 
-def save(name, payload):
-    RESULTS_DIR.mkdir(exist_ok=True)
-    path = RESULTS_DIR / name
+def save(stage, name, payload):
+    """Write a JSON result to results/mlp/<stage>/<name>."""
+    folder = RESULTS_DIR / stage
+    folder.mkdir(parents=True, exist_ok=True)
+    path = folder / name
     path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(f"Saved {path.relative_to(PROJECT)}")
 
 
-def plot_learning_curves(name, records):
+def plot_learning_curves(name, records, stage):
     fig, (loss_ax, f1_ax) = plt.subplots(1, 2, figsize=(13, 4.5))
     for fold, record in enumerate(records, start=1):
         epochs = range(1, record["epochs_run"] + 1)
@@ -226,53 +223,9 @@ def plot_learning_curves(name, records):
         ax.legend(fontsize=8)
     fig.suptitle(f"MLP learning curves, configuration '{name}'")
     fig.tight_layout()
-    FIGURES_DIR.mkdir(exist_ok=True)
-    path = FIGURES_DIR / "mlp_learning_curves.png"
+    folder = RESULTS_DIR / stage
+    folder.mkdir(parents=True, exist_ok=True)
+    path = folder / "learning_curves.png"
     fig.savefig(path, dpi=150)
     plt.close(fig)
     print(f"Saved {path.relative_to(PROJECT)}")
-
-
-def run_cross_validation():
-    results = []
-    outcomes = {}
-    print(f"{'configuration':<18}  {'macro-F1':>15}  {'accuracy':>15}  {'mean best epoch':>15}")
-    for name, config in CONFIGS.items():
-        scores, records = cross_validate(config)
-        outcomes[name] = (scores, records)
-        summary = fold_summary(scores, records)
-        results.append({"configuration": name, **resolve(config), **summary})
-        print(f"{name:<18}  {summary['macro_f1']['mean']:.3f} ± {summary['macro_f1']['std']:.3f}  "
-              f"{summary['accuracy']['mean']:.3f} ± {summary['accuracy']['std']:.3f}  "
-              f"{summary['mean_best_epoch']:>15.1f}")
-
-    best = max(results, key=lambda r: r["macro_f1"]["mean"])
-    best_scores, best_records = outcomes[best["configuration"]]
-    per_class, confusion = class_summary(best_scores)
-    print(f"\nBest configuration = {best['configuration']} (mean macro-F1 {best['macro_f1']['mean']:.3f})")
-    print_per_class(per_class)
-
-    save("mlp_cv.json", {
-        "model": MODEL_NAME,
-        "selection_metric": "mean macro-F1 over the five development folds",
-        "training": {
-            "early_stopping_fraction_of_training_rows": EARLY_STOPPING_FRACTION,
-            "patience": PATIENCE,
-            "max_epochs": MAX_EPOCHS,
-            "optimizer": "Adam",
-        },
-        "results": results,
-        "best_configuration": best["configuration"],
-        "best_per_class": per_class,
-        "best_confusion_matrix": confusion,
-        "best_learning_curves": [
-            {"fold": k, "train_loss_by_epoch": r["train_loss_by_epoch"],
-             "early_stopping_macro_f1_by_epoch": r["early_stopping_macro_f1_by_epoch"]}
-            for k, r in enumerate(best_records, start=1)
-        ],
-    })
-    plot_learning_curves(best["configuration"], best_records)
-
-
-if __name__ == "__main__":
-    run_cross_validation()

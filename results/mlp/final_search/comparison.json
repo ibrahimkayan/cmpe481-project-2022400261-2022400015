@@ -1,6 +1,6 @@
 {
   "model": "Keras MLP",
-  "plan": "mlp_search_plan.json",
+  "plan": "search_plan.json",
   "complete": true,
   "stop_reason": "below gain threshold",
   "batches": [
