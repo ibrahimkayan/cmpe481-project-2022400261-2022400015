@@ -2,18 +2,16 @@
 
 Run from the project folder after installing requirements-mlp.txt:
     .venv/Scripts/python.exe -m models.mlp
-        Five-fold cross-validation over a few architectures. Saves results/mlp_cv.json
-        and figures/mlp_learning_curves.png.
-    .venv/Scripts/python.exe -m models.mlp --test --config <name>
-        Fits on all development players and scores the held-out test set once.
-        Run only after the settings are fixed. Saves results/mlp_test.json.
+        Five-fold cross-validation over four starting architectures. Saves
+        results/mlp_cv.json and figures/mlp_learning_curves.png.
 
-Every fit holds out a stratified 10% of its training rows for early stopping on macro-F1.
-Preprocessing and class weights use the remaining fitting rows only, and the reported
-scores come from the shared validation fold or the test set.
+The wider tuning search and the final held-out evaluation are in models/mlp_search.py.
+
+Every fit holds out a stratified 10% of its training rows for early stopping, on macro-F1
+or on the loss of those rows. Preprocessing and class weights use the remaining fitting
+rows only, and the reported scores come from the shared validation fold or the test set.
 """
 
-import argparse
 import json
 import os
 import statistics
@@ -32,11 +30,18 @@ from sklearn.utils.class_weight import compute_class_weight
 
 from evaluation import evaluate_predictions
 from models.preprocessing import make_preprocessor
-from project_data import POSITION_LABELS, load_development, load_fold, load_test
+from project_data import POSITION_LABELS, load_fold
 from scripts.create_splits import DEVELOPMENT_FOLDS
 from scripts.prepare_data import PROJECT
 
 
+# Settings every configuration inherits unless it overrides them.
+TRAINING_DEFAULTS = {
+    "batch_size": 64,
+    "l2": 0.0,
+    "early_stopping": "macro_f1",  # or "val_loss": loss on the held-out fitting rows
+    "class_weight": "balanced",    # or None
+}
 CONFIGS = {
     "small": {"hidden_units": (64, 32), "dropout": 0.3, "learning_rate": 1e-3},
     "base": {"hidden_units": (128, 64), "dropout": 0.3, "learning_rate": 1e-3},
@@ -46,7 +51,6 @@ CONFIGS = {
 EARLY_STOPPING_FRACTION = 0.10
 MAX_EPOCHS = 200
 PATIENCE = 15
-BATCH_SIZE = 64
 SEED = 42
 CLASS_INDICES = list(range(len(POSITION_LABELS)))
 LABEL_INDEX = {label: index for index, label in enumerate(POSITION_LABELS)}
@@ -55,21 +59,32 @@ FIGURES_DIR = PROJECT / "figures"
 MODEL_NAME = "Keras MLP"
 
 
-class MacroF1EarlyStopping(keras.callbacks.Callback):
-    """Stop when macro-F1 on the held-out fitting rows stops improving, then restore the best weights."""
+def resolve(config):
+    """Return the full settings of a configuration, with lists in place of tuples for JSON."""
+    settings = {**TRAINING_DEFAULTS, **config}
+    settings["hidden_units"] = list(settings["hidden_units"])
+    return settings
 
-    def __init__(self, X, y, patience):
+
+class HoldoutEarlyStopping(keras.callbacks.Callback):
+    """Track macro-F1 and loss on the held-out fitting rows; stop on the chosen one and restore the best weights."""
+
+    def __init__(self, X, y, patience, monitor):
         super().__init__()
-        self.X, self.y, self.patience = X, y, patience
-        self.best_f1, self.best_epoch, self.best_weights, self.wait = -1.0, 0, None, 0
-        self.scores = []
+        self.X, self.y, self.patience, self.monitor = X, y, patience, monitor
+        self.best_score, self.best_epoch, self.best_weights, self.wait = -np.inf, 0, None, 0
+        self.f1_by_epoch, self.loss_by_epoch = [], []
 
     def on_epoch_end(self, epoch, logs=None):
-        predicted = np.asarray(self.model(self.X, training=False)).argmax(axis=1)
-        score = float(f1_score(self.y, predicted, average="macro", labels=CLASS_INDICES, zero_division=0))
-        self.scores.append(score)
-        if score > self.best_f1:
-            self.best_f1, self.best_epoch, self.wait = score, epoch + 1, 0
+        probabilities = np.asarray(self.model(self.X, training=False))
+        f1 = float(f1_score(self.y, probabilities.argmax(axis=1), average="macro",
+                            labels=CLASS_INDICES, zero_division=0))
+        loss = float(-np.mean(np.log(probabilities[np.arange(len(self.y)), self.y] + 1e-7)))
+        self.f1_by_epoch.append(f1)
+        self.loss_by_epoch.append(loss)
+        score = f1 if self.monitor == "macro_f1" else -loss
+        if score > self.best_score:
+            self.best_score, self.best_epoch, self.wait = score, epoch + 1, 0
             self.best_weights = self.model.get_weights()
         else:
             self.wait += 1
@@ -81,13 +96,15 @@ class MacroF1EarlyStopping(keras.callbacks.Callback):
             self.model.set_weights(self.best_weights)
 
 
-def build_model(n_inputs, config):
+def build_model(n_inputs, settings):
+    regularizer = keras.regularizers.L2(settings["l2"]) if settings["l2"] else None
     layers = [keras.Input(shape=(n_inputs,))]
-    for units in config["hidden_units"]:
-        layers += [keras.layers.Dense(units, activation="relu"), keras.layers.Dropout(config["dropout"])]
+    for units in settings["hidden_units"]:
+        layers += [keras.layers.Dense(units, activation="relu", kernel_regularizer=regularizer),
+                   keras.layers.Dropout(settings["dropout"])]
     layers.append(keras.layers.Dense(len(POSITION_LABELS), activation="softmax"))
     model = keras.Sequential(layers)
-    model.compile(optimizer=keras.optimizers.Adam(learning_rate=config["learning_rate"]),
+    model.compile(optimizer=keras.optimizers.Adam(learning_rate=settings["learning_rate"]),
                   loss="sparse_categorical_crossentropy")
     return model
 
@@ -103,33 +120,88 @@ def encode(labels):
 
 def fit_and_predict(train, X_score, config, seed):
     """Fit on train with an inner early-stopping split and return labels predicted for X_score."""
+    settings = resolve(config)
     X_fit, X_stop, y_fit, y_stop = train_test_split(
         train.X, train.y, test_size=EARLY_STOPPING_FRACTION, stratify=train.y, random_state=SEED)
     preprocessor = make_preprocessor().fit(X_fit)
     X_fit = to_array(preprocessor, X_fit)
     y_fit = encode(y_fit)
-    class_weight = compute_class_weight("balanced", classes=np.array(CLASS_INDICES), y=y_fit)
+    class_weight = None
+    if settings["class_weight"] == "balanced":
+        weights = compute_class_weight("balanced", classes=np.array(CLASS_INDICES), y=y_fit)
+        class_weight = dict(enumerate(weights))
 
+    keras.backend.clear_session()
     keras.utils.set_random_seed(seed)
-    model = build_model(X_fit.shape[1], config)
-    stopper = MacroF1EarlyStopping(to_array(preprocessor, X_stop), encode(y_stop), PATIENCE)
-    history = model.fit(X_fit, y_fit, epochs=MAX_EPOCHS, batch_size=BATCH_SIZE,
-                        class_weight=dict(enumerate(class_weight)), callbacks=[stopper], verbose=0)
+    model = build_model(X_fit.shape[1], settings)
+    stopper = HoldoutEarlyStopping(to_array(preprocessor, X_stop), encode(y_stop), PATIENCE,
+                                   settings["early_stopping"])
+    history = model.fit(X_fit, y_fit, epochs=MAX_EPOCHS, batch_size=settings["batch_size"],
+                        class_weight=class_weight, callbacks=[stopper], verbose=0)
 
     probabilities = model.predict(to_array(preprocessor, X_score), verbose=0)
     predicted = [POSITION_LABELS[index] for index in probabilities.argmax(axis=1)]
     record = {
         "best_epoch": stopper.best_epoch,
         "epochs_run": len(history.history["loss"]),
-        "early_stopping_macro_f1": stopper.best_f1,
-        "train_loss_by_epoch": [float(v) for v in history.history["loss"]],
-        "early_stopping_macro_f1_by_epoch": stopper.scores,
+        "early_stopping_macro_f1": stopper.f1_by_epoch[stopper.best_epoch - 1],
+        "train_loss_by_epoch": [round(float(v), 5) for v in history.history["loss"]],
+        "early_stopping_macro_f1_by_epoch": [round(v, 5) for v in stopper.f1_by_epoch],
+        "early_stopping_loss_by_epoch": [round(v, 5) for v in stopper.loss_by_epoch],
     }
     return predicted, record
 
 
+def cross_validate(config):
+    """Score one configuration on the five development folds."""
+    scores, records = [], []
+    for fold in range(1, DEVELOPMENT_FOLDS + 1):
+        train, validation = load_fold(fold)
+        predicted, record = fit_and_predict(train, validation.X, config, SEED + fold)
+        scores.append(evaluate_predictions(validation.y, predicted))
+        records.append(record)
+    return scores, records
+
+
 def summarize(values):
     return {"mean": statistics.mean(values), "std": statistics.stdev(values)}
+
+
+def fold_summary(scores, records):
+    return {
+        "macro_f1": summarize([s["macro_f1"] for s in scores]),
+        "accuracy": summarize([s["accuracy"] for s in scores]),
+        "mean_best_epoch": statistics.mean(r["best_epoch"] for r in records),
+        "folds": [
+            {"fold": k, "macro_f1": s["macro_f1"], "accuracy": s["accuracy"],
+             "best_epoch": r["best_epoch"], "epochs_run": r["epochs_run"]}
+            for k, (s, r) in enumerate(zip(scores, records), start=1)
+        ],
+    }
+
+
+def class_summary(scores):
+    """Mean per-class validation scores and the confusion matrix summed over the folds."""
+    per_class = {
+        label: {
+            metric: statistics.mean(s["per_class"][label][metric] for s in scores)
+            for metric in ("precision", "recall", "f1-score")
+        }
+        for label in POSITION_LABELS
+    }
+    # Every development player is validated exactly once, so the summed matrix covers all of them.
+    confusion = [
+        [sum(s["confusion_matrix"][i][j] for s in scores) for j in range(len(POSITION_LABELS))]
+        for i in range(len(POSITION_LABELS))
+    ]
+    return per_class, {"labels": list(POSITION_LABELS), "rows": "actual", "columns": "predicted",
+                       "matrix": confusion}
+
+
+def print_per_class(per_class):
+    print("Mean validation scores per class:   precision  recall     F1")
+    for label, s in sorted(per_class.items(), key=lambda item: -item[1]["f1-score"]):
+        print(f"  {label:<4}{'':30}{s['precision']:.3f}   {s['recall']:.3f}  {s['f1-score']:.3f}")
 
 
 def save(name, payload):
@@ -146,7 +218,7 @@ def plot_learning_curves(name, records):
         loss_ax.plot(epochs, record["train_loss_by_epoch"], label=f"fold {fold}")
         line, = f1_ax.plot(epochs, record["early_stopping_macro_f1_by_epoch"], label=f"fold {fold}")
         f1_ax.scatter(record["best_epoch"], record["early_stopping_macro_f1"], color=line.get_color(), zorder=3)
-    loss_ax.set(title="Training loss (class-weighted cross-entropy)", xlabel="epoch", ylabel="loss")
+    loss_ax.set(title="Training loss", xlabel="epoch", ylabel="loss")
     f1_ax.set(title="Macro-F1 on the early-stopping rows (dot = restored epoch)", xlabel="epoch",
               ylabel="macro-F1")
     for ax in (loss_ax, f1_ax):
@@ -163,76 +235,36 @@ def plot_learning_curves(name, records):
 
 def run_cross_validation():
     results = []
-    scores_by_config = {}
-    records_by_config = {}
+    outcomes = {}
     print(f"{'configuration':<18}  {'macro-F1':>15}  {'accuracy':>15}  {'mean best epoch':>15}")
     for name, config in CONFIGS.items():
-        scores, records = [], []
-        for fold in range(1, DEVELOPMENT_FOLDS + 1):
-            train, validation = load_fold(fold)
-            predicted, record = fit_and_predict(train, validation.X, config, SEED + fold)
-            scores.append(evaluate_predictions(validation.y, predicted))
-            records.append(record)
-        scores_by_config[name], records_by_config[name] = scores, records
-        macro_f1 = summarize([s["macro_f1"] for s in scores])
-        accuracy = summarize([s["accuracy"] for s in scores])
-        mean_epoch = statistics.mean(r["best_epoch"] for r in records)
-        results.append({
-            "configuration": name,
-            **config,
-            "macro_f1": macro_f1,
-            "accuracy": accuracy,
-            "mean_best_epoch": mean_epoch,
-            "folds": [
-                {"fold": k, "macro_f1": s["macro_f1"], "accuracy": s["accuracy"],
-                 "best_epoch": r["best_epoch"], "epochs_run": r["epochs_run"]}
-                for k, (s, r) in enumerate(zip(scores, records), start=1)
-            ],
-        })
-        print(f"{name:<18}  {macro_f1['mean']:.3f} ± {macro_f1['std']:.3f}  "
-              f"{accuracy['mean']:.3f} ± {accuracy['std']:.3f}  {mean_epoch:>15.1f}")
+        scores, records = cross_validate(config)
+        outcomes[name] = (scores, records)
+        summary = fold_summary(scores, records)
+        results.append({"configuration": name, **resolve(config), **summary})
+        print(f"{name:<18}  {summary['macro_f1']['mean']:.3f} ± {summary['macro_f1']['std']:.3f}  "
+              f"{summary['accuracy']['mean']:.3f} ± {summary['accuracy']['std']:.3f}  "
+              f"{summary['mean_best_epoch']:>15.1f}")
 
     best = max(results, key=lambda r: r["macro_f1"]["mean"])
-    best_scores = scores_by_config[best["configuration"]]
-    best_records = records_by_config[best["configuration"]]
-    per_class = {
-        label: {
-            metric: statistics.mean(s["per_class"][label][metric] for s in best_scores)
-            for metric in ("precision", "recall", "f1-score")
-        }
-        for label in POSITION_LABELS
-    }
-    # Every development player is validated exactly once, so the summed matrix covers all of them.
-    confusion = [
-        [sum(s["confusion_matrix"][i][j] for s in best_scores) for j in range(len(POSITION_LABELS))]
-        for i in range(len(POSITION_LABELS))
-    ]
+    best_scores, best_records = outcomes[best["configuration"]]
+    per_class, confusion = class_summary(best_scores)
     print(f"\nBest configuration = {best['configuration']} (mean macro-F1 {best['macro_f1']['mean']:.3f})")
-    print("Mean validation scores per class:   precision  recall     F1")
-    for label, s in sorted(per_class.items(), key=lambda item: -item[1]["f1-score"]):
-        print(f"  {label:<4}{'':30}{s['precision']:.3f}   {s['recall']:.3f}  {s['f1-score']:.3f}")
+    print_per_class(per_class)
 
     save("mlp_cv.json", {
         "model": MODEL_NAME,
-        "class_weight": "balanced",
         "selection_metric": "mean macro-F1 over the five development folds",
         "training": {
             "early_stopping_fraction_of_training_rows": EARLY_STOPPING_FRACTION,
-            "early_stopping_metric": "macro-F1",
             "patience": PATIENCE,
             "max_epochs": MAX_EPOCHS,
-            "batch_size": BATCH_SIZE,
             "optimizer": "Adam",
         },
         "results": results,
         "best_configuration": best["configuration"],
         "best_per_class": per_class,
-        "best_confusion_matrix": {
-            "labels": list(POSITION_LABELS),
-            "rows": "actual",
-            "columns": "predicted",
-            "matrix": confusion,
-        },
+        "best_confusion_matrix": confusion,
         "best_learning_curves": [
             {"fold": k, "train_loss_by_epoch": r["train_loss_by_epoch"],
              "early_stopping_macro_f1_by_epoch": r["early_stopping_macro_f1_by_epoch"]}
@@ -242,29 +274,5 @@ def run_cross_validation():
     plot_learning_curves(best["configuration"], best_records)
 
 
-def run_test(name):
-    config = CONFIGS[name]
-    test = load_test()
-    predicted, record = fit_and_predict(load_development(), test.X, config, SEED)
-    scores = evaluate_predictions(test.y, predicted)
-    print(f"Test with configuration '{name}': macro-F1 {scores['macro_f1']:.3f}, "
-          f"accuracy {scores['accuracy']:.3f} (restored epoch {record['best_epoch']})")
-    save("mlp_test.json", {"model": MODEL_NAME, "configuration": name, **config,
-                           "best_epoch": record["best_epoch"], **scores})
-
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--test", action="store_true", help="score the held-out test set once")
-    parser.add_argument("--config", choices=CONFIGS, help="architecture for --test")
-    args = parser.parse_args()
-    if args.test:
-        if args.config is None:
-            parser.error("--test requires --config, chosen from the cross-validation results")
-        run_test(args.config)
-    else:
-        run_cross_validation()
-
-
 if __name__ == "__main__":
-    main()
+    run_cross_validation()
