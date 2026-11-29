@@ -1,6 +1,7 @@
 """Coefficients of the multinomial logistic regression, averaged over the five folds.
 
-Run from the project folder after models.logistic_regression:
+Run from the project folder after models.logistic_regression, with the plotting
+dependencies from requirements-logistic-regression.txt installed:
     .venv/Scripts/python.exe -m models.logistic_regression_coefficients
 
 Uses the best C from results/logistic_regression_cv.json with balanced class weights.
