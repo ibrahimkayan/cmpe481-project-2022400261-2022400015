@@ -99,15 +99,15 @@ def plot_confusion(report, selected, output):
     )
 
 
-def plot_position_confusion(model, pool, configuration, path, *, evaluation, partition):
+def plot_position_confusion(model, pool, configuration, path, *, evaluation, partition, model_name=None):
     labels = pool["labels"]
     counts = np.asarray(pool["confusion_matrix"])
     rates = 100 * counts / counts.sum(axis=1, keepdims=True)
-    name = NAMES[model]
+    name = NAMES[model] if model_name is None else model_name
     fig, ax = plt.subplots(figsize=(9.5, 8.2), layout="constrained")
     fig.suptitle(f"{name}: {evaluation} confusion matrix", fontsize=16, fontweight="bold")
     ax.set_title(f"{configuration} | {counts.sum():,} {partition} players", fontsize=10)
-    colors = "Greens" if model == "random_forest" else "Blues"
+    colors = {"random_forest": "Greens", "ft_transformer": "Purples"}.get(model, "Blues")
     heat = ax.imshow(rates, vmin=0, vmax=100, cmap=colors)
     for row, col in np.ndindex(rates.shape):
         value = rates[row, col]

@@ -91,9 +91,9 @@ def write_model_results(model, selected, scores, roles, output):
     )
 
 
-def comparison_row(model, chosen, scores, total):
+def comparison_row(model, chosen, scores, total, *, model_name=None):
     return {
-        "method": NAMES[model],
+        "method": NAMES[model] if model_name is None else model_name,
         "selected_configuration": chosen["configuration"],
         "development_players": 13736,
         "test_players": int(total["support"]),
