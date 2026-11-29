@@ -1,0 +1,563 @@
+{
+  "run": "baseline",
+  "validation_fold": 5,
+  "training_players": 10989,
+  "validation_players": 2747,
+  "input_features": 35,
+  "preprocessing": {
+    "one_hot": [
+      "preferred_foot"
+    ],
+    "other_features": "passthrough"
+  },
+  "scikit_learn_version": "1.9.1",
+  "prepared_data_sha256": "d136551b96007941f18fc8254e4df41d153b9ebe4ade102d8f341aa6a59c8282",
+  "shared_split_sha256": "cc9d232fce174cbd6bb6eaf40ddf0a667df21694945215fb8258cbdda7e5a926",
+  "random_forest": {
+    "parameters": {
+      "bootstrap": true,
+      "ccp_alpha": 0.0,
+      "class_weight": null,
+      "criterion": "gini",
+      "max_depth": null,
+      "max_features": "sqrt",
+      "max_leaf_nodes": null,
+      "max_samples": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 1,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "n_estimators": 100,
+      "n_jobs": null,
+      "oob_score": false,
+      "random_state": 42,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "fit_seconds": 1.728275699992082,
+    "accuracy": 0.7451765562431744,
+    "macro_f1": 0.5796300112370424,
+    "per_class": {
+      "CAM": {
+        "precision": 0.5751633986928104,
+        "recall": 0.5398773006134969,
+        "f1-score": 0.5569620253164557,
+        "support": 163.0
+      },
+      "CB": {
+        "precision": 0.9178082191780822,
+        "recall": 0.9436619718309859,
+        "f1-score": 0.9305555555555556,
+        "support": 497.0
+      },
+      "CDM": {
+        "precision": 0.6994818652849741,
+        "recall": 0.5973451327433629,
+        "f1-score": 0.6443914081145584,
+        "support": 226.0
+      },
+      "CM": {
+        "precision": 0.6208530805687204,
+        "recall": 0.8161993769470405,
+        "f1-score": 0.7052489905787349,
+        "support": 321.0
+      },
+      "GK": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 309.0
+      },
+      "LB": {
+        "precision": 0.8168316831683168,
+        "recall": 0.7971014492753623,
+        "f1-score": 0.8068459657701712,
+        "support": 207.0
+      },
+      "LM": {
+        "precision": 0.3277777777777778,
+        "recall": 0.3597560975609756,
+        "f1-score": 0.3430232558139535,
+        "support": 164.0
+      },
+      "LW": {
+        "precision": 0.25,
+        "recall": 0.017241379310344827,
+        "f1-score": 0.03225806451612903,
+        "support": 58.0
+      },
+      "RB": {
+        "precision": 0.776824034334764,
+        "recall": 0.8302752293577982,
+        "f1-score": 0.802660753880266,
+        "support": 218.0
+      },
+      "RM": {
+        "precision": 0.27522935779816515,
+        "recall": 0.19736842105263158,
+        "f1-score": 0.22988505747126436,
+        "support": 152.0
+      },
+      "RW": {
+        "precision": 0.1111111111111111,
+        "recall": 0.01639344262295082,
+        "f1-score": 0.02857142857142857,
+        "support": 61.0
+      },
+      "ST": {
+        "precision": 0.8222748815165877,
+        "recall": 0.9353099730458221,
+        "f1-score": 0.8751576292559899,
+        "support": 371.0
+      }
+    },
+    "labels": [
+      "CAM",
+      "CB",
+      "CDM",
+      "CM",
+      "GK",
+      "LB",
+      "LM",
+      "LW",
+      "RB",
+      "RM",
+      "RW",
+      "ST"
+    ],
+    "confusion_matrix": [
+      [
+        88,
+        0,
+        0,
+        35,
+        0,
+        1,
+        11,
+        0,
+        0,
+        14,
+        0,
+        14
+      ],
+      [
+        0,
+        469,
+        13,
+        0,
+        0,
+        6,
+        0,
+        0,
+        9,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        19,
+        135,
+        63,
+        0,
+        4,
+        0,
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      [
+        14,
+        1,
+        33,
+        262,
+        0,
+        5,
+        0,
+        0,
+        4,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        309,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        12,
+        2,
+        7,
+        0,
+        165,
+        2,
+        0,
+        18,
+        1,
+        0,
+        0
+      ],
+      [
+        18,
+        0,
+        0,
+        19,
+        0,
+        12,
+        59,
+        0,
+        1,
+        32,
+        1,
+        22
+      ],
+      [
+        9,
+        0,
+        0,
+        5,
+        0,
+        0,
+        25,
+        1,
+        0,
+        7,
+        2,
+        9
+      ],
+      [
+        0,
+        9,
+        10,
+        14,
+        0,
+        4,
+        0,
+        0,
+        181,
+        0,
+        0,
+        0
+      ],
+      [
+        11,
+        0,
+        0,
+        12,
+        0,
+        4,
+        56,
+        0,
+        14,
+        30,
+        3,
+        22
+      ],
+      [
+        8,
+        0,
+        0,
+        1,
+        0,
+        0,
+        23,
+        3,
+        1,
+        17,
+        1,
+        7
+      ],
+      [
+        5,
+        1,
+        0,
+        4,
+        0,
+        1,
+        4,
+        0,
+        0,
+        7,
+        2,
+        347
+      ]
+    ]
+  },
+  "most_frequent": {
+    "predicted_label": "CB",
+    "accuracy": 0.1809246450673462,
+    "macro_f1": 0.025534319769831487,
+    "per_class": {
+      "CAM": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 163.0
+      },
+      "CB": {
+        "precision": 0.1809246450673462,
+        "recall": 1.0,
+        "f1-score": 0.3064118372379778,
+        "support": 497.0
+      },
+      "CDM": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 226.0
+      },
+      "CM": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 321.0
+      },
+      "GK": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 309.0
+      },
+      "LB": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 207.0
+      },
+      "LM": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 164.0
+      },
+      "LW": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 58.0
+      },
+      "RB": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 218.0
+      },
+      "RM": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 152.0
+      },
+      "RW": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 61.0
+      },
+      "ST": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 371.0
+      }
+    },
+    "labels": [
+      "CAM",
+      "CB",
+      "CDM",
+      "CM",
+      "GK",
+      "LB",
+      "LM",
+      "LW",
+      "RB",
+      "RM",
+      "RW",
+      "ST"
+    ],
+    "confusion_matrix": [
+      [
+        0,
+        163,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        497,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        226,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        321,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        309,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        207,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        164,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        58,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        218,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        152,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        61,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        371,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  }
+}

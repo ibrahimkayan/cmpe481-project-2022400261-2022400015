@@ -95,3 +95,13 @@ Open the notebook with the `.venv` interpreter in VS Code and run all cells to g
 ## Working together
 
 Both teammates start from `main`, reproduce the prepared data locally, and use separate branches for model code and experiments. Keep the raw and generated CSVs and each teammate's `.venv` local. The repository tracks the source audit, shared split, data scripts, evaluation helpers, and dependency pins. Add model libraries to the shared requirements when their implementations are selected and verified.
+
+## Progress presentation
+
+Open the [study guide](reports/progress/README.md) to find the shared setup, all three model implementations, the presentation figures, and the comparison.
+
+- [Random Forest final development report](results/random_forest/final_search/README.md)
+- [XGBoost final development report](results/xgboost/final_search/README.md)
+- [FT-Transformer final development report](results/ft_transformer/final_search/README.md)
+- [Paired tree-model development comparison](results/xgboost/final_search/head_to_head.md)
+- [Three-method validation and test comparison](reports/progress/three_method_comparison.csv)
