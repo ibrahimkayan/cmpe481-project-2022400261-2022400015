@@ -96,9 +96,11 @@ Open the notebook with the `.venv` interpreter in VS Code and run all cells to g
 
 Both teammates start from `main`, reproduce the prepared data locally, and use separate branches for model code and experiments. Keep the raw and generated CSVs and each teammate's `.venv` local. The repository tracks the source audit, shared split, data scripts, evaluation helpers, and dependency pins. Add model libraries to the shared requirements when their implementations are selected and verified.
 
-## Progress presentation
+## Six-method results and presentation materials
 
-Open the [study guide](reports/progress/README.md) to find the shared setup, all three model implementations, the presentation figures, and the comparison.
+The [six-method evaluation](reports/progress/six_method_evaluation.md) compares validation and held-out results for the whole project. Use the [comparison CSV](reports/progress/six_method_comparison.csv) for exact values.
+
+Open the [study guide](reports/progress/README.md) to find the shared setup, the model implementations, the presentation figures, and the comparison.
 
 - [Random Forest final development report](results/random_forest/final_search/README.md)
 - [XGBoost final development report](results/xgboost/final_search/README.md)

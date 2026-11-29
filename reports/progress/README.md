@@ -1,6 +1,16 @@
 # CMPE 481 progress presentation study guide
 
-This branch brings the shared FC 25 setup and İbrahim's three completed methods into one checkout. Start with the [findings and explanations](findings.md), then use the source links below to answer questions or choose figures. The comparison can be extended when Sami's results are ready.
+This guide brings the shared FC 25 setup and İbrahim's three completed methods into one checkout. Start with the [findings and explanations](findings.md), then use the source links below to answer questions or choose figures. The team comparison covers both teammates' methods.
+
+## Six-method evidence
+
+The [team evaluation](six_method_evaluation.md) and [comparison CSV](six_method_comparison.csv) collect the validation and held-out results for all six models on the shared split. Use this table for the presentation.
+
+| Method | Implementation | Development evidence |
+| --- | --- | --- |
+| Logistic Regression | [Classifier](../../models/logistic_regression/classifier.py) | [Balanced search](../../results/logistic_regression/tuning/comparison.json) · [Unweighted search](../../results/logistic_regression/tuning/comparison_unweighted.json) · [Coefficients](../../results/logistic_regression/coefficients/coefficients.png) |
+| RBF SVM | [Classifier](../../models/svm/classifier.py) | [Grid scores](../../results/svm/tuning/comparison.json) · [Grid figure](../../results/svm/tuning/grid.png) |
+| MLP | [Classifier](../../models/mlp/classifier.py) | [Search record](../../results/mlp/final_search/comparison.json) · [Search curve](../../results/mlp/final_search/search_progress.png) · [Learning curves](../../results/mlp/final_search/learning_curves.png) |
 
 ## Shared setup and exploratory analysis
 
