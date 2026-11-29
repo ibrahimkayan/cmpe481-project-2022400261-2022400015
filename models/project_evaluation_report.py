@@ -7,6 +7,7 @@ from statistics import mean, stdev
 import numpy as np
 import pandas as pd
 
+from evaluation import evaluate_predictions
 from models.extended_tree_report import plot_position_confusion
 from models.extended_tree_search import fingerprint, read_json
 from models.held_out_tree_report import diagnostic_rates, verify_test_record
@@ -20,7 +21,7 @@ METHODS = (
     ("ft_transformer", "FT-Transformer"), ("logistic_regression", "Logistic Regression"),
     ("svm", "RBF SVM"), ("mlp", "MLP"),
 )
-PARTNER_RECORDS = {
+REPLAY_MODELS = {
     "logistic_regression": ("tuning/comparison.json", "tuning/comparison_unweighted.json"),
     "svm": ("tuning/comparison.json",),
     "mlp": ("final_search/comparison.json",),
@@ -52,8 +53,8 @@ def checked_matrix(metrics, expected):
 
 
 def selection_revision(model, folder, metrics):
-    if model in PARTNER_RECORDS:
-        records = [(path, read_json(folder / path)) for path in PARTNER_RECORDS[model]]
+    if model in REPLAY_MODELS:
+        records = [(path, read_json(folder / path)) for path in REPLAY_MODELS[model]]
         trials = []
         for path, record in records:
             candidates = record["trials"] if model == "mlp" else record["results"]
@@ -106,37 +107,88 @@ def selection_revision(model, folder, metrics):
             selected["macro_f1_sample_sd"], selected["accuracy_mean"], f"results/{model}/{path}")
 
 
+def read_evaluation(model, folder, original_path, expected, data_hash, split_hash, configuration, validation_path):
+    held_out = original_path.parent
+    if model not in REPLAY_MODELS:
+        _, metrics, predictions, matrix = verify_test_record(model, folder, expected, data_hash, split_hash)
+        return held_out, metrics, predictions, matrix
+
+    directory = held_out / "replay"
+    metrics = read_json(directory / "metrics.json")
+    fingerprints = {
+        "model": model,
+        "evaluation": "shared_held_out_replay",
+        "configuration": configuration,
+        "published_metrics_sha256": fingerprint(original_path),
+        "validation_record_sha256": fingerprint(PROJECT / validation_path),
+        "prepared_data_sha256": data_hash,
+        "shared_split_sha256": split_hash,
+        "test_players": len(expected),
+    }
+    if any(metrics[key] != value for key, value in fingerprints.items()):
+        raise ValueError(f"{model} replay provenance is inconsistent")
+    predictions = pd.read_csv(directory / "predictions.csv")
+    if (list(predictions) != ["player_id", "actual_position", "predicted_position"]
+            or not predictions[["player_id", "actual_position"]].equals(expected)):
+        raise ValueError(f"{model} replay does not match the canonical test assignments")
+    scores = evaluate_predictions(predictions["actual_position"], predictions["predicted_position"])
+    if any(metrics[key] != value for key, value in scores.items()):
+        raise ValueError(f"{model} replay metrics disagree with saved predictions")
+    return directory, metrics, predictions, checked_matrix(metrics, expected)
+
+
 def method_summary(model, name, expected, data_hash, split_hash):
     folder = PROJECT / "results" / model
-    held_out = folder / "held_out"
-    metrics = read_json(held_out / "metrics.json")
-    matrix = checked_matrix(metrics, expected)
-    configuration, count, f1, sd, accuracy, validation_path = selection_revision(model, folder, metrics)
-    any_rate = None
-    if (held_out / "predictions.csv").exists():
-        _, _, predictions, _ = verify_test_record(model, folder, expected, data_hash, split_hash)
-        roles, _, _ = diagnostic_rates(predictions, matrix)
-        any_rate = float(roles.loc["ALL", "any_listed_position_hit_rate"])
-    if model in PARTNER_RECORDS:
+    original_path = folder / "held_out/metrics.json"
+    original = read_json(original_path)
+    checked_matrix(original, expected)
+    configuration, count, f1, sd, accuracy, validation_path = selection_revision(model, folder, original)
+    directory, metrics, predictions, matrix = read_evaluation(
+        model, folder, original_path, expected, data_hash, split_hash, configuration, validation_path
+    )
+
+    archived = read_json(PROJECT / validation_path)
+    if model == "mlp" or model not in REPLAY_MODELS:
+        first = archived["trials"][0]
+    else:
+        first = archived["results"][0]
+    starting_f1 = first["macro_f1"]["mean"] if model in REPLAY_MODELS else first["macro_f1_mean"]
+    roles, wide_errors, wide_matches = diagnostic_rates(predictions, matrix)
+    if directory.name == "replay":
         table = pd.DataFrame(metrics["per_class"]).T
         table["support"] = table["support"].astype(int)
-        table.to_csv(held_out / "per_class_metrics.csv", index_label="position", lineterminator="\n")
+        table.to_csv(directory / "per_class_metrics.csv", index_label="position", lineterminator="\n")
+        roles.to_csv(directory / "alternative_position_diagnostic.csv", index_label="position", lineterminator="\n")
         plot_position_confusion(
-            model, metrics, configuration, held_out / "confusion_matrix.png",
-            evaluation="held-out test", partition="held-out", model_name=name,
+            model, metrics, configuration, directory / "confusion_matrix.png",
+            evaluation="held-out replay", partition="held-out", model_name=name,
         )
+    shared = directory.relative_to(PROJECT).as_posix()
     return {
         "method": name, "selected_configuration": configuration, "configurations": count,
+        "first_trial_cv_macro_f1": starting_f1, "selected_cv_macro_f1_gain": f1 - starting_f1,
         "validation_macro_f1_mean": f1, "validation_macro_f1_fold_sd": sd,
         "validation_accuracy_mean": accuracy, "test_players": len(expected),
         "test_macro_f1": metrics["macro_f1"], "test_primary_accuracy": metrics["accuracy"],
-        "test_any_listed_position_hit_rate": any_rate,
+        "test_any_listed_position_hit_rate": float(roles.loc["ALL", "any_listed_position_hit_rate"]),
+        "test_exact_primary_correct": int(roles.loc["ALL", "exact_primary"]),
+        "test_primary_errors": int(roles.loc["ALL", "errors"]),
+        "test_primary_errors_matching_alternative": int(roles.loc["ALL", "primary_errors_matching_alternative"]),
         "test_lw_recall": metrics["per_class"]["LW"]["recall"],
         "test_lw_precision": metrics["per_class"]["LW"]["precision"],
         "test_rw_recall": metrics["per_class"]["RW"]["recall"],
         "test_rw_precision": metrics["per_class"]["RW"]["precision"],
+        "test_wingers_predicted_lm_or_rm": wide_errors,
+        "test_winger_to_midfield_alternative_matches": wide_matches,
+        "published_test_macro_f1": original["macro_f1"],
+        "published_test_accuracy": original["accuracy"],
+        "published_best_epoch": original.get("best_epoch"),
+        "replay_best_epoch": metrics.get("best_epoch") if directory.name == "replay" else None,
+        "test_run": "frozen replay" if directory.name == "replay" else "original saved run",
         "validation_record": validation_path,
-        "held_out_record": f"results/{model}/held_out/metrics.json",
+        "held_out_record": f"{shared}/metrics.json",
+        "prediction_record": f"{shared}/predictions.csv",
+        "published_held_out_record": original_path.relative_to(PROJECT).as_posix(),
     }
 
 
@@ -152,36 +204,70 @@ def main():
         writer = DictWriter(handle, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
-    table, wingers, sources = [], [], []
-    for (identifier, name), row in zip(METHODS, rows, strict=True):
-        any_rate = row["test_any_listed_position_hit_rate"]
-        formatted = "—" if any_rate is None else f"{any_rate:.2%}"
+    table, tuning, wingers, alternatives, archive, sources = [], [], [], [], [], []
+    for row in rows:
+        name = row["method"]
         table.append(
-            f"| {name} | {row['configurations']} | {row['validation_macro_f1_mean']:.4f} "
-            f"| {row['validation_macro_f1_fold_sd']:.4f} | {row['test_macro_f1']:.4f} "
-            f"| {row['test_primary_accuracy']:.2%} | {formatted} |"
+            f"| {name} | {row['validation_macro_f1_mean']:.4f} | {row['validation_macro_f1_fold_sd']:.4f} "
+            f"| {row['test_macro_f1']:.4f} | {row['test_primary_accuracy']:.2%} "
+            f"| {row['test_any_listed_position_hit_rate']:.2%} |"
+        )
+        tuning.append(
+            f"| {name} | {row['configurations']} | {row['first_trial_cv_macro_f1']:.4f} "
+            f"| {row['validation_macro_f1_mean']:.4f} | {row['selected_cv_macro_f1_gain']:+.4f} "
+            f"| {row['selected_configuration']} |"
         )
         wingers.append(f"| {name} | {row['test_lw_recall']:.1%} | {row['test_lw_precision']:.1%} "
                        f"| {row['test_rw_recall']:.1%} | {row['test_rw_precision']:.1%} |")
-        path = f"../../results/{identifier}/held_out"
+        errors = row["test_primary_errors"]
+        matches = row["test_primary_errors_matching_alternative"]
+        share = f"{matches / errors:.1%}" if errors else "n/a"
+        alternatives.append(f"| {name} | {errors:,} | {matches:,} | {share} |")
+        archive.append(
+            f"| {name} | {row['published_test_macro_f1']:.4f} | {row['published_test_accuracy']:.2%} "
+            f"| {row['test_run']} | {row['test_macro_f1']:.4f} | {row['test_primary_accuracy']:.2%} |"
+        )
+        path = "../../" + row["held_out_record"].rsplit("/", 1)[0]
         sources.append(
             f"- {name} · [Validation record](../../{row['validation_record']}) · "
-            f"[Held-out metrics]({path}/metrics.json) · [Per-class scores]({path}/per_class_metrics.csv) · "
-            f"[Confusion matrix]({path}/confusion_matrix.png)"
+            f"[Test metrics]({path}/metrics.json) · [Predictions]({path}/predictions.csv) · "
+            f"[Per-class scores]({path}/per_class_metrics.csv) · [Confusion matrix]({path}/confusion_matrix.png) · "
+            f"[Alternative positions]({path}/alternative_position_diagnostic.csv) · "
+            f"[Original published scores](../../{row['published_held_out_record']})"
         )
     best_f1 = max(rows, key=lambda row: row["test_macro_f1"])
     best_accuracy = max(rows, key=lambda row: row["test_primary_accuracy"])
+    if best_f1["method"] == best_accuracy["method"]:
+        leaders = (f"**{best_f1['method']}** led test macro-F1 at **{best_f1['test_macro_f1']:.4f}** "
+                   f"and primary accuracy at **{best_accuracy['test_primary_accuracy']:.2%}**.")
+    else:
+        leaders = (f"**{best_f1['method']}** led test macro-F1 at **{best_f1['test_macro_f1']:.4f}**. "
+                   f"**{best_accuracy['method']}** led primary accuracy at **{best_accuracy['test_primary_accuracy']:.2%}**.")
+    published_best = max(rows, key=lambda row: row["published_test_macro_f1"])
+    mlp = next(row for row in rows if row["method"] == "MLP")
     markdown = f"""# Six-method evaluation
 
-The models share **16,161 FC 25 players**, **35 inputs**, **12 primary positions**, the same five development folds and the same holdout of **2,425 players**. The published validation choices were checked against their fold scores and the recorded test metrics against their confusion matrices. The three PRs use the shared data loader and evaluator. The MLP's evaluation sets aside 10% of the development players for early stopping during the final fit. The other five models fit their test-time models on all 13,736 development players.
+All six methods use the same 35 input features, 12 primary labels, five development folds and **2,425 test players**. Each test row below pairs primary-position scores and any-listed-position scores from the same saved predictions. The MLP uses 1,374 development players to choose when to stop training and fits its weights on the remaining 12,362. The other five test-time fits use all 13,736 development players.
 
-| Method | Configurations | Mean CV macro-F1 | CV fold SD | Test macro-F1 | Test accuracy | Any listed position hit rate |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Method | Mean CV macro-F1 | CV fold SD | Test macro-F1 | Primary test accuracy | Any-listed-position hit rate |
+| --- | ---: | ---: | ---: | ---: | ---: |
 {chr(10).join(table)}
 
-**{best_f1['method']}** has the highest test macro-F1 on this split ({best_f1['test_macro_f1']:.4f}). **{best_accuracy['method']}** has the highest test accuracy ({best_accuracy['test_primary_accuracy']:.2%}). The development standard deviation describes variation across the five folds. The test values are single-split scores.
+In the prediction-backed comparison, {leaders} The CV standard deviation describes variation across the five development folds. The test values come from a single split.
 
-The any listed position hit rate is supplementary. It gives credit when the model's single prediction matches the primary role or any recorded alternative. Random Forest, XGBoost and FT-Transformer retain the player-level predictions needed for this analysis. An em dash indicates that the committed evaluation contains aggregate results without player-level predictions.
+The any-listed-position hit rate is supplementary. It counts the same single prediction as a hit when it matches the primary role or any recorded alternative. Primary-position metrics use the recorded primary label.
+
+| Method | Primary-position errors | Errors matching an alternative | Share of primary errors |
+| --- | ---: | ---: | ---: |
+{chr(10).join(alternatives)}
+
+## Tuning
+
+| Method | Configurations | First tried CV macro-F1 | Selected CV macro-F1 | Gain | Selected configuration |
+| --- | ---: | ---: | ---: | ---: | --- |
+{chr(10).join(tuning)}
+
+The first tried configuration is the first stored trial in the selected method's search record. Starting settings and search budgets vary by method.
 
 ## Winger performance
 
@@ -189,18 +275,29 @@ The any listed position hit rate is supplementary. It gives credit when the mode
 | --- | ---: | ---: | ---: | ---: |
 {chr(10).join(wingers)}
 
-The shared holdout contains 51 primary left wingers and 54 primary right wingers. Recall measures the share of actual wingers recovered. Precision measures the share of winger predictions that match the primary role.
+The holdout contains 51 primary left wingers and 54 primary right wingers. Recall measures the share of actual wingers recovered. Precision measures the share of predicted wingers that match the recorded primary role.
+
+## Original published results and replay provenance
+
+The original logistic regression, RBF SVM and MLP reports contained aggregate test metrics and confusion matrices. We replayed their frozen configurations on the same test split to record the player-level predictions needed for the supplementary analysis. The original result files and figures remain in each method's held-out directory. The table below distinguishes each run explicitly.
+
+| Method | Original test macro-F1 | Original test accuracy | Prediction-backed source | Paired test macro-F1 | Paired test accuracy |
+| --- | ---: | ---: | --- | ---: | ---: |
+{chr(10).join(archive)}
+
+**{published_best['method']}** led macro-F1 in the original published results at **{published_best['published_test_macro_f1']:.4f}**. The MLP restored epoch **{mlp['published_best_epoch']}** in that run and **{mlp['replay_best_epoch']}** in the replay, so its scores are listed under their respective runs. Every replay used the settings chosen in development before accessing the holdout.
 
 ## Source records
 
 {chr(10).join(sources)}
 
-The [comparison CSV](six_method_comparison.csv) includes the selected settings and full-precision metrics. Run {chr(96)}python -m models.project_evaluation_report{chr(96)} in the project environment to regenerate this report from the saved records.
+The [comparison CSV](six_method_comparison.csv) includes exact scores, counts, settings and source paths. Use {chr(96)}python -m models.project_evaluation_report{chr(96)} to regenerate both tables and the replay figures from the saved predictions.
 """
     (output / "six_method_evaluation.md").write_text(markdown, encoding="utf-8", newline="\n")
     for row in rows:
-        print(f"{row['method']}: CV F1={row['validation_macro_f1_mean']:.4f}, "
-              f"test F1={row['test_macro_f1']:.4f}, test accuracy={row['test_primary_accuracy']:.2%}")
+        print(f"{row['method']}: test F1={row['test_macro_f1']:.4f}, "
+              f"accuracy={row['test_primary_accuracy']:.2%}, "
+              f"any listed={row['test_any_listed_position_hit_rate']:.2%}")
 
 
 if __name__ == "__main__":

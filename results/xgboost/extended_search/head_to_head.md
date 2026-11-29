@@ -1,6 +1,6 @@
 # Expanded Random Forest and XGBoost comparison
 
-These results replace the **initial comparison for the progress presentation**. Both methods retain all five original configurations and add 12 planned trials, for 17 configurations and 85 fits per method. The selected models use the highest mean development macro-F1. Both methods used identical prepared inputs, all 12 primary labels, and the same folds.
+This comparison records the **17-trial stage** of the two tree models. Both methods retain all five original configurations and add 12 planned trials, for 17 configurations and 85 fits per method. The selected models use the highest mean development macro-F1. Both methods used identical prepared inputs, all 12 primary labels, and the same folds.
 
 | Method | Initial macro-F1 | Expanded macro-F1 ± fold SD | Initial accuracy | Expanded accuracy |
 | --- | ---: | ---: | ---: | ---: |

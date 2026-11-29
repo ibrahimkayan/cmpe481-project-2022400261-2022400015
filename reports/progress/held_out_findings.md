@@ -1,5 +1,7 @@
 # Tree models on the shared FC 25 holdout
 
+The [six-method evaluation](six_method_evaluation.md) is the project-wide comparison.
+
 We selected each configuration using the five development folds, then refit it once on all **13,736 development players**. Both frozen models predicted the same **2,425 held-out players**. The models used the same 35 inputs and 12 primary labels. We computed the scores from their saved predictions after joining the recorded labels. The test was run for these two frozen methods before the later methods. Later architecture and tuning decisions use development data.
 
 ## Primary-position performance

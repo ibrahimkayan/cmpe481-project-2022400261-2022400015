@@ -142,7 +142,7 @@ def write_notes(report, initial, selected, total_roles, wide_errors, wide_matche
     dependency_file = "requirements-eda.txt" if report["model"] == "random_forest" else "requirements-xgboost.txt"
     text = f"""# {name} · expanded development results
 
-Use this report for the current comparison. The [initial results](../presentation/README.md) are preserved. We combined five initial configurations and 12 predeclared additions, for **17 configurations and 85 five-fold fits** per method. Every trial used the same 35 inputs, 12 labels, and saved development assignments. The held-out test is reserved for the final project.
+This report records the 17-configuration stage, comprising five initial configurations and 12 predeclared additions for **85 five-fold fits** per method. The shared 35 inputs, 12 labels and development assignments were used at this stage. See the [initial results](../presentation/README.md), the [completed search](../final_search/README.md), or the [six-method evaluation](../../../reports/progress/six_method_evaluation.md).
 
 | Selection stage | Configuration | Mean macro-F1 | Fold SD | Mean accuracy |
 | --- | --- | ---: | ---: | ---: |

@@ -94,16 +94,18 @@ Open the notebook with the `.venv` interpreter in VS Code and run all cells to g
 
 ## Working together
 
-Both teammates start from `main`, reproduce the prepared data locally, and use separate branches for model code and experiments. Keep the raw and generated CSVs and each teammate's `.venv` local. The repository tracks the source audit, shared split, data scripts, evaluation helpers, and dependency pins. Add model libraries to the shared requirements when their implementations are selected and verified.
+The shared branch contains all six model implementations, development records, and held-out evaluations. The raw download, prepared input table, and Python environment are local. The tracked evaluation predictions, experiment settings, and dependency files document how to reproduce the results.
 
 ## Six-method results and presentation materials
 
-The [six-method evaluation](reports/progress/six_method_evaluation.md) compares validation and held-out results for the whole project. Use the [comparison CSV](reports/progress/six_method_comparison.csv) for exact values.
+The [six-method evaluation](reports/progress/six_method_evaluation.md) compares the shared development and held-out results. Each test row matches its primary-position and any-listed-position metrics to the same saved predictions. The report also preserves the original published scores and explains where a frozen replay differed. The [comparison CSV](reports/progress/six_method_comparison.csv) contains the full-precision values.
 
-Open the [study guide](reports/progress/README.md) to find the shared setup, the model implementations, the presentation figures, and the comparison.
+Start with the [study guide](reports/progress/README.md) and the [six-method study notes](reports/progress/findings.md). They link to each implementation, tuning record, per-class report, and figure, as well as earlier analyses.
 
-- [Random Forest final development report](results/random_forest/final_search/README.md)
-- [XGBoost final development report](results/xgboost/final_search/README.md)
-- [FT-Transformer final development report](results/ft_transformer/final_search/README.md)
-- [Paired tree-model development comparison](results/xgboost/final_search/head_to_head.md)
-- [Three-method validation and test comparison](reports/progress/three_method_comparison.csv)
+Install the optional dependencies for the methods you want to run.
+
+- [Logistic Regression](requirements-logistic-regression.txt) and [RBF SVM](requirements-svm.txt)
+- [Random Forest reporting](requirements-eda.txt) and [XGBoost](requirements-xgboost.txt)
+- [MLP](requirements-mlp.txt) and [FT-Transformer](requirements-ft-transformer.txt)
+
+Regenerate the comparison from the saved test records with `python -m models.project_evaluation_report` in the project environment after preparing the audited dataset.
