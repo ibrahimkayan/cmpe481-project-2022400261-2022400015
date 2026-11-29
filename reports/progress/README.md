@@ -13,17 +13,22 @@ This branch brings the shared FC 25 setup and İbrahim's two completed methods i
 
 ## Model evidence
 
+All listed figures, model code, and experiment records are available in this checkout. The source links in the table point to the original commits.
+
 | Material | Random Forest | XGBoost |
 | --- | --- | --- |
 | Training implementation | [Model code](../../models/random_forest.py) | [Model code](../../models/xgboost_classifier.py) |
 | Final settings, selection and error analysis | [Final development report](../../results/random_forest/final_search/README.md) | [Final development report](../../results/xgboost/final_search/README.md) |
 | Tuning history | [Search curve](../../results/random_forest/final_search/search_progress.png) · [All 41 trials](../../results/random_forest/final_search/comparison.csv) | [Search curve](../../results/xgboost/final_search/search_progress.png) · [All 41 trials](../../results/xgboost/final_search/comparison.csv) |
 | Per-position results | [Confusion matrix](../../results/random_forest/final_search/validation_confusion_matrix.png) · [Class metrics](../../results/random_forest/final_search/per_class_metrics.csv) | [Confusion matrix](../../results/xgboost/final_search/validation_confusion_matrix.png) · [Class metrics](../../results/xgboost/final_search/per_class_metrics.csv) |
+| Earlier reports | [Initial five](../../results/random_forest/presentation/README.md) · [17-trial search](../../results/random_forest/extended_search/README.md) | [Initial five](../../results/xgboost/presentation/README.md) · [17-trial search](../../results/xgboost/extended_search/README.md) |
 | Alternative positions | [Diagnostic counts](../../results/random_forest/final_search/alternative_position_diagnostic.csv) | [Diagnostic counts](../../results/xgboost/final_search/alternative_position_diagnostic.csv) |
 | Feature importance | [Chart](../../results/random_forest/final_search/feature_importance.png) · [Analysis](../../results/random_forest/final_search/feature_importance.md) | [Chart](../../results/xgboost/final_search/feature_importance.png) · [Analysis](../../results/xgboost/final_search/feature_importance.md) |
 | Source branch and commit | [model/random-forest · dc32e00](https://github.com/ibrahimkayan/cmpe481-project-2022400261-2022400015/tree/dc32e00c76577eca74f8db88edbf6afd736ff2c6) | [model/xgboost · 3a7a4ec](https://github.com/ibrahimkayan/cmpe481-project-2022400261-2022400015/tree/3a7a4ec069a7f428b5e0ab7ee1766a2e7c08871e) |
 
 ## Comparison for the presentation
+
+The [17-trial paired figure](../../results/xgboost/extended_search/expanded_search_comparison.png) shows the earlier search results. The final comparison below uses the completed 41-trial searches.
 
 Use [comparison.csv](comparison.csv) for the slide table and the [paired fold report](../../results/xgboost/final_search/head_to_head.md) for the comparison behind it. The CSV records the selected configurations, development scores, fold variability and source commits. Add one row per additional method after checking that its reported means use the same shared folds and inputs.
 

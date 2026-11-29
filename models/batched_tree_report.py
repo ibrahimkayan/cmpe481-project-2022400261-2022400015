@@ -304,6 +304,9 @@ def compare_methods(forest_output, xgboost_output):
                         f"predicted as LM/RM had that wide midfield role listed as an alternative.")
     gap = xgb["macro_f1_mean"] - rf["macro_f1_mean"]
     fold_wins = int((paired["xgboost_minus_random_forest"] > 0).sum())
+    forest_report = "the Random Forest report in the supplied results directory"
+    if forest_output.resolve() == (PROJECT / "results/random_forest/final_search").resolve():
+        forest_report = "[Random Forest report](../../random_forest/final_search/README.md)"
     markdown = f"""# Random Forest and XGBoost final development comparison
 
 Both methods use identical development players, 35 inputs, 12 targets and five stratified validation folds. The holdout is reserved for the final project. The search plans were fixed in advance. Each method applied the same stopping rule to its own macro-F1 history.
@@ -318,7 +321,7 @@ Random Forest averages trees trained on bootstrap samples with randomly selected
 
 {chr(10).join(findings)}
 
-The [XGBoost report](README.md) and Random Forest's branch report document the search decisions, confusion matrices and per-class metrics. Present these as paired development results. The alternative-position diagnostic describes label overlap and the primary listed role defines the scores.
+The [XGBoost report](README.md) and {forest_report} document the search decisions, confusion matrices and per-class metrics. Present these as paired development results. The alternative-position diagnostic describes label overlap and the primary listed role defines the scores.
 """
     (xgboost_output / "head_to_head.md").write_text(markdown, encoding="utf-8", newline="\n")
 
@@ -354,8 +357,10 @@ def main():
     write_report(report, selected, plan, output,
                  (anchor_counts.loc["ALL"], anchor_errors, anchor_matches),
                  (final_counts.loc["ALL"], final_errors, final_matches))
-    if args.forest_results:
-        compare_methods(args.forest_results, output)
+    if args.model == "xgboost":
+        forest_results = args.forest_results or PROJECT / "results/random_forest/final_search"
+        if args.forest_results or forest_results.is_dir():
+            compare_methods(forest_results, output)
     print(f"Verified and saved {args.model} final development evidence in {output}")
 
 

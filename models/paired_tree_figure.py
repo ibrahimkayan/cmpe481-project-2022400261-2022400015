@@ -31,12 +31,16 @@ def selections(report):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--forest-ref", default="model/random-forest",
-                        help="Git revision containing the extended Random Forest results")
+    parser.add_argument("--forest-ref",
+                        help="Optional Git revision for the Random Forest report")
     args = parser.parse_args()
-    forest = json.loads(subprocess.check_output(
-        ["git", "show", f"{args.forest_ref}:{FOREST_REPORT}"], cwd=PROJECT, encoding="utf-8"
-    ))
+    if args.forest_ref:
+        payload = subprocess.check_output(
+            ["git", "show", f"{args.forest_ref}:{FOREST_REPORT}"], cwd=PROJECT, encoding="utf-8"
+        )
+    else:
+        payload = (PROJECT / FOREST_REPORT).read_text(encoding="utf-8")
+    forest = json.loads(payload)
     xgboost = json.loads((DIRECTORY / "combined_comparison.json").read_text(encoding="utf-8"))
     if any(forest[key] != xgboost[key] for key in ("prepared_data_sha256", "shared_split_sha256")):
         raise ValueError("The two methods do not share identical data and validation folds")

@@ -59,9 +59,9 @@ The development EDA showed overlap in crossing and dribbling ratings between wid
 
 ## Reproduction note
 
-The expanded search reads the committed initial score records and predictions. To rerun those initial fits, use a separate checkout, since the fit times in regenerated records change the archive checksum. To regenerate the paired figure, run `python -m models.paired_tree_figure --forest-ref model/random-forest` in the project environment with the expanded Random Forest commit available locally.
+The expanded search reads the committed initial score records and predictions. To rerun those initial fits, use a separate checkout, since the fit times in regenerated records change the archive checksum. To regenerate the paired figure from this checkout, run `python -m models.paired_tree_figure` in the project environment. It reads both 17-trial records from the results directories.
 
 ## Sources
 
 - [XGBoost expanded report](README.md), [configuration record](combined_comparison.json), and [validation predictions](selected_validation_predictions.csv).
-- Random Forest commit 1454de34cf44f8731ea42781feebc7ecf0126a74. On the Random Forest branch, the corresponding files are in results/random_forest/extended_search/.
+- [Random Forest expanded report](../../random_forest/extended_search/README.md), [configuration record](../../random_forest/extended_search/combined_comparison.json), and [validation predictions](../../random_forest/extended_search/selected_validation_predictions.csv). These results came from commit 1454de34cf44f8731ea42781feebc7ecf0126a74.

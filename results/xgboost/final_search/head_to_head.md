@@ -14,4 +14,4 @@ Random Forest averages trees trained on bootstrap samples with randomly selected
 - **Random Forest** had 12.1% LW recall and 12.9% RW recall. 202 of 317 wingers predicted as LM/RM had that wide midfield role listed as an alternative.
 - **XGBoost** had 23.8% LW recall and 25.4% RW recall. 141 of 237 wingers predicted as LM/RM had that wide midfield role listed as an alternative.
 
-The [XGBoost report](README.md) and Random Forest's branch report document the search decisions, confusion matrices and per-class metrics. Present these as paired development results. The alternative-position diagnostic describes label overlap and the primary listed role defines the scores.
+The [XGBoost report](README.md) and [Random Forest report](../../random_forest/final_search/README.md) document the search decisions, confusion matrices and per-class metrics. Present these as paired development results. The alternative-position diagnostic describes label overlap and the primary listed role defines the scores.
