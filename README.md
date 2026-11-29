@@ -88,8 +88,10 @@ Both teammates start from `main`, reproduce the prepared data locally, and use s
 
 ## Progress presentation
 
-Open the [study guide](reports/progress/README.md) to find the shared setup, both model implementations, the presentation figures, and the comparison.
+Open the [study guide](reports/progress/README.md) to find the shared setup, all three model implementations, the presentation figures, and the comparison.
 
 - [Random Forest final development report](results/random_forest/final_search/README.md)
 - [XGBoost final development report](results/xgboost/final_search/README.md)
-- [Paired development comparison](results/xgboost/final_search/head_to_head.md)
+- [FT-Transformer final development report](results/ft_transformer/final_search/README.md)
+- [Paired tree-model development comparison](results/xgboost/final_search/head_to_head.md)
+- [Three-method validation and test comparison](reports/progress/three_method_comparison.csv)

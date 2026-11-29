@@ -6,7 +6,7 @@ The model converts each of the 34 numerical features to a learned token and embe
 
 We used the same 35 inputs, 12 primary labels and five stratified development folds as the tree models. Inside each outer training set, a stratified 12% subset determined the epoch count using validation cross-entropy. We then initialized a fresh model, fitted preprocessing on the full outer training set, and trained it for the selected number of epochs. The shared outer validation players supplied the score. Any class weights were computed from the rows used to fit that model.
 
-We froze the candidate order before the search and evaluated **20 configurations** across all five folds. That means **100 scored fold refits**, each preceded by its inner training run. We used mean outer validation macro-F1 for selection and checked gains after batches of four. The search reached its predeclared 20-configuration cap. [Search plan](search_plan.json) · [All trials](comparison.csv) · [Batch decisions](batch_progress.csv) · [Search curve](search_progress.png)
+We froze the candidate order before the search and evaluated **20 configurations** across all five folds. That means **100 scored fold refits**, each preceded by its inner training run. We used mean outer validation macro-F1 for selection and checked gains after batches of four. The search reached its predeclared 20-configuration cap. The gain over the last two batches was +0.001825, with 0.003 as the stopping threshold. [Search plan](search_plan.json) · [All trials](comparison.csv) · [Batch decisions](batch_progress.csv) · [Search curve](search_progress.png)
 
 | Configuration | Mean validation macro-F1 | Fold SD | Mean accuracy |
 | --- | ---: | ---: | ---: |

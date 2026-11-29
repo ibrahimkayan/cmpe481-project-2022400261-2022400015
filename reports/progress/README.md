@@ -1,6 +1,6 @@
 # CMPE 481 progress presentation study guide
 
-This branch brings the shared FC 25 setup and İbrahim's two completed methods into one checkout. Start with the [findings and explanations](findings.md), then use the source links below to answer questions or choose figures. The comparison can be extended when Sami's results are ready.
+This branch brings the shared FC 25 setup and İbrahim's three completed methods into one checkout. Start with the [findings and explanations](findings.md), then use the source links below to answer questions or choose figures. The comparison can be extended when Sami's results are ready.
 
 ## Shared setup and exploratory analysis
 
@@ -11,7 +11,7 @@ This branch brings the shared FC 25 setup and İbrahim's two completed methods i
 | [Player assignments](../../Dataset/splits.csv), [data loader](../../project_data.py) and [shared metrics](../../evaluation.py) | Exact 15% holdout and five development folds, feature and label loading, and scoring |
 | [EDA notebook](../../notebooks/exploratory_data_analysis.ipynb), [class counts](../../results/eda/class_balance.png), [preferred foot by position](../../results/eda/preferred_foot_by_position.png) and [similar position skills](../../results/eda/nearby_position_skills.png) | How we examined class imbalance and overlapping positions |
 
-## Model evidence
+## Tree-model evidence
 
 Model-specific code is grouped in the Random Forest and XGBoost directories under `models/`. The search, comparison and frozen-evaluation scripts are shared. All listed figures, model code, and experiment records are available in this checkout. The source links in the table point to the original commits.
 
@@ -26,7 +26,21 @@ Model-specific code is grouped in the Random Forest and XGBoost directories unde
 | Feature importance | [Chart](../../results/random_forest/final_search/feature_importance.png) · [Analysis](../../results/random_forest/final_search/feature_importance.md) | [Chart](../../results/xgboost/final_search/feature_importance.png) · [Analysis](../../results/xgboost/final_search/feature_importance.md) |
 | Source branch and commit | [model/random-forest · dc32e00](https://github.com/ibrahimkayan/cmpe481-project-2022400261-2022400015/tree/dc32e00c76577eca74f8db88edbf6afd736ff2c6) | [model/xgboost · 3a7a4ec](https://github.com/ibrahimkayan/cmpe481-project-2022400261-2022400015/tree/3a7a4ec069a7f428b5e0ab7ee1766a2e7c08871e) |
 
+## FT-Transformer evidence
+
+- [Model code](../../models/ft_transformer/classifier.py) and [development runner](../../models/ft_transformer/experiments.py)
+- [Development report](../../results/ft_transformer/final_search/README.md), [search curve](../../results/ft_transformer/final_search/search_progress.png), and [learning curves](../../results/ft_transformer/final_search/learning_curves.png)
+- [Held-out report](../../results/ft_transformer/held_out/README.md), [test confusion matrix](../../results/ft_transformer/held_out/confusion_matrix.png), and [listed-position counts](../../results/ft_transformer/held_out/alternative_position_diagnostic.csv)
+
 ## Comparison for the presentation
+
+| Method | CV macro-F1 mean | CV fold SD | Test macro-F1 | Test primary accuracy | Test any listed hit rate |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Random Forest | 0.5993 | 0.0064 | 0.6138 | 75.09% | 88.70% |
+| XGBoost | 0.6174 | 0.0081 | 0.6222 | 75.26% | 89.44% |
+| FT-Transformer | 0.5936 | 0.0208 | 0.6091 | 73.86% | 88.41% |
+
+The [three-method comparison CSV](three_method_comparison.csv) adds the full counts and accuracy columns. All methods use the same five development folds and the same 2,425 test players. The any listed hit rate is supplementary.
 
 The [17-trial paired figure](../../results/xgboost/extended_search/expanded_search_comparison.png) shows the earlier search results. The final comparison below uses the completed 41-trial searches.
 

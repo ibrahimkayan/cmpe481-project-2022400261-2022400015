@@ -1,6 +1,7 @@
 """Verify FT-Transformer selection and generate development and holdout evidence."""
 
 import argparse
+import csv
 from functools import partial
 from statistics import mean, median_low, stdev
 
@@ -149,7 +150,9 @@ def development_report(report, winner, predictions, histories, plan):
         stop = (f"The gain over the last two batches was {last['last_two_batches_gain']:+.6f}, "
                 f"below {plan['minimum_recent_gain']:.3f}, so the search stopped.")
     else:
-        stop = f"The search reached its predeclared {plan['maximum_trials']}-configuration cap."
+        stop = (f"The search reached its predeclared {plan['maximum_trials']}-configuration cap. "
+                f"The gain over the last two batches was {last['last_two_batches_gain']:+.6f}, "
+                f"with {plan['minimum_recent_gain']:.3f} as the stopping threshold.")
     config_table = "\n".join(f"| {name} | {value} |" for name, value in winner["parameters"].items())
     fold_epochs = ", ".join(str(row["best_epoch"]) for row in winner["folds"])
     class_metrics = winner["pooled_validation"]["per_class"]
@@ -239,12 +242,15 @@ def held_out_report(plan):
     plot_position_confusion(MODEL, scores, chosen["configuration"], destination / "confusion_matrix.png",
                             evaluation="held-out test", partition="held-out", model_name=NAME)
     row = comparison_row(MODEL, chosen, scores, roles.loc["ALL"], model_name=NAME)
-    tree_rows = pd.read_csv(PROGRESS / "held_out_comparison.csv", float_precision="round_trip")
-    if list(tree_rows.columns) != list(row):
-        raise ValueError("The three methods must share the test comparison schema")
-    pd.concat([tree_rows, pd.DataFrame([row])], ignore_index=True).to_csv(
-        PROGRESS / "three_method_comparison.csv", index=False, lineterminator="\n",
-    )
+    with (PROGRESS / "held_out_comparison.csv").open(encoding="utf-8", newline="") as handle:
+        reader = csv.DictReader(handle)
+        if reader.fieldnames != list(row):
+            raise ValueError("The three methods must share the test comparison schema")
+        tree_rows = list(reader)
+    with (PROGRESS / "three_method_comparison.csv").open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(row), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows([*tree_rows, row])
     markdown = f"""# FT-Transformer on the shared FC 25 holdout
 
 We trained the frozen configuration **{chosen['configuration']}** on all **13,736 development players** for **{metrics['epochs']} epochs**. The compact neural network had **{metrics['trainable_parameters']:,} trainable parameters**. The model predicted the same **2,425 test players** as Random Forest and XGBoost. Development data determined the settings and epoch count.

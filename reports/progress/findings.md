@@ -1,4 +1,4 @@
-# Random Forest and XGBoost study notes
+# Progress presentation study notes
 
 ## What we predict
 
@@ -44,3 +44,11 @@ We shuffled one validation input at a time and measured the macro-F1 drop, repea
 2. Explain how a forest combines trees and how boosting adds them, then connect each final setting to how the model fits.
 3. Read the tuning curves at 17, 25, 33 and 41 trials and explain why both searches stopped.
 4. Read a winger row in one confusion matrix and explain recall, the alternative-position check, and what the feature importance figure adds.
+
+## FT-Transformer comparison
+
+The FT-Transformer learns a token for each feature and uses attention within a player row. A 12-class head reads the classification token. Each candidate first used an inner validation subset to choose the number of epochs, then retrained on the full outer training portion before scoring the shared validation fold. The 20 configurations used 100 scored fold refits. The last two batches added **0.0018** mean macro-F1 and the search reached its 20-trial cap. [Development report](../../results/ft_transformer/final_search/README.md) · [Learning curves](../../results/ft_transformer/final_search/learning_curves.png)
+
+The selected compact model scored **0.5936** mean validation macro-F1. We fixed **18 epochs** from development and refit on all 13,736 development players. Its held-out macro-F1 was **0.6091**, its primary accuracy was **73.86%**, and accepting listed alternatives yielded **88.41%**. [FT-Transformer held-out report](../../results/ft_transformer/held_out/README.md) · [Three-method table](three_method_comparison.csv)
+
+Look at the winger rows with both recall and precision in view. The proportion of actual wingers recovered and the reliability of a winger prediction answer different questions. [FT-Transformer test class metrics](../../results/ft_transformer/held_out/per_class_metrics.csv)
