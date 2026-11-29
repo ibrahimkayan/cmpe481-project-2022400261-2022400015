@@ -1,0 +1,280 @@
+{
+  "model": "ft_transformer",
+  "selection": "highest mean outer-fold macro-F1; earliest configuration breaks an exact tie",
+  "minimum_trials": 12,
+  "minimum_recent_gain": 0.003,
+  "maximum_trials": 20,
+  "epochs_cap": 45,
+  "early_stopping_patience": 7,
+  "inner_validation_fraction": 0.12,
+  "seed": 481,
+  "batch_size": 256,
+  "cpu_threads": 4,
+  "prepared_data_sha256": "d136551b96007941f18fc8254e4df41d153b9ebe4ade102d8f341aa6a59c8282",
+  "shared_split_sha256": "cc9d232fce174cbd6bb6eaf40ddf0a667df21694945215fb8258cbdda7e5a926",
+  "training_code_sha256": {
+    "models/ft_transformer/classifier.py": "2f082352304f16ae51a4def05da59704d80343543696bbee2243863434b05a99",
+    "models/ft_transformer/experiments.py": "8b7874aadb987419c23689b37565f74b2d16c51b889fa6e04cbecdaeaba14bb9",
+    "project_data.py": "b0aaeda96ccb79d37e45ab768e5de27b413792e136205ccb1030aac9cec052f2",
+    "evaluation.py": "e537faa064cc1a5db850f156f8f569b19f9df843ef45cb5acdab845fbfce9a26"
+  },
+  "versions": {
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1"
+  },
+  "batches": [
+    [
+      {
+        "configuration": "baseline",
+        "parameters": {
+          "token_width": 16,
+          "attention_blocks": 1,
+          "attention_heads": 2,
+          "dropout": 0.1,
+          "learning_rate": 0.003,
+          "weight_decay": 0.0001,
+          "class_weight": "none"
+        }
+      },
+      {
+        "configuration": "width_32",
+        "parameters": {
+          "token_width": 32,
+          "attention_blocks": 1,
+          "attention_heads": 2,
+          "dropout": 0.1,
+          "learning_rate": 0.003,
+          "weight_decay": 0.0001,
+          "class_weight": "none"
+        }
+      },
+      {
+        "configuration": "two_blocks",
+        "parameters": {
+          "token_width": 16,
+          "attention_blocks": 2,
+          "attention_heads": 2,
+          "dropout": 0.1,
+          "learning_rate": 0.003,
+          "weight_decay": 0.0001,
+          "class_weight": "none"
+        }
+      },
+      {
+        "configuration": "lower_rate",
+        "parameters": {
+          "token_width": 16,
+          "attention_blocks": 1,
+          "attention_heads": 2,
+          "dropout": 0.1,
+          "learning_rate": 0.0015,
+          "weight_decay": 0.0001,
+          "class_weight": "none"
+        }
+      }
+    ],
+    [
+      {
+        "configuration": "balanced",
+        "parameters": {
+          "token_width": 16,
+          "attention_blocks": 1,
+          "attention_heads": 2,
+          "dropout": 0.1,
+          "learning_rate": 0.003,
+          "weight_decay": 0.0001,
+          "class_weight": "balanced"
+        }
+      },
+      {
+        "configuration": "higher_dropout",
+        "parameters": {
+          "token_width": 16,
+          "attention_blocks": 1,
+          "attention_heads": 2,
+          "dropout": 0.2,
+          "learning_rate": 0.003,
+          "weight_decay": 0.0001,
+          "class_weight": "none"
+        }
+      },
+      {
+        "configuration": "width_32_balanced",
+        "parameters": {
+          "token_width": 32,
+          "attention_blocks": 1,
+          "attention_heads": 2,
+          "dropout": 0.1,
+          "learning_rate": 0.003,
+          "weight_decay": 0.0001,
+          "class_weight": "balanced"
+        }
+      },
+      {
+        "configuration": "two_blocks_balanced",
+        "parameters": {
+          "token_width": 16,
+          "attention_blocks": 2,
+          "attention_heads": 2,
+          "dropout": 0.1,
+          "learning_rate": 0.003,
+          "weight_decay": 0.0001,
+          "class_weight": "balanced"
+        }
+      }
+    ],
+    [
+      {
+        "configuration": "width_32_dropout",
+        "parameters": {
+          "token_width": 32,
+          "attention_blocks": 1,
+          "attention_heads": 2,
+          "dropout": 0.2,
+          "learning_rate": 0.003,
+          "weight_decay": 0.0001,
+          "class_weight": "none"
+        }
+      },
+      {
+        "configuration": "balanced_low_rate",
+        "parameters": {
+          "token_width": 16,
+          "attention_blocks": 1,
+          "attention_heads": 2,
+          "dropout": 0.1,
+          "learning_rate": 0.0015,
+          "weight_decay": 0.0001,
+          "class_weight": "balanced"
+        }
+      },
+      {
+        "configuration": "width_24_two_blocks",
+        "parameters": {
+          "token_width": 24,
+          "attention_blocks": 2,
+          "attention_heads": 2,
+          "dropout": 0.1,
+          "learning_rate": 0.002,
+          "weight_decay": 0.0001,
+          "class_weight": "none"
+        }
+      },
+      {
+        "configuration": "width_32_heads_4",
+        "parameters": {
+          "token_width": 32,
+          "attention_blocks": 1,
+          "attention_heads": 4,
+          "dropout": 0.1,
+          "learning_rate": 0.003,
+          "weight_decay": 0.0001,
+          "class_weight": "none"
+        }
+      }
+    ],
+    [
+      {
+        "configuration": "width_24_balanced",
+        "parameters": {
+          "token_width": 24,
+          "attention_blocks": 1,
+          "attention_heads": 2,
+          "dropout": 0.1,
+          "learning_rate": 0.003,
+          "weight_decay": 0.0001,
+          "class_weight": "balanced"
+        }
+      },
+      {
+        "configuration": "width_32_low_rate",
+        "parameters": {
+          "token_width": 32,
+          "attention_blocks": 1,
+          "attention_heads": 2,
+          "dropout": 0.1,
+          "learning_rate": 0.0015,
+          "weight_decay": 0.0001,
+          "class_weight": "none"
+        }
+      },
+      {
+        "configuration": "two_blocks_dropout",
+        "parameters": {
+          "token_width": 16,
+          "attention_blocks": 2,
+          "attention_heads": 2,
+          "dropout": 0.2,
+          "learning_rate": 0.003,
+          "weight_decay": 0.0001,
+          "class_weight": "none"
+        }
+      },
+      {
+        "configuration": "width_32_balanced_dropout",
+        "parameters": {
+          "token_width": 32,
+          "attention_blocks": 1,
+          "attention_heads": 2,
+          "dropout": 0.2,
+          "learning_rate": 0.003,
+          "weight_decay": 0.0001,
+          "class_weight": "balanced"
+        }
+      }
+    ],
+    [
+      {
+        "configuration": "width_24_no_dropout",
+        "parameters": {
+          "token_width": 24,
+          "attention_blocks": 1,
+          "attention_heads": 2,
+          "dropout": 0.0,
+          "learning_rate": 0.003,
+          "weight_decay": 0.0001,
+          "class_weight": "none"
+        }
+      },
+      {
+        "configuration": "two_blocks_low_rate",
+        "parameters": {
+          "token_width": 16,
+          "attention_blocks": 2,
+          "attention_heads": 2,
+          "dropout": 0.1,
+          "learning_rate": 0.0015,
+          "weight_decay": 0.0001,
+          "class_weight": "none"
+        }
+      },
+      {
+        "configuration": "balanced_stronger_decay",
+        "parameters": {
+          "token_width": 16,
+          "attention_blocks": 1,
+          "attention_heads": 2,
+          "dropout": 0.1,
+          "learning_rate": 0.003,
+          "weight_decay": 0.001,
+          "class_weight": "balanced"
+        }
+      },
+      {
+        "configuration": "width_32_heads_4_balanced",
+        "parameters": {
+          "token_width": 32,
+          "attention_blocks": 1,
+          "attention_heads": 4,
+          "dropout": 0.1,
+          "learning_rate": 0.003,
+          "weight_decay": 0.0001,
+          "class_weight": "balanced"
+        }
+      }
+    ]
+  ]
+}
