@@ -61,8 +61,7 @@ def provenance():
     }
 
 
-def run_fold(fold, settings):
-    train, validation = load_fold(fold)
+def train_xgboost(train, settings):
     transform = ColumnTransformer(
         [("category", OneHotEncoder(handle_unknown="ignore", sparse_output=False),
           list(CATEGORICAL_FEATURES))],
@@ -77,14 +76,23 @@ def run_fold(fold, settings):
     X_train = transform.fit_transform(train.X).astype(np.float32, copy=False)
     model.fit(X_train, target, sample_weight=weights)
     elapsed = perf_counter() - start
-    X_validation = transform.transform(validation.X).astype(np.float32, copy=False)
-    class_ids = model.predict(X_validation)
     if not np.array_equal(model.classes_, np.arange(len(POSITION_LABELS))):
         raise ValueError("Unexpected XGBoost classes")
-    prediction = np.asarray(POSITION_LABELS)[class_ids]
-    rounds = model.get_booster().num_boosted_rounds()
-    if rounds != settings["parameters"]["n_estimators"]:
+    if model.get_booster().num_boosted_rounds() != settings["parameters"]["n_estimators"]:
         raise ValueError("The model did not run the specified number of boosting rounds")
+    return transform, model, elapsed
+
+
+def predict_xgboost(transform, model, features):
+    matrix = transform.transform(features).astype(np.float32, copy=False)
+    return np.asarray(POSITION_LABELS)[model.predict(matrix)]
+
+
+def run_fold(fold, settings):
+    train, validation = load_fold(fold)
+    transform, model, elapsed = train_xgboost(train, settings)
+    prediction = predict_xgboost(transform, model, validation.X)
+    rounds = model.get_booster().num_boosted_rounds()
     scores = evaluate_predictions(validation.y, prediction)
     report = {
         "validation_fold": fold,
