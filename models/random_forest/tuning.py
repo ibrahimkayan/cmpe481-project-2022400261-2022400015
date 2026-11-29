@@ -1,7 +1,7 @@
 """Compare Random Forest configurations on the canonical five development folds.
 
 Run the baseline first, then run from the project root:
-    .venv/Scripts/python.exe -m models.random_forest_tuning
+    .venv/Scripts/python.exe -m models.random_forest.tuning
 """
 
 import csv
@@ -12,7 +12,7 @@ from statistics import mean, stdev
 import sklearn
 
 from evaluation import evaluate_predictions
-from models.random_forest import BASELINE_PARAMETERS, RESULTS_DIR, fit_forest
+from models.random_forest.classifier import BASELINE_PARAMETERS, RESULTS_DIR, fit_forest
 from project_data import load_fold
 from scripts.create_splits import DEVELOPMENT_FOLDS, SPLIT_FILE
 from scripts.prepare_data import OUTPUT_FILE, PROJECT

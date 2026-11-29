@@ -119,7 +119,7 @@ def verify_initial(archive, plan, folder, reference):
 def run_candidate(model, settings, folds):
     chunks, durations = [], {}
     if model == "random_forest":
-        from models.random_forest import fit_forest
+        from models.random_forest.classifier import fit_forest
 
         for fold, train, validation in folds:
             model_fit, prediction, elapsed = fit_forest(train, validation, settings["parameters"])
@@ -133,7 +133,7 @@ def run_candidate(model, settings, folds):
             }))
             durations[fold] = elapsed
     else:
-        from models.xgboost_classifier import run_fold
+        from models.xgboost.classifier import run_fold
 
         for fold, _, _ in folds:
             info, predictions = run_fold(fold, settings)

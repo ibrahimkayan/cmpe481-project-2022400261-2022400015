@@ -1,7 +1,7 @@
 """Run the FC 25 Random Forest baseline on the saved development folds.
 
 From the project root:
-    .venv/Scripts/python.exe -m models.random_forest --fold 1
+    .venv/Scripts/python.exe -m models.random_forest.classifier --fold 1
 Omit --fold to run all five development folds.
 """
 

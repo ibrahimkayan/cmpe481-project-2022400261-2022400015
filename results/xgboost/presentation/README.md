@@ -28,7 +28,7 @@ Prepare FC 25 using the project README. From the project root, install the packa
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements-xgboost.txt
-.\.venv\Scripts\python.exe -m models.xgboost_classifier
-.\.venv\Scripts\python.exe -m models.xgboost_classifier --tune
-.\.venv\Scripts\python.exe -m models.xgboost_report
+.\.venv\Scripts\python.exe -m models.xgboost.classifier
+.\.venv\Scripts\python.exe -m models.xgboost.classifier --tune
+.\.venv\Scripts\python.exe -m models.xgboost.report
 ```

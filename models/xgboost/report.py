@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 
 from evaluation import evaluate_predictions
-from models.xgboost_classifier import OUTPUT, provenance
+from models.xgboost.classifier import OUTPUT, provenance
 from scripts.create_splits import SPLIT_FILE
 from scripts.prepare_data import AUDIT_FILE, SOURCE_DIR
 
@@ -162,9 +162,9 @@ COMMANDS
     backtick = chr(96)
     commands = "\n".join((
         r".\.venv\Scripts\python.exe -m pip install -r requirements-xgboost.txt",
-        r".\.venv\Scripts\python.exe -m models.xgboost_classifier",
-        r".\.venv\Scripts\python.exe -m models.xgboost_classifier --tune",
-        r".\.venv\Scripts\python.exe -m models.xgboost_report",
+        r".\.venv\Scripts\python.exe -m models.xgboost.classifier",
+        r".\.venv\Scripts\python.exe -m models.xgboost.classifier --tune",
+        r".\.venv\Scripts\python.exe -m models.xgboost.report",
     ))
     note = note.replace("REQUIREMENTS", backtick + "requirements-xgboost.txt" + backtick)
     note = note.replace("COMMANDS", f"{backtick * 3}powershell\n{commands}\n{backtick * 3}")

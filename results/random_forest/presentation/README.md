@@ -17,7 +17,7 @@ The most-frequent-class reference scored 0.0255 mean macro-F1 and 18.09% mean ac
 ## Findings to explain
 
 1. **Default forest had the highest observed mean macro-F1.** The configuration scores are close. The fold standard deviation describes variation across the folds and gives no significance test for differences.
-2. **Overall accuracy hides the weakest positions.** The selected forest correctly predicted 9 of 290 left wingers and 10 of 303 right wingers. Of the 593 wingers, 351 were predicted as left or right midfielders. This is consistent with the crossing and dribbling overlap in the [EDA](../eda/nearby_position_skills.png).
+2. **Overall accuracy hides the weakest positions.** The selected forest correctly predicted 9 of 290 left wingers and 10 of 303 right wingers. Of the 593 wingers, 351 were predicted as left or right midfielders. This is consistent with the crossing and dribbling overlap in the [EDA](../../eda/nearby_position_skills.png).
 3. **Class weighting had mixed effects.** Right-winger recall rose from 3.3% to 6.3%. Left-winger recall moved from 3.1% to 1.7%. The weighted configuration's mean macro-F1 was 0.5773.
 
 Use the [configuration chart](configuration_comparison.png) for model selection and the [confusion matrix](validation_confusion_matrix.png) for the error analysis. The matrix percentages are normalized within each actual position. Diagonal cells show recall. The [per-class table](per_class_metrics.csv) and [full experiment record](../tuning/comparison.json) give exact values.
@@ -40,7 +40,7 @@ From the project root, in the Python environment with the prepared dataset:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements-eda.txt
-.\.venv\Scripts\python.exe -m models.random_forest
-.\.venv\Scripts\python.exe -m models.random_forest_tuning
-.\.venv\Scripts\python.exe -m models.random_forest_report
+.\.venv\Scripts\python.exe -m models.random_forest.classifier
+.\.venv\Scripts\python.exe -m models.random_forest.tuning
+.\.venv\Scripts\python.exe -m models.random_forest.report
 ```

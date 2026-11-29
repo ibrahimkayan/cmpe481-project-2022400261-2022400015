@@ -9,15 +9,15 @@ This branch brings the shared FC 25 setup and İbrahim's two completed methods i
 | [Project README](../../README.md) | Dataset source, 35 inputs, 12 position labels, split and reproduction commands |
 | [Dataset audit](../../Dataset/FIFA25/nyagami_source_and_audit.json) and [preparation script](../../scripts/prepare_data.py) | Raw snapshot fingerprint, feature allowlist and how the modeling table is built |
 | [Player assignments](../../Dataset/splits.csv), [data loader](../../project_data.py) and [shared metrics](../../evaluation.py) | Exact 15% holdout and five development folds, feature and label loading, and scoring |
-| [EDA notebook](../../notebooks/random_forest_eda.ipynb), [class counts](../../results/random_forest/eda/class_balance.png) and [similar position skills](../../results/random_forest/eda/nearby_position_skills.png) | How we examined class imbalance and overlapping positions |
+| [EDA notebook](../../notebooks/exploratory_data_analysis.ipynb), [class counts](../../results/eda/class_balance.png), [preferred foot by position](../../results/eda/preferred_foot_by_position.png) and [similar position skills](../../results/eda/nearby_position_skills.png) | How we examined class imbalance and overlapping positions |
 
 ## Model evidence
 
-All listed figures, model code, and experiment records are available in this checkout. The source links in the table point to the original commits.
+Model-specific code is grouped in the Random Forest and XGBoost directories under `models/`. The search, comparison and frozen-evaluation scripts are shared. All listed figures, model code, and experiment records are available in this checkout. The source links in the table point to the original commits.
 
 | Material | Random Forest | XGBoost |
 | --- | --- | --- |
-| Training implementation | [Model code](../../models/random_forest.py) | [Model code](../../models/xgboost_classifier.py) |
+| Training implementation | [Model code](../../models/random_forest/classifier.py) | [Model code](../../models/xgboost/classifier.py) |
 | Final settings, selection and error analysis | [Final development report](../../results/random_forest/final_search/README.md) | [Final development report](../../results/xgboost/final_search/README.md) |
 | Tuning history | [Search curve](../../results/random_forest/final_search/search_progress.png) · [All 41 trials](../../results/random_forest/final_search/comparison.csv) | [Search curve](../../results/xgboost/final_search/search_progress.png) · [All 41 trials](../../results/xgboost/final_search/comparison.csv) |
 | Per-position results | [Confusion matrix](../../results/random_forest/final_search/validation_confusion_matrix.png) · [Class metrics](../../results/random_forest/final_search/per_class_metrics.csv) | [Confusion matrix](../../results/xgboost/final_search/validation_confusion_matrix.png) · [Class metrics](../../results/xgboost/final_search/per_class_metrics.csv) |

@@ -14,7 +14,7 @@ import matplotlib.pyplot as plt
 from matplotlib.ticker import MaxNLocator, PercentFormatter
 import numpy as np
 
-from models.random_forest_tuning import TUNING_DIR
+from models.random_forest.tuning import TUNING_DIR
 from scripts.create_splits import SPLIT_FILE
 from scripts.prepare_data import AUDIT_FILE, SOURCE_DIR
 
@@ -244,7 +244,7 @@ The most-frequent-class reference scored {report["reference_most_frequent"]["mac
 ## Findings to explain
 
 1. **{DISPLAY[selected["name"]]} had the highest observed mean macro-F1.** The configuration scores are close. The fold standard deviation describes variation across the folds and gives no significance test for differences.
-2. **Overall accuracy hides the weakest positions.** The selected forest correctly predicted {winger_correct[0]} of {winger_total[0]} left wingers and {winger_correct[1]} of {winger_total[1]} right wingers. Of the {sum(winger_total)} wingers, {predicted_midfield} were predicted as left or right midfielders. This is consistent with the crossing and dribbling overlap in the [EDA](../eda/nearby_position_skills.png).
+2. **Overall accuracy hides the weakest positions.** The selected forest correctly predicted {winger_correct[0]} of {winger_total[0]} left wingers and {winger_correct[1]} of {winger_total[1]} right wingers. Of the {sum(winger_total)} wingers, {predicted_midfield} were predicted as left or right midfielders. This is consistent with the crossing and dribbling overlap in the [EDA](../../eda/nearby_position_skills.png).
 3. **Class weighting had mixed effects.** Right-winger recall rose from {baseline["pooled_validation"]["per_class"]["RW"]["recall"]:.1%} to {balanced["pooled_validation"]["per_class"]["RW"]["recall"]:.1%}. Left-winger recall moved from {baseline["pooled_validation"]["per_class"]["LW"]["recall"]:.1%} to {balanced["pooled_validation"]["per_class"]["LW"]["recall"]:.1%}. The weighted configuration's mean macro-F1 was {balanced["macro_f1_mean"]:.4f}.
 
 Use the [configuration chart](configuration_comparison.png) for model selection and the [confusion matrix](validation_confusion_matrix.png) for the error analysis. The matrix percentages are normalized within each actual position. Diagonal cells show recall. The [per-class table](per_class_metrics.csv) and [full experiment record](../tuning/comparison.json) give exact values.
@@ -263,9 +263,9 @@ From the project root, in the Python environment with the prepared dataset:
 
 ```powershell
 .\\.venv\\Scripts\\python.exe -m pip install -r requirements-eda.txt
-.\\.venv\\Scripts\\python.exe -m models.random_forest
-.\\.venv\\Scripts\\python.exe -m models.random_forest_tuning
-.\\.venv\\Scripts\\python.exe -m models.random_forest_report
+.\\.venv\\Scripts\\python.exe -m models.random_forest.classifier
+.\\.venv\\Scripts\\python.exe -m models.random_forest.tuning
+.\\.venv\\Scripts\\python.exe -m models.random_forest.report
 ```
 """
     (PRESENTATION_DIR / "README.md").write_text(note, encoding="utf-8", newline="\n")

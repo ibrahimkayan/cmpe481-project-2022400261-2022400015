@@ -23,14 +23,14 @@ IMPORTANCE_SEED = 481
 
 def fit_predictor(model, train, selected):
     if model == "random_forest":
-        from models.random_forest import train_forest
+        from models.random_forest.classifier import train_forest
 
         pipeline, seconds = train_forest(train, selected["parameters"])
         if pipeline.steps[-1][1].get_params(deep=False) != selected["parameters"]:
             raise ValueError("Random Forest did not use the frozen settings")
         return pipeline.predict, seconds
 
-    from models.xgboost_classifier import predict_xgboost, train_xgboost
+    from models.xgboost.classifier import predict_xgboost, train_xgboost
 
     transform, booster, seconds = train_xgboost(train, selected)
     return partial(predict_xgboost, transform, booster), seconds
