@@ -51,6 +51,7 @@ Alternative positions are an error diagnostic joined after predictions. The repo
 - [Search curve](search_progress.png) and [batch decisions](batch_progress.csv) show the improvement that triggered the stopping rule.
 - [Leading configurations](leading_configurations.png) and the [full trial table](comparison.csv) show which configurations were competitive.
 - [Validation confusion matrix](validation_confusion_matrix.png), [per-class metrics](per_class_metrics.csv), and [out-of-fold predictions](selected_validation_predictions.csv) support the error analysis. Each row of the confusion matrix is normalized by the number of actual players in that position.
+- [Feature importance](feature_importance.md) measures the loss in validation macro-F1 after shuffling individual features.
 - [Full experiment record](combined_comparison.json) contains fold scores, parameters, and the final choice. The [17-trial report](../extended_search/README.md) preserves the earlier stage.
 
 ## Reproduce
@@ -60,6 +61,11 @@ Prepare the audited FC 25 snapshot using the repository README and install the d
 ```powershell
 .\.venv\Scripts\python.exe -m models.batched_tree_search --model random_forest
 .\.venv\Scripts\python.exe -m models.batched_tree_report --model random_forest
+.\.venv\Scripts\python.exe -m models.frozen_tree --model random_forest --feature-importance
 ```
 
-With the final configuration frozen, the project evaluation can refit it on the entire development set before scoring the shared held-out set.
+Once all project methods are frozen, run the command below to refit this configuration on the full development set and evaluate the shared holdout. It saves accuracy, macro-F1, per-class results, a confusion matrix and player-level predictions under `results/random_forest/held_out/`.
+
+```powershell
+.\.venv\Scripts\python.exe -m models.frozen_tree --model random_forest --held-out
+```

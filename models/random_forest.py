@@ -29,7 +29,7 @@ BASELINE_PARAMETERS = {"n_estimators": 100, "random_state": 42}
 RESULTS_DIR = PROJECT / "results" / "random_forest" / "baseline"
 
 
-def fit_forest(train, validation, overrides=None):
+def train_forest(train, overrides=None):
     transform = ColumnTransformer(
         [("category", OneHotEncoder(handle_unknown="ignore"), list(CATEGORICAL_FEATURES))],
         remainder="passthrough",
@@ -41,7 +41,12 @@ def fit_forest(train, validation, overrides=None):
     fit_start = perf_counter()
     pipeline.fit(train.X, train.y)
     fit_seconds = perf_counter() - fit_start
-    return forest, pipeline.predict(validation.X), fit_seconds
+    return pipeline, fit_seconds
+
+
+def fit_forest(train, validation, overrides=None):
+    pipeline, fit_seconds = train_forest(train, overrides)
+    return pipeline.steps[-1][1], pipeline.predict(validation.X), fit_seconds
 
 
 def run_fold(fold):
