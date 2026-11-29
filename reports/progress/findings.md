@@ -26,7 +26,7 @@ Each method used five initial configurations, twelve follow-ups and three furthe
 | Random Forest | 0.5993 | 0.0064 | 73.44% |
 | XGBoost | 0.6174 | 0.0081 | 74.19% |
 
-XGBoost scored 0.0181 higher in mean macro-F1 and led on all five shared folds. It also led when we averaged pooled per-class F1 across the 11 outfield positions (0.5827 versus 0.5632). These comparisons describe performance on the development data used for selection. The held-out results will give a separate estimate. [Paired comparison](../../results/xgboost/final_search/head_to_head.md)
+XGBoost scored 0.0181 higher in mean macro-F1 and led on all five shared folds. It also led when we averaged pooled per-class F1 across the 11 outfield positions (0.5827 versus 0.5632). These comparisons describe performance on the development data used for selection. Use the [held-out report](held_out_findings.md) for the test results. [Paired comparison](../../results/xgboost/final_search/head_to_head.md)
 
 ### Why winger errors matter
 

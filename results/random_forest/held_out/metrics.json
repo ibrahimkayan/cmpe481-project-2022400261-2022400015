@@ -1,0 +1,293 @@
+{
+  "model": "random_forest",
+  "evaluation": "shared_held_out_test",
+  "selection_record_sha256": "2df50e6c96a3800351241ed5ab8ac433bce44c99699d8f532280877b0c8e48af",
+  "prepared_data_sha256": "d136551b96007941f18fc8254e4df41d153b9ebe4ade102d8f341aa6a59c8282",
+  "shared_split_sha256": "cc9d232fce174cbd6bb6eaf40ddf0a667df21694945215fb8258cbdda7e5a926",
+  "configuration": "followup_14",
+  "parameters": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": "balanced",
+    "criterion": "gini",
+    "max_depth": 18,
+    "max_features": 0.25,
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 200,
+    "n_jobs": 4,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "training_sample_weights": null,
+  "development_players": 13736,
+  "test_players": 2425,
+  "fit_seconds": 2.161634199997934,
+  "accuracy": 0.7509278350515464,
+  "macro_f1": 0.6138320493361022,
+  "per_class": {
+    "CAM": {
+      "precision": 0.5402298850574713,
+      "recall": 0.6527777777777778,
+      "f1-score": 0.5911949685534591,
+      "support": 144.0
+    },
+    "CB": {
+      "precision": 0.9584352078239609,
+      "recall": 0.8929384965831435,
+      "f1-score": 0.9245283018867925,
+      "support": 439.0
+    },
+    "CDM": {
+      "precision": 0.6492146596858639,
+      "recall": 0.62,
+      "f1-score": 0.6342710997442456,
+      "support": 200.0
+    },
+    "CM": {
+      "precision": 0.6869009584664537,
+      "recall": 0.7570422535211268,
+      "f1-score": 0.7202680067001676,
+      "support": 284.0
+    },
+    "GK": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 272.0
+    },
+    "LB": {
+      "precision": 0.7874396135265701,
+      "recall": 0.8956043956043956,
+      "f1-score": 0.8380462724935732,
+      "support": 182.0
+    },
+    "LM": {
+      "precision": 0.33774834437086093,
+      "recall": 0.35172413793103446,
+      "f1-score": 0.34459459459459457,
+      "support": 145.0
+    },
+    "LW": {
+      "precision": 0.1875,
+      "recall": 0.11764705882352941,
+      "f1-score": 0.14457831325301204,
+      "support": 51.0
+    },
+    "RB": {
+      "precision": 0.7767857142857143,
+      "recall": 0.90625,
+      "f1-score": 0.8365384615384616,
+      "support": 192.0
+    },
+    "RM": {
+      "precision": 0.3333333333333333,
+      "recall": 0.23880597014925373,
+      "f1-score": 0.2782608695652174,
+      "support": 134.0
+    },
+    "RW": {
+      "precision": 0.19444444444444445,
+      "recall": 0.12962962962962962,
+      "f1-score": 0.15555555555555556,
+      "support": 54.0
+    },
+    "ST": {
+      "precision": 0.909375,
+      "recall": 0.8871951219512195,
+      "f1-score": 0.8981481481481481,
+      "support": 328.0
+    }
+  },
+  "labels": [
+    "CAM",
+    "CB",
+    "CDM",
+    "CM",
+    "GK",
+    "LB",
+    "LM",
+    "LW",
+    "RB",
+    "RM",
+    "RW",
+    "ST"
+  ],
+  "confusion_matrix": [
+    [
+      94,
+      0,
+      0,
+      19,
+      0,
+      0,
+      12,
+      3,
+      0,
+      7,
+      2,
+      7
+    ],
+    [
+      0,
+      392,
+      24,
+      0,
+      0,
+      11,
+      0,
+      0,
+      12,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      11,
+      124,
+      45,
+      0,
+      12,
+      0,
+      0,
+      8,
+      0,
+      0,
+      0
+    ],
+    [
+      14,
+      0,
+      39,
+      215,
+      0,
+      8,
+      3,
+      0,
+      2,
+      3,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      272,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      2,
+      0,
+      2,
+      0,
+      163,
+      0,
+      0,
+      14,
+      1,
+      0,
+      0
+    ],
+    [
+      22,
+      0,
+      0,
+      13,
+      0,
+      10,
+      51,
+      10,
+      2,
+      21,
+      8,
+      8
+    ],
+    [
+      11,
+      0,
+      0,
+      0,
+      0,
+      0,
+      22,
+      6,
+      0,
+      7,
+      5,
+      0
+    ],
+    [
+      0,
+      4,
+      4,
+      5,
+      0,
+      2,
+      0,
+      0,
+      174,
+      2,
+      0,
+      1
+    ],
+    [
+      20,
+      0,
+      0,
+      11,
+      0,
+      1,
+      33,
+      5,
+      12,
+      32,
+      11,
+      9
+    ],
+    [
+      7,
+      0,
+      0,
+      2,
+      0,
+      0,
+      15,
+      4,
+      0,
+      15,
+      7,
+      4
+    ],
+    [
+      6,
+      0,
+      0,
+      1,
+      0,
+      0,
+      15,
+      4,
+      0,
+      8,
+      3,
+      291
+    ]
+  ]
+}

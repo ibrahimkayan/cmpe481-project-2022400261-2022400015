@@ -1,6 +1,6 @@
 # Random Forest and XGBoost final development comparison
 
-Both methods use identical development players, 35 inputs, 12 targets and five stratified validation folds. The holdout is reserved for the final project. The search plans were fixed in advance. Each method applied the same stopping rule to its own macro-F1 history.
+Both methods use identical development players, 35 inputs, 12 targets and five stratified validation folds. The [held-out report](../../../reports/progress/held_out_findings.md) documents test results separately. The search plans were fixed in advance. Each method applied the same stopping rule to its own macro-F1 history.
 
 | Method | Trials | Stopping reason | Last two batches | Macro-F1 | Fold SD | Accuracy | Pooled outfield macro-F1 |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |

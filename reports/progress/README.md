@@ -32,4 +32,8 @@ The [17-trial paired figure](../../results/xgboost/extended_search/expanded_sear
 
 Use [comparison.csv](comparison.csv) for the slide table and the [paired fold report](../../results/xgboost/final_search/head_to_head.md) for the comparison behind it. The CSV records the selected configurations, development scores, fold variability and source commits. Add one row per additional method after checking that its reported means use the same shared folds and inputs.
 
-The results here are from cross-validation on 13,736 development players. The shared 2,425-player holdout is reserved for the coordinated final evaluation.
+These cross-validation results summarize the 13,736 development players and explain model selection.
+
+## Held-out test for the frozen tree models
+
+The [held-out report](held_out_findings.md) and [test comparison CSV](held_out_comparison.csv) report primary-position macro-F1 and accuracy on the same 2,425 test players. The report includes a separate any listed position analysis and links to each model's confusion matrix and per-position results.

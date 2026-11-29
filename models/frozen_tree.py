@@ -136,7 +136,7 @@ def save_held_out(output, metadata, rows):
         staging.rename(output)
 
 
-def evaluate_held_out(model, selected, output):
+def evaluate_held_out(model, selected, output, selection_report):
     destination = output.parent / "held_out"
     if destination.exists():
         raise FileExistsError(f"Held-out results already exist: {destination}")
@@ -151,6 +151,8 @@ def evaluate_held_out(model, selected, output):
         "model": model,
         "evaluation": "shared_held_out_test",
         "selection_record_sha256": fingerprint(output / "combined_comparison.json"),
+        "prepared_data_sha256": selection_report["prepared_data_sha256"],
+        "shared_split_sha256": selection_report["shared_split_sha256"],
         "configuration": selected["configuration"],
         "parameters": selected["parameters"],
         "training_sample_weights": selected["training_sample_weights"],
@@ -173,11 +175,11 @@ def main():
     args = parser.parse_args()
     folder = PROJECT / "results" / args.model
     output = folder / "final_search"
-    _, selected, oof, _ = verify(args.model, folder, output)
+    selection_report, selected, oof, _ = verify(args.model, folder, output)
     if args.feature_importance:
         feature_importance(args.model, selected, oof, output)
     else:
-        evaluate_held_out(args.model, selected, output)
+        evaluate_held_out(args.model, selected, output, selection_report)
 
 
 if __name__ == "__main__":

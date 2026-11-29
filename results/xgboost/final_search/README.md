@@ -1,6 +1,6 @@
 # XGBoost final tuning and development results
 
-We reused the first 17 results (five initial configurations and 12 follow-ups), then trained **24 new configurations** on the same five stratified development folds. All **41 configurations** represent **205 fold fits** in total, including **120 new fits**. Every fit used the shared 35 inputs and 12 primary FC 25 positions. The 2,425 held-out players remain reserved for the project's final evaluation.
+We reused the first 17 results (five initial configurations and 12 follow-ups), then trained **24 new configurations** on the same five stratified development folds. All **41 configurations** represent **205 fold fits** in total, including **120 new fits**. Every fit used the shared 35 inputs and 12 primary FC 25 positions. The 2,425 held-out players provide a separate evaluation after configuration selection.
 
 | Selection stage | Configuration | Mean macro-F1 | Fold SD | Mean accuracy |
 | --- | --- | ---: | ---: | ---: |
@@ -66,7 +66,7 @@ Prepare the audited FC 25 snapshot using the repository README and install the d
 .\.venv\Scripts\python.exe -m models.frozen_tree --model xgboost --feature-importance
 ```
 
-Once all project methods are frozen, run the command below to refit this configuration on the full development set and evaluate the shared holdout. It saves accuracy, macro-F1, per-class results, a confusion matrix and player-level predictions under `results/xgboost/held_out/`.
+Run the command below to refit this frozen configuration on the full development set and evaluate the shared holdout. See the [study guide](../../../reports/progress/README.md) for the recorded results. It saves accuracy, macro-F1, per-class results, a confusion matrix and player-level predictions under `results/xgboost/held_out/`.
 
 ```powershell
 .\.venv\Scripts\python.exe -m models.frozen_tree --model xgboost --held-out

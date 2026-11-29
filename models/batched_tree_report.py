@@ -206,7 +206,7 @@ def write_report(report, selected, plan, output, anchor_roles, final_roles):
     code = chr(96)
     markdown = f"""# {name} final tuning and development results
 
-We reused the first 17 results (five initial configurations and 12 follow-ups), then trained **{len(trials) - 17} new configurations** on the same five stratified development folds. All **{len(trials)} configurations** represent **{len(trials) * 5} fold fits** in total, including **{(len(trials) - 17) * 5} new fits**. Every fit used the shared 35 inputs and 12 primary FC 25 positions. The 2,425 held-out players remain reserved for the project's final evaluation.
+We reused the first 17 results (five initial configurations and 12 follow-ups), then trained **{len(trials) - 17} new configurations** on the same five stratified development folds. All **{len(trials)} configurations** represent **{len(trials) * 5} fold fits** in total, including **{(len(trials) - 17) * 5} new fits**. Every fit used the shared 35 inputs and 12 primary FC 25 positions. The 2,425 held-out players provide a separate evaluation after configuration selection.
 
 | Selection stage | Configuration | Mean macro-F1 | Fold SD | Mean accuracy |
 | --- | --- | ---: | ---: | ---: |
@@ -261,7 +261,7 @@ Prepare the audited FC 25 snapshot using the repository README and install the d
 .\\.venv\\Scripts\\python.exe -m models.frozen_tree --model {model} --feature-importance
 {code * 3}
 
-Once all project methods are frozen, run the command below to refit this configuration on the full development set and evaluate the shared holdout. It saves accuracy, macro-F1, per-class results, a confusion matrix and player-level predictions under {code}results/{model}/held_out/{code}.
+Run the command below to refit this frozen configuration on the full development set and evaluate the shared holdout. See the [study guide](../../../reports/progress/README.md) for the recorded results. It saves accuracy, macro-F1, per-class results, a confusion matrix and player-level predictions under {code}results/{model}/held_out/{code}.
 
 {code * 3}powershell
 .\\.venv\\Scripts\\python.exe -m models.frozen_tree --model {model} --held-out
@@ -309,7 +309,7 @@ def compare_methods(forest_output, xgboost_output):
         forest_report = "[Random Forest report](../../random_forest/final_search/README.md)"
     markdown = f"""# Random Forest and XGBoost final development comparison
 
-Both methods use identical development players, 35 inputs, 12 targets and five stratified validation folds. The holdout is reserved for the final project. The search plans were fixed in advance. Each method applied the same stopping rule to its own macro-F1 history.
+Both methods use identical development players, 35 inputs, 12 targets and five stratified validation folds. The [held-out report](../../../reports/progress/held_out_findings.md) documents test results separately. The search plans were fixed in advance. Each method applied the same stopping rule to its own macro-F1 history.
 
 | Method | Trials | Stopping reason | Last two batches | Macro-F1 | Fold SD | Accuracy | Pooled outfield macro-F1 |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |

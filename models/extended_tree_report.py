@@ -92,15 +92,22 @@ def plot_comparison(report, initial, output):
 
 
 def plot_confusion(report, selected, output):
-    pool = selected["pooled_validation"]
+    configuration = selected["configuration"]
+    plot_position_confusion(
+        report["model"], selected["pooled_validation"], DISPLAY.get(configuration, configuration),
+        output / "validation_confusion_matrix.png", evaluation="validation", partition="development",
+    )
+
+
+def plot_position_confusion(model, pool, configuration, path, *, evaluation, partition):
     labels = pool["labels"]
     counts = np.asarray(pool["confusion_matrix"])
     rates = 100 * counts / counts.sum(axis=1, keepdims=True)
-    name = NAMES[report["model"]]
+    name = NAMES[model]
     fig, ax = plt.subplots(figsize=(9.5, 8.2), layout="constrained")
-    fig.suptitle(f"{name}: validation confusion matrix", fontsize=16, fontweight="bold")
-    ax.set_title(f"{DISPLAY.get(selected['configuration'], selected['configuration'])} | {counts.sum():,} development players", fontsize=10)
-    colors = "Greens" if report["model"] == "random_forest" else "Blues"
+    fig.suptitle(f"{name}: {evaluation} confusion matrix", fontsize=16, fontweight="bold")
+    ax.set_title(f"{configuration} | {counts.sum():,} {partition} players", fontsize=10)
+    colors = "Greens" if model == "random_forest" else "Blues"
     heat = ax.imshow(rates, vmin=0, vmax=100, cmap=colors)
     for row, col in np.ndindex(rates.shape):
         value = rates[row, col]
@@ -114,7 +121,7 @@ def plot_confusion(report, selected, output):
     ax.set_xlabel("Predicted position")
     ax.set_ylabel("Actual position (support)")
     fig.colorbar(heat, ax=ax, shrink=0.84, format=PercentFormatter(), label="Share of actual position")
-    fig.savefig(output / "validation_confusion_matrix.png", dpi=160)
+    fig.savefig(path, dpi=160)
     plt.close(fig)
 
 
