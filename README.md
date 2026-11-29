@@ -82,6 +82,16 @@ For a neural network, use `POSITION_LABELS` to encode class indices and convert 
 
 Use `load_development()` to fit with all development players once settings are fixed. Use `load_test()` for the final evaluation. Reuse the tracked split in normal development. To verify the split can be reproduced, run `.\.venv\Scripts\python.exe scripts\create_splits.py`. The script checks an existing assignment file against its regenerated result.
 
+## Exploratory data analysis
+
+The [shared EDA notebook](notebooks/exploratory_data_analysis.ipynb) examines class balance, preferred foot and skill overlap using the development players. Complete the quick start, then install the [optional EDA dependencies](requirements-eda.txt).
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-eda.txt
+```
+
+Open the notebook with the `.venv` interpreter in VS Code and run all cells to generate the figures in `results/eda/`.
+
 ## Working together
 
 Both teammates start from `main`, reproduce the prepared data locally, and use separate branches for model code and experiments. Keep the raw and generated CSVs and each teammate's `.venv` local. The repository tracks the source audit, shared split, data scripts, evaluation helpers, and dependency pins. Add model libraries to the shared requirements when their implementations are selected and verified.
