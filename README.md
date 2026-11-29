@@ -85,3 +85,7 @@ Use `load_development()` to fit with all development players once settings are f
 ## Working together
 
 Both teammates start from `main`, reproduce the prepared data locally, and use separate branches for model code and experiments. Keep the raw and generated CSVs and each teammate's `.venv` local. The repository tracks the source audit, shared split, data scripts, evaluation helpers, and dependency pins. Add model libraries to the shared requirements when their implementations are selected and verified.
+
+## Random Forest results
+
+The [final development report](results/random_forest/final_search/README.md) contains the frozen configuration, tuning decisions, validation scores and error analysis. The [17-trial report](results/random_forest/extended_search/README.md) records the earlier stage. The shared holdout remains reserved for final project evaluation.
