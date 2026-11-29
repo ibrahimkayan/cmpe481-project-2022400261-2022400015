@@ -9,6 +9,18 @@ These results replace the **initial comparison for the progress presentation**. 
 
 Both selections gained macro-F1 with slightly lower accuracy than their initial winners. The selected Random Forest uses balanced class weights, 200 trees, and considers 35% of encoded input features at each split. The selected XGBoost uses balanced training sample weights, 300 rounds, a 0.05 learning rate, depth 4, 85% row sampling, and 80% feature sampling. These configurations change several settings together. The full experiment records preserve the individual trials.
 
+## How to explain the 5 + 12 search
+
+1. **Initial search.** We ran one baseline and four targeted variants per method to establish the first comparison.
+2. **Expanded search.** After reviewing those five runs, we fixed 12 additional configurations per method before fitting them. The Random Forest search expanded tree count, features considered per split, and combinations with class weighting. The XGBoost search expanded learning-rate and round-count pairs, depth, regularization, and sampling.
+3. **Selection.** Each configuration used the same five development folds. We selected the highest mean macro-F1 across **all 17** for each method. Accuracy, class-level precision and recall, and the confusion matrices describe the trade-offs. We reserve the test set for the final comparison.
+
+> We first evaluated five configurations per method, then planned twelve more based on what we learned. Every configuration used the same validation players and the same selection metric. We selected the highest mean macro-F1 because it averages performance equally across the twelve positions.
+
+The expanded search covers the tested settings. It gives no guarantee of a global optimum. Fold standard deviation describes variation across folds, and the held-out test will provide the final comparison.
+
+![Initial and expanded macro-F1 and winger recall for both models](expanded_search_comparison.png)
+
 ## Paired development results
 
 Each pair of predictions was joined by player ID, validation fold, and actual position. One pair exists for each of the 13,736 development players.
@@ -40,6 +52,14 @@ XGBoost identified **134 of 593** wingers as their exact primary position. Rando
 | XGBoost | 1,949 / 3,579 | 54.5% |
 
 The alternative list was joined after prediction. Its matches reveal overlap between recorded roles. The main results still score the exact primary position. Since the five development folds guided selection, the held-out test remains the final comparison after all six models are fixed.
+
+## Connect the results to the EDA
+
+The development EDA showed overlap in crossing and dribbling ratings between wide midfielders and wingers. The confusion matrices show this pattern in both models. The expanded models identify more wingers, but their low winger precision shows how often they assign those labels to players with other primary positions. The alternative-position diagnostic adds context for some mistakes without changing the target or the main metrics. These checks describe the observed errors; the results do not isolate the causal effect of an individual skill rating.
+
+## Reproduction note
+
+The expanded search reads the committed initial score records and predictions. To rerun those initial fits, use a separate checkout, since the fit times in regenerated records change the archive checksum. To regenerate the paired figure, run `python -m models.paired_tree_figure --forest-ref model/random-forest` in the project environment with the expanded Random Forest commit available locally.
 
 ## Sources
 
