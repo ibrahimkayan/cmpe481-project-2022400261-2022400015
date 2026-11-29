@@ -1,0 +1,2926 @@
+{
+  "model": "multinomial logistic regression",
+  "C": 10,
+  "class_weight": "balanced",
+  "note": "Coefficients on standardized inputs, mean and std over the five development folds. In a softmax model, compare a feature's coefficients across positions rather than reading one value alone. Highly correlated inputs can share or offset their weights.",
+  "top_features_by_position": {
+    "GK": {
+      "top_positive": [
+        {
+          "feature": "reactions",
+          "mean": 1.2676911583848391,
+          "std": 0.016645972384857162,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "age",
+          "mean": 0.7910177469741739,
+          "std": 0.004243108322036691,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "jumping",
+          "mean": 0.6840423331233773,
+          "std": 0.009673644436211321,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "shot_power",
+          "mean": 0.5023121707919533,
+          "std": 0.021650317513585766,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "weight_kg",
+          "mean": 0.3803794869440733,
+          "std": 0.022965343511146895,
+          "same_sign_in_all_folds": true
+        }
+      ],
+      "top_negative": [
+        {
+          "feature": "right_footed",
+          "mean": -0.9325091770040208,
+          "std": 0.02926464288818863,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "heading_accuracy",
+          "mean": -0.86683350957431,
+          "std": 0.01838541686619215,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "dribbling",
+          "mean": -0.8312007261313317,
+          "std": 0.02175358867144182,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "attacking_positioning",
+          "mean": -0.8199699867063125,
+          "std": 0.027285059347515857,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "crossing",
+          "mean": -0.6508900966512072,
+          "std": 0.024664868194889934,
+          "same_sign_in_all_folds": true
+        }
+      ]
+    },
+    "CB": {
+      "top_positive": [
+        {
+          "feature": "def_awareness",
+          "mean": 4.422072943907205,
+          "std": 0.16926025313727405,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "interceptions",
+          "mean": 2.842480012409965,
+          "std": 0.3877578631815361,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "heading_accuracy",
+          "mean": 1.919944900763385,
+          "std": 0.1262276697684687,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "standing_tackle",
+          "mean": 1.7056726348484204,
+          "std": 0.20745477678148647,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "sliding_tackle",
+          "mean": 1.6459237218682894,
+          "std": 0.41222442616256444,
+          "same_sign_in_all_folds": true
+        }
+      ],
+      "top_negative": [
+        {
+          "feature": "attacking_positioning",
+          "mean": -2.5674555522123965,
+          "std": 0.15409684711032434,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "crossing",
+          "mean": -2.526601847127247,
+          "std": 0.11824885864330831,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "finishing",
+          "mean": -2.357318101195683,
+          "std": 0.2583561805715825,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "dribbling",
+          "mean": -1.8583888621349243,
+          "std": 0.23530868064922425,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "short_passing",
+          "mean": -1.3510124163894643,
+          "std": 0.09454703202384586,
+          "same_sign_in_all_folds": true
+        }
+      ]
+    },
+    "LB": {
+      "top_positive": [
+        {
+          "feature": "crossing",
+          "mean": 2.574226661613179,
+          "std": 0.23773311736258101,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "sliding_tackle",
+          "mean": 2.5229556919625993,
+          "std": 0.45489974244416126,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "heading_accuracy",
+          "mean": 1.313892591785793,
+          "std": 0.2741138572089327,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "interceptions",
+          "mean": 1.246428871398267,
+          "std": 0.17257709981729272,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "def_awareness",
+          "mean": 1.0974054165091292,
+          "std": 0.3774076462818939,
+          "same_sign_in_all_folds": true
+        }
+      ],
+      "top_negative": [
+        {
+          "feature": "right_footed",
+          "mean": -3.3176384624857302,
+          "std": 0.09796748449693676,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "finishing",
+          "mean": -2.1424813701277587,
+          "std": 0.19233550039846467,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "attacking_positioning",
+          "mean": -1.6131613462786394,
+          "std": 0.23017225072522146,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "long_passing",
+          "mean": -1.4113100231580518,
+          "std": 0.1706165425848797,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "jumping",
+          "mean": -1.097859782969179,
+          "std": 0.2128598243954691,
+          "same_sign_in_all_folds": true
+        }
+      ]
+    },
+    "RB": {
+      "top_positive": [
+        {
+          "feature": "right_footed",
+          "mean": 4.440242785129062,
+          "std": 0.19657350165814333,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "crossing",
+          "mean": 3.2422600078273835,
+          "std": 0.07911542173401363,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "sliding_tackle",
+          "mean": 2.602242727812233,
+          "std": 0.18199463408613398,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "standing_tackle",
+          "mean": 1.4722621391253654,
+          "std": 0.18573964635102813,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "interceptions",
+          "mean": 1.0107747985964521,
+          "std": 0.2503425524345383,
+          "same_sign_in_all_folds": true
+        }
+      ],
+      "top_negative": [
+        {
+          "feature": "finishing",
+          "mean": -1.9744989078319894,
+          "std": 0.10796045318800773,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "attacking_positioning",
+          "mean": -1.5318533516984205,
+          "std": 0.16617907145751287,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "long_passing",
+          "mean": -1.1353761237498097,
+          "std": 0.23074438082713958,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "vision",
+          "mean": -1.0223180863053514,
+          "std": 0.03887505668223065,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "short_passing",
+          "mean": -0.890451556778934,
+          "std": 0.2784735566038672,
+          "same_sign_in_all_folds": true
+        }
+      ]
+    },
+    "CDM": {
+      "top_positive": [
+        {
+          "feature": "def_awareness",
+          "mean": 2.2183957177192712,
+          "std": 0.13857154889132917,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "interceptions",
+          "mean": 1.986758102097797,
+          "std": 0.054292133487398975,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "short_passing",
+          "mean": 1.6798229317290736,
+          "std": 0.09251201727800766,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "standing_tackle",
+          "mean": 1.3861774941171165,
+          "std": 0.09036399449601647,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "long_passing",
+          "mean": 1.2542612747058588,
+          "std": 0.13331836995389354,
+          "same_sign_in_all_folds": true
+        }
+      ],
+      "top_negative": [
+        {
+          "feature": "crossing",
+          "mean": -3.089237396060557,
+          "std": 0.028138207643747803,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "attacking_positioning",
+          "mean": -2.668191584218811,
+          "std": 0.10462311455978338,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "finishing",
+          "mean": -1.7554485371514768,
+          "std": 0.07497187165233456,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "dribbling",
+          "mean": -1.366974340128818,
+          "std": 0.22330424707334803,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "sprint_speed",
+          "mean": -0.8572764331615677,
+          "std": 0.037364475311412224,
+          "same_sign_in_all_folds": true
+        }
+      ]
+    },
+    "CM": {
+      "top_positive": [
+        {
+          "feature": "long_passing",
+          "mean": 2.010589885812156,
+          "std": 0.13020066828315602,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "short_passing",
+          "mean": 1.621497484942015,
+          "std": 0.10174697395140218,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "vision",
+          "mean": 1.4765380810671487,
+          "std": 0.12751381794148706,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "standing_tackle",
+          "mean": 0.9206627240376734,
+          "std": 0.15719074596324317,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "interceptions",
+          "mean": 0.8684220161676511,
+          "std": 0.10535049398301445,
+          "same_sign_in_all_folds": true
+        }
+      ],
+      "top_negative": [
+        {
+          "feature": "crossing",
+          "mean": -2.888524286389723,
+          "std": 0.10582191825421329,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "sliding_tackle",
+          "mean": -1.4987008703312394,
+          "std": 0.03053141209351978,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "dribbling",
+          "mean": -0.9126077216998166,
+          "std": 0.09251546864061194,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "def_awareness",
+          "mean": -0.8564575124232939,
+          "std": 0.07889675154576642,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "finishing",
+          "mean": -0.8229572460566452,
+          "std": 0.09256767262842035,
+          "same_sign_in_all_folds": true
+        }
+      ]
+    },
+    "CAM": {
+      "top_positive": [
+        {
+          "feature": "vision",
+          "mean": 1.645003056200838,
+          "std": 0.1301602960873321,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "finishing",
+          "mean": 1.3133143194986427,
+          "std": 0.1365895851694781,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "short_passing",
+          "mean": 1.284526677951464,
+          "std": 0.15849096056407408,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "long_passing",
+          "mean": 0.8221957638958879,
+          "std": 0.17837662061161863,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "skill_moves",
+          "mean": 0.5403427111688857,
+          "std": 0.014837032159703228,
+          "same_sign_in_all_folds": true
+        }
+      ],
+      "top_negative": [
+        {
+          "feature": "crossing",
+          "mean": -1.9907528861237103,
+          "std": 0.05974788395141998,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "interceptions",
+          "mean": -1.1828316737867521,
+          "std": 0.13638507873459219,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "sliding_tackle",
+          "mean": -0.9019716578110545,
+          "std": 0.14054618954762782,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "def_awareness",
+          "mean": -0.8772585340081269,
+          "std": 0.1560719823725248,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "standing_tackle",
+          "mean": -0.7830005868923265,
+          "std": 0.10139689505657452,
+          "same_sign_in_all_folds": true
+        }
+      ]
+    },
+    "LM": {
+      "top_positive": [
+        {
+          "feature": "dribbling",
+          "mean": 1.9707223985124793,
+          "std": 0.15972587982114386,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "crossing",
+          "mean": 1.924784165829899,
+          "std": 0.039147516450502365,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "attacking_positioning",
+          "mean": 1.1106339331191744,
+          "std": 0.2424417668971241,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "finishing",
+          "mean": 0.9658564976021194,
+          "std": 0.0951261785103534,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "skill_moves",
+          "mean": 0.7056654345354093,
+          "std": 0.027467310783078937,
+          "same_sign_in_all_folds": true
+        }
+      ],
+      "top_negative": [
+        {
+          "feature": "interceptions",
+          "mean": -1.210013893422469,
+          "std": 0.07679481308236184,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "sliding_tackle",
+          "mean": -0.9693624352496955,
+          "std": 0.10170981673617194,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "def_awareness",
+          "mean": -0.8078082435809143,
+          "std": 0.04718447532127173,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "standing_tackle",
+          "mean": -0.6121943291564922,
+          "std": 0.14260971406094028,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "composure",
+          "mean": -0.4673023091530715,
+          "std": 0.09379231504079645,
+          "same_sign_in_all_folds": true
+        }
+      ]
+    },
+    "RM": {
+      "top_positive": [
+        {
+          "feature": "crossing",
+          "mean": 2.303649223020504,
+          "std": 0.09970947435954726,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "dribbling",
+          "mean": 1.3698958265314998,
+          "std": 0.13506642735883845,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "attacking_positioning",
+          "mean": 1.230762508723077,
+          "std": 0.1798783954094601,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "finishing",
+          "mean": 0.9006508052907811,
+          "std": 0.12940889237853764,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "skill_moves",
+          "mean": 0.6845015654668825,
+          "std": 0.03191797849620646,
+          "same_sign_in_all_folds": true
+        }
+      ],
+      "top_negative": [
+        {
+          "feature": "standing_tackle",
+          "mean": -1.1165269298860565,
+          "std": 0.13972490106184385,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "interceptions",
+          "mean": -0.9632029503631857,
+          "std": 0.03875660062779009,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "def_awareness",
+          "mean": -0.8816611518233853,
+          "std": 0.09854513312889535,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "sliding_tackle",
+          "mean": -0.6069577585422514,
+          "std": 0.1750884760354328,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "composure",
+          "mean": -0.48066742200346085,
+          "std": 0.12731751390905566,
+          "same_sign_in_all_folds": true
+        }
+      ]
+    },
+    "LW": {
+      "top_positive": [
+        {
+          "feature": "dribbling",
+          "mean": 2.3876632636031223,
+          "std": 0.301417167394013,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "attacking_positioning",
+          "mean": 1.43809474776018,
+          "std": 0.1479939014761215,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "crossing",
+          "mean": 1.414123979714227,
+          "std": 0.1193372898816502,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "finishing",
+          "mean": 0.9098851656934099,
+          "std": 0.231309476531584,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "acceleration",
+          "mean": 0.7922751196070742,
+          "std": 0.07301343134913221,
+          "same_sign_in_all_folds": true
+        }
+      ],
+      "top_negative": [
+        {
+          "feature": "interceptions",
+          "mean": -1.4792737191841352,
+          "std": 0.18558054223182754,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "def_awareness",
+          "mean": -1.1457804797975715,
+          "std": 0.08569699499175022,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "standing_tackle",
+          "mean": -1.0828202920637024,
+          "std": 0.16056453924059264,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "sliding_tackle",
+          "mean": -0.8187048440976786,
+          "std": 0.20348452842777648,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "short_passing",
+          "mean": -0.4795956757484676,
+          "std": 0.1936430762304543,
+          "same_sign_in_all_folds": true
+        }
+      ]
+    },
+    "RW": {
+      "top_positive": [
+        {
+          "feature": "crossing",
+          "mean": 2.043973141374032,
+          "std": 0.08903202091362404,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "attacking_positioning",
+          "mean": 1.9122137324130462,
+          "std": 0.17794501394512405,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "dribbling",
+          "mean": 1.815294318882305,
+          "std": 0.31579587388258723,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "finishing",
+          "mean": 1.5897493017692523,
+          "std": 0.13851121861713925,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "skill_moves",
+          "mean": 0.62896849731033,
+          "std": 0.05185642105404336,
+          "same_sign_in_all_folds": true
+        }
+      ],
+      "top_negative": [
+        {
+          "feature": "def_awareness",
+          "mean": -1.2820173025720394,
+          "std": 0.08060620540274889,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "interceptions",
+          "mean": -1.1952398969654578,
+          "std": 0.0849101474714837,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "short_passing",
+          "mean": -1.013202201753226,
+          "std": 0.07326788011950176,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "standing_tackle",
+          "mean": -1.000207094349684,
+          "std": 0.1670272921791191,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "sliding_tackle",
+          "mean": -0.8265398270924424,
+          "std": 0.09041867980258808,
+          "same_sign_in_all_folds": true
+        }
+      ]
+    },
+    "ST": {
+      "top_positive": [
+        {
+          "feature": "finishing",
+          "mean": 3.9454451559967127,
+          "std": 0.29757302795486656,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "attacking_positioning",
+          "mean": 3.72889335303069,
+          "std": 0.15933800433605563,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "volleys",
+          "mean": 0.8342953353928151,
+          "std": 0.1294120567700677,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "heading_accuracy",
+          "mean": 0.5159221737792886,
+          "std": 0.14139310231838784,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "reactions",
+          "mean": 0.4391670234017532,
+          "std": 0.09987404662667088,
+          "same_sign_in_all_folds": true
+        }
+      ],
+      "top_negative": [
+        {
+          "feature": "crossing",
+          "mean": -2.357010667026777,
+          "std": 0.1017646088463371,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "def_awareness",
+          "mean": -2.013871182551609,
+          "std": 0.12627368640945105,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "dribbling",
+          "mean": -1.6938116383567952,
+          "std": 0.2658828958552601,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "vision",
+          "mean": -1.4655089413124134,
+          "std": 0.11181794733723534,
+          "same_sign_in_all_folds": true
+        },
+        {
+          "feature": "interceptions",
+          "mean": -1.4346050650515225,
+          "std": 0.20609316486776855,
+          "same_sign_in_all_folds": true
+        }
+      ]
+    }
+  },
+  "coefficients": {
+    "GK": {
+      "acceleration": {
+        "mean": -0.6071856779293376,
+        "std": 0.012477384933322046,
+        "same_sign_in_all_folds": true
+      },
+      "sprint_speed": {
+        "mean": -0.615979443027409,
+        "std": 0.025238695699862337,
+        "same_sign_in_all_folds": true
+      },
+      "agility": {
+        "mean": -0.2870846268024264,
+        "std": 0.013111137695986085,
+        "same_sign_in_all_folds": true
+      },
+      "balance": {
+        "mean": -0.366393150252024,
+        "std": 0.018525776481484693,
+        "same_sign_in_all_folds": true
+      },
+      "reactions": {
+        "mean": 1.2676911583848391,
+        "std": 0.016645972384857162,
+        "same_sign_in_all_folds": true
+      },
+      "attacking_positioning": {
+        "mean": -0.8199699867063125,
+        "std": 0.027285059347515857,
+        "same_sign_in_all_folds": true
+      },
+      "finishing": {
+        "mean": -0.5721970834873772,
+        "std": 0.01802779461268008,
+        "same_sign_in_all_folds": true
+      },
+      "shot_power": {
+        "mean": 0.5023121707919533,
+        "std": 0.021650317513585766,
+        "same_sign_in_all_folds": true
+      },
+      "long_shots": {
+        "mean": -0.46031093906158604,
+        "std": 0.01814459273889808,
+        "same_sign_in_all_folds": true
+      },
+      "volleys": {
+        "mean": -0.5578179473426506,
+        "std": 0.02418801303850864,
+        "same_sign_in_all_folds": true
+      },
+      "penalties": {
+        "mean": -0.5771344566140393,
+        "std": 0.02406403585818407,
+        "same_sign_in_all_folds": true
+      },
+      "heading_accuracy": {
+        "mean": -0.86683350957431,
+        "std": 0.01838541686619215,
+        "same_sign_in_all_folds": true
+      },
+      "vision": {
+        "mean": 0.3148961708799073,
+        "std": 0.020665303872184144,
+        "same_sign_in_all_folds": true
+      },
+      "crossing": {
+        "mean": -0.6508900966512072,
+        "std": 0.024664868194889934,
+        "same_sign_in_all_folds": true
+      },
+      "free_kick_accuracy": {
+        "mean": -0.38217012507850573,
+        "std": 0.01691050124203565,
+        "same_sign_in_all_folds": true
+      },
+      "short_passing": {
+        "mean": -0.26402321321637606,
+        "std": 0.008812006574331763,
+        "same_sign_in_all_folds": true
+      },
+      "long_passing": {
+        "mean": -0.0033874707806096846,
+        "std": 0.024367784458521335,
+        "same_sign_in_all_folds": false
+      },
+      "curve": {
+        "mean": -0.39756459388017795,
+        "std": 0.021095620656521777,
+        "same_sign_in_all_folds": true
+      },
+      "dribbling": {
+        "mean": -0.8312007261313317,
+        "std": 0.02175358867144182,
+        "same_sign_in_all_folds": true
+      },
+      "ball_control": {
+        "mean": -0.640290177556505,
+        "std": 0.009016315708135228,
+        "same_sign_in_all_folds": true
+      },
+      "composure": {
+        "mean": 0.3687789629538468,
+        "std": 0.038972662836587985,
+        "same_sign_in_all_folds": true
+      },
+      "interceptions": {
+        "mean": -0.48969660189661046,
+        "std": 0.014795933237922465,
+        "same_sign_in_all_folds": true
+      },
+      "def_awareness": {
+        "mean": -0.5632406643420105,
+        "std": 0.015950857086819783,
+        "same_sign_in_all_folds": true
+      },
+      "standing_tackle": {
+        "mean": -0.6256111591751576,
+        "std": 0.006545107927073601,
+        "same_sign_in_all_folds": true
+      },
+      "sliding_tackle": {
+        "mean": -0.6407891187738839,
+        "std": 0.010199694025735225,
+        "same_sign_in_all_folds": true
+      },
+      "jumping": {
+        "mean": 0.6840423331233773,
+        "std": 0.009673644436211321,
+        "same_sign_in_all_folds": true
+      },
+      "stamina": {
+        "mean": -0.5686733579612394,
+        "std": 0.026642435813694954,
+        "same_sign_in_all_folds": true
+      },
+      "strength": {
+        "mean": 0.04558369697119015,
+        "std": 0.02073300575143592,
+        "same_sign_in_all_folds": true
+      },
+      "aggression": {
+        "mean": -0.4998731087070848,
+        "std": 0.026868078830989434,
+        "same_sign_in_all_folds": true
+      },
+      "age": {
+        "mean": 0.7910177469741739,
+        "std": 0.004243108322036691,
+        "same_sign_in_all_folds": true
+      },
+      "height_cm": {
+        "mean": 0.3564277210791988,
+        "std": 0.02702560621093508,
+        "same_sign_in_all_folds": true
+      },
+      "weight_kg": {
+        "mean": 0.3803794869440733,
+        "std": 0.022965343511146895,
+        "same_sign_in_all_folds": true
+      },
+      "right_footed": {
+        "mean": -0.9325091770040208,
+        "std": 0.02926464288818863,
+        "same_sign_in_all_folds": true
+      },
+      "weak_foot": {
+        "mean": -0.03561148163478864,
+        "std": 0.01132466240027316,
+        "same_sign_in_all_folds": true
+      },
+      "skill_moves": {
+        "mean": -0.5181278190963777,
+        "std": 0.02404793834828127,
+        "same_sign_in_all_folds": true
+      }
+    },
+    "CB": {
+      "acceleration": {
+        "mean": -0.4479907716349326,
+        "std": 0.20254842385074828,
+        "same_sign_in_all_folds": true
+      },
+      "sprint_speed": {
+        "mean": -0.013889552531217268,
+        "std": 0.09535062899029915,
+        "same_sign_in_all_folds": false
+      },
+      "agility": {
+        "mean": 0.0053988002236059675,
+        "std": 0.16346705423334607,
+        "same_sign_in_all_folds": false
+      },
+      "balance": {
+        "mean": 0.010731044012181588,
+        "std": 0.07016878410686894,
+        "same_sign_in_all_folds": false
+      },
+      "reactions": {
+        "mean": -0.14305240889833773,
+        "std": 0.08976406501073339,
+        "same_sign_in_all_folds": true
+      },
+      "attacking_positioning": {
+        "mean": -2.5674555522123965,
+        "std": 0.15409684711032434,
+        "same_sign_in_all_folds": true
+      },
+      "finishing": {
+        "mean": -2.357318101195683,
+        "std": 0.2583561805715825,
+        "same_sign_in_all_folds": true
+      },
+      "shot_power": {
+        "mean": -0.0195490689421138,
+        "std": 0.1608388948179078,
+        "same_sign_in_all_folds": false
+      },
+      "long_shots": {
+        "mean": -0.49085988414509785,
+        "std": 0.17850925251624683,
+        "same_sign_in_all_folds": true
+      },
+      "volleys": {
+        "mean": -0.000600810236455333,
+        "std": 0.13390106106328606,
+        "same_sign_in_all_folds": false
+      },
+      "penalties": {
+        "mean": 0.1604202748938765,
+        "std": 0.12032548976167178,
+        "same_sign_in_all_folds": true
+      },
+      "heading_accuracy": {
+        "mean": 1.919944900763385,
+        "std": 0.1262276697684687,
+        "same_sign_in_all_folds": true
+      },
+      "vision": {
+        "mean": -0.8055569296898789,
+        "std": 0.15001175150985147,
+        "same_sign_in_all_folds": true
+      },
+      "crossing": {
+        "mean": -2.526601847127247,
+        "std": 0.11824885864330831,
+        "same_sign_in_all_folds": true
+      },
+      "free_kick_accuracy": {
+        "mean": 0.4039994182208223,
+        "std": 0.11748842115566897,
+        "same_sign_in_all_folds": true
+      },
+      "short_passing": {
+        "mean": -1.3510124163894643,
+        "std": 0.09454703202384586,
+        "same_sign_in_all_folds": true
+      },
+      "long_passing": {
+        "mean": 0.5369218957472666,
+        "std": 0.18266048791261202,
+        "same_sign_in_all_folds": true
+      },
+      "curve": {
+        "mean": 0.3426100193568196,
+        "std": 0.06559022799935343,
+        "same_sign_in_all_folds": true
+      },
+      "dribbling": {
+        "mean": -1.8583888621349243,
+        "std": 0.23530868064922425,
+        "same_sign_in_all_folds": true
+      },
+      "ball_control": {
+        "mean": -0.7360468202755971,
+        "std": 0.25398048320569405,
+        "same_sign_in_all_folds": true
+      },
+      "composure": {
+        "mean": 0.798305508561683,
+        "std": 0.1256160046219647,
+        "same_sign_in_all_folds": true
+      },
+      "interceptions": {
+        "mean": 2.842480012409965,
+        "std": 0.3877578631815361,
+        "same_sign_in_all_folds": true
+      },
+      "def_awareness": {
+        "mean": 4.422072943907205,
+        "std": 0.16926025313727405,
+        "same_sign_in_all_folds": true
+      },
+      "standing_tackle": {
+        "mean": 1.7056726348484204,
+        "std": 0.20745477678148647,
+        "same_sign_in_all_folds": true
+      },
+      "sliding_tackle": {
+        "mean": 1.6459237218682894,
+        "std": 0.41222442616256444,
+        "same_sign_in_all_folds": true
+      },
+      "jumping": {
+        "mean": 0.9040808580686893,
+        "std": 0.1879772528138163,
+        "same_sign_in_all_folds": true
+      },
+      "stamina": {
+        "mean": -0.8037343289767765,
+        "std": 0.11277364587420821,
+        "same_sign_in_all_folds": true
+      },
+      "strength": {
+        "mean": 0.4397294950277496,
+        "std": 0.22717991397600384,
+        "same_sign_in_all_folds": true
+      },
+      "aggression": {
+        "mean": -0.19337812365136067,
+        "std": 0.07989244537153203,
+        "same_sign_in_all_folds": true
+      },
+      "age": {
+        "mean": 0.42924468853730724,
+        "std": 0.026778038353531125,
+        "same_sign_in_all_folds": true
+      },
+      "height_cm": {
+        "mean": 0.08290861292702822,
+        "std": 0.07887093543734618,
+        "same_sign_in_all_folds": true
+      },
+      "weight_kg": {
+        "mean": 0.11319915659014369,
+        "std": 0.13357381807761023,
+        "same_sign_in_all_folds": false
+      },
+      "right_footed": {
+        "mean": -0.6131384753008214,
+        "std": 0.053502313287822595,
+        "same_sign_in_all_folds": true
+      },
+      "weak_foot": {
+        "mean": 0.07238695219780564,
+        "std": 0.03421919947411836,
+        "same_sign_in_all_folds": true
+      },
+      "skill_moves": {
+        "mean": -0.9667202173256747,
+        "std": 0.04037592356832452,
+        "same_sign_in_all_folds": true
+      }
+    },
+    "LB": {
+      "acceleration": {
+        "mean": 0.9325658958882322,
+        "std": 0.19447630402825117,
+        "same_sign_in_all_folds": true
+      },
+      "sprint_speed": {
+        "mean": 0.40561240941018556,
+        "std": 0.16126341776549638,
+        "same_sign_in_all_folds": true
+      },
+      "agility": {
+        "mean": 0.12090315039910424,
+        "std": 0.0775979959872458,
+        "same_sign_in_all_folds": true
+      },
+      "balance": {
+        "mean": 0.13398736132956332,
+        "std": 0.05973556269943719,
+        "same_sign_in_all_folds": true
+      },
+      "reactions": {
+        "mean": 0.02910258726166557,
+        "std": 0.1578100213770073,
+        "same_sign_in_all_folds": false
+      },
+      "attacking_positioning": {
+        "mean": -1.6131613462786394,
+        "std": 0.23017225072522146,
+        "same_sign_in_all_folds": true
+      },
+      "finishing": {
+        "mean": -2.1424813701277587,
+        "std": 0.19233550039846467,
+        "same_sign_in_all_folds": true
+      },
+      "shot_power": {
+        "mean": 0.04518979604911034,
+        "std": 0.09071891160173727,
+        "same_sign_in_all_folds": false
+      },
+      "long_shots": {
+        "mean": -0.6940341904747043,
+        "std": 0.07281312650245333,
+        "same_sign_in_all_folds": true
+      },
+      "volleys": {
+        "mean": -0.06847845322242432,
+        "std": 0.057700310568466015,
+        "same_sign_in_all_folds": false
+      },
+      "penalties": {
+        "mean": 0.38526067075183057,
+        "std": 0.053842062500263146,
+        "same_sign_in_all_folds": true
+      },
+      "heading_accuracy": {
+        "mean": 1.313892591785793,
+        "std": 0.2741138572089327,
+        "same_sign_in_all_folds": true
+      },
+      "vision": {
+        "mean": -0.8289401869801716,
+        "std": 0.06718955043839969,
+        "same_sign_in_all_folds": true
+      },
+      "crossing": {
+        "mean": 2.574226661613179,
+        "std": 0.23773311736258101,
+        "same_sign_in_all_folds": true
+      },
+      "free_kick_accuracy": {
+        "mean": -0.11895792666160765,
+        "std": 0.08864369740964945,
+        "same_sign_in_all_folds": true
+      },
+      "short_passing": {
+        "mean": -0.39083335135039476,
+        "std": 0.16358718683958146,
+        "same_sign_in_all_folds": true
+      },
+      "long_passing": {
+        "mean": -1.4113100231580518,
+        "std": 0.1706165425848797,
+        "same_sign_in_all_folds": true
+      },
+      "curve": {
+        "mean": 0.4619165663338772,
+        "std": 0.17227223391824348,
+        "same_sign_in_all_folds": true
+      },
+      "dribbling": {
+        "mean": -0.6178556077294353,
+        "std": 0.2695128289700734,
+        "same_sign_in_all_folds": true
+      },
+      "ball_control": {
+        "mean": -0.4512714033169834,
+        "std": 0.16191562663204578,
+        "same_sign_in_all_folds": true
+      },
+      "composure": {
+        "mean": 0.4149043146686758,
+        "std": 0.08535548603623282,
+        "same_sign_in_all_folds": true
+      },
+      "interceptions": {
+        "mean": 1.246428871398267,
+        "std": 0.17257709981729272,
+        "same_sign_in_all_folds": true
+      },
+      "def_awareness": {
+        "mean": 1.0974054165091292,
+        "std": 0.3774076462818939,
+        "same_sign_in_all_folds": true
+      },
+      "standing_tackle": {
+        "mean": 0.06114172507787422,
+        "std": 0.18702536711708162,
+        "same_sign_in_all_folds": false
+      },
+      "sliding_tackle": {
+        "mean": 2.5229556919625993,
+        "std": 0.45489974244416126,
+        "same_sign_in_all_folds": true
+      },
+      "jumping": {
+        "mean": -1.097859782969179,
+        "std": 0.2128598243954691,
+        "same_sign_in_all_folds": true
+      },
+      "stamina": {
+        "mean": 0.3876059923269337,
+        "std": 0.14539914270680357,
+        "same_sign_in_all_folds": true
+      },
+      "strength": {
+        "mean": 0.4295056778726263,
+        "std": 0.10596240044886555,
+        "same_sign_in_all_folds": true
+      },
+      "aggression": {
+        "mean": -0.7356092107853337,
+        "std": 0.08113073951613665,
+        "same_sign_in_all_folds": true
+      },
+      "age": {
+        "mean": 0.3176947722381156,
+        "std": 0.09204378883814893,
+        "same_sign_in_all_folds": true
+      },
+      "height_cm": {
+        "mean": -0.037100259564532244,
+        "std": 0.11014087329519766,
+        "same_sign_in_all_folds": false
+      },
+      "weight_kg": {
+        "mean": -0.19202928634298538,
+        "std": 0.04878727873565639,
+        "same_sign_in_all_folds": true
+      },
+      "right_footed": {
+        "mean": -3.3176384624857302,
+        "std": 0.09796748449693676,
+        "same_sign_in_all_folds": true
+      },
+      "weak_foot": {
+        "mean": 0.3137024474005561,
+        "std": 0.02994304992327588,
+        "same_sign_in_all_folds": true
+      },
+      "skill_moves": {
+        "mean": -0.49123055645982355,
+        "std": 0.07184551940092772,
+        "same_sign_in_all_folds": true
+      }
+    },
+    "RB": {
+      "acceleration": {
+        "mean": 0.24782516496692542,
+        "std": 0.13069565414346604,
+        "same_sign_in_all_folds": true
+      },
+      "sprint_speed": {
+        "mean": 0.4063802406493689,
+        "std": 0.07701402224335746,
+        "same_sign_in_all_folds": true
+      },
+      "agility": {
+        "mean": 0.11927356265922762,
+        "std": 0.13612485326754725,
+        "same_sign_in_all_folds": false
+      },
+      "balance": {
+        "mean": -0.12281126680386789,
+        "std": 0.04469205345125217,
+        "same_sign_in_all_folds": true
+      },
+      "reactions": {
+        "mean": -0.10379835992531306,
+        "std": 0.1326574683200602,
+        "same_sign_in_all_folds": false
+      },
+      "attacking_positioning": {
+        "mean": -1.5318533516984205,
+        "std": 0.16617907145751287,
+        "same_sign_in_all_folds": true
+      },
+      "finishing": {
+        "mean": -1.9744989078319894,
+        "std": 0.10796045318800773,
+        "same_sign_in_all_folds": true
+      },
+      "shot_power": {
+        "mean": 0.1328175153790954,
+        "std": 0.09195593880184787,
+        "same_sign_in_all_folds": true
+      },
+      "long_shots": {
+        "mean": -0.33561751323590544,
+        "std": 0.14053078388620477,
+        "same_sign_in_all_folds": true
+      },
+      "volleys": {
+        "mean": -0.41528858840325067,
+        "std": 0.1044972982817304,
+        "same_sign_in_all_folds": true
+      },
+      "penalties": {
+        "mean": 0.02923762014137877,
+        "std": 0.03871293378399787,
+        "same_sign_in_all_folds": false
+      },
+      "heading_accuracy": {
+        "mean": 0.041857432888327106,
+        "std": 0.16315871085328884,
+        "same_sign_in_all_folds": false
+      },
+      "vision": {
+        "mean": -1.0223180863053514,
+        "std": 0.03887505668223065,
+        "same_sign_in_all_folds": true
+      },
+      "crossing": {
+        "mean": 3.2422600078273835,
+        "std": 0.07911542173401363,
+        "same_sign_in_all_folds": true
+      },
+      "free_kick_accuracy": {
+        "mean": -0.17739959486912116,
+        "std": 0.06163903197073965,
+        "same_sign_in_all_folds": true
+      },
+      "short_passing": {
+        "mean": -0.890451556778934,
+        "std": 0.2784735566038672,
+        "same_sign_in_all_folds": true
+      },
+      "long_passing": {
+        "mean": -1.1353761237498097,
+        "std": 0.23074438082713958,
+        "same_sign_in_all_folds": true
+      },
+      "curve": {
+        "mean": 0.38432178708494746,
+        "std": 0.0959356215381213,
+        "same_sign_in_all_folds": true
+      },
+      "dribbling": {
+        "mean": -0.6019092285476717,
+        "std": 0.17407145117812067,
+        "same_sign_in_all_folds": true
+      },
+      "ball_control": {
+        "mean": -0.06965865135780491,
+        "std": 0.19880853863388712,
+        "same_sign_in_all_folds": false
+      },
+      "composure": {
+        "mean": 0.48024763497698225,
+        "std": 0.14723923191344143,
+        "same_sign_in_all_folds": true
+      },
+      "interceptions": {
+        "mean": 1.0107747985964521,
+        "std": 0.2503425524345383,
+        "same_sign_in_all_folds": true
+      },
+      "def_awareness": {
+        "mean": 0.6902209929634125,
+        "std": 0.14092142901304766,
+        "same_sign_in_all_folds": true
+      },
+      "standing_tackle": {
+        "mean": 1.4722621391253654,
+        "std": 0.18573964635102813,
+        "same_sign_in_all_folds": true
+      },
+      "sliding_tackle": {
+        "mean": 2.602242727812233,
+        "std": 0.18199463408613398,
+        "same_sign_in_all_folds": true
+      },
+      "jumping": {
+        "mean": -0.014497421657347362,
+        "std": 0.2450129145481786,
+        "same_sign_in_all_folds": false
+      },
+      "stamina": {
+        "mean": 0.2332296320656264,
+        "std": 0.0387960209068447,
+        "same_sign_in_all_folds": true
+      },
+      "strength": {
+        "mean": -0.16163183453162774,
+        "std": 0.18828836083151507,
+        "same_sign_in_all_folds": false
+      },
+      "aggression": {
+        "mean": -0.46287450689360027,
+        "std": 0.06178028725824388,
+        "same_sign_in_all_folds": true
+      },
+      "age": {
+        "mean": 0.26603440346517615,
+        "std": 0.03970222403655503,
+        "same_sign_in_all_folds": true
+      },
+      "height_cm": {
+        "mean": -0.2609175906843952,
+        "std": 0.09495136686387086,
+        "same_sign_in_all_folds": true
+      },
+      "weight_kg": {
+        "mean": 0.04409332294618627,
+        "std": 0.06509603641004384,
+        "same_sign_in_all_folds": false
+      },
+      "right_footed": {
+        "mean": 4.440242785129062,
+        "std": 0.19657350165814333,
+        "same_sign_in_all_folds": true
+      },
+      "weak_foot": {
+        "mean": 0.01264233513795486,
+        "std": 0.026197514491922987,
+        "same_sign_in_all_folds": false
+      },
+      "skill_moves": {
+        "mean": -0.6400852600986275,
+        "std": 0.047170403140184454,
+        "same_sign_in_all_folds": true
+      }
+    },
+    "CDM": {
+      "acceleration": {
+        "mean": -0.7269786250772269,
+        "std": 0.13454745339257984,
+        "same_sign_in_all_folds": true
+      },
+      "sprint_speed": {
+        "mean": -0.8572764331615677,
+        "std": 0.037364475311412224,
+        "same_sign_in_all_folds": true
+      },
+      "agility": {
+        "mean": 0.22942434253030208,
+        "std": 0.1558345668567447,
+        "same_sign_in_all_folds": true
+      },
+      "balance": {
+        "mean": -0.0011316664671181698,
+        "std": 0.06593679382176448,
+        "same_sign_in_all_folds": false
+      },
+      "reactions": {
+        "mean": -0.49778080657400775,
+        "std": 0.08991910263664703,
+        "same_sign_in_all_folds": true
+      },
+      "attacking_positioning": {
+        "mean": -2.668191584218811,
+        "std": 0.10462311455978338,
+        "same_sign_in_all_folds": true
+      },
+      "finishing": {
+        "mean": -1.7554485371514768,
+        "std": 0.07497187165233456,
+        "same_sign_in_all_folds": true
+      },
+      "shot_power": {
+        "mean": 0.10879121473338517,
+        "std": 0.12360047536883814,
+        "same_sign_in_all_folds": false
+      },
+      "long_shots": {
+        "mean": 0.44205988342587044,
+        "std": 0.16233051744049456,
+        "same_sign_in_all_folds": true
+      },
+      "volleys": {
+        "mean": -0.22153719208382303,
+        "std": 0.04241969934180712,
+        "same_sign_in_all_folds": true
+      },
+      "penalties": {
+        "mean": 0.4884812221387886,
+        "std": 0.13473370579514238,
+        "same_sign_in_all_folds": true
+      },
+      "heading_accuracy": {
+        "mean": -0.8331105910030491,
+        "std": 0.09200260834425791,
+        "same_sign_in_all_folds": true
+      },
+      "vision": {
+        "mean": 0.6627381565494604,
+        "std": 0.09440845531858517,
+        "same_sign_in_all_folds": true
+      },
+      "crossing": {
+        "mean": -3.089237396060557,
+        "std": 0.028138207643747803,
+        "same_sign_in_all_folds": true
+      },
+      "free_kick_accuracy": {
+        "mean": 0.42131081306517526,
+        "std": 0.08542027517596741,
+        "same_sign_in_all_folds": true
+      },
+      "short_passing": {
+        "mean": 1.6798229317290736,
+        "std": 0.09251201727800766,
+        "same_sign_in_all_folds": true
+      },
+      "long_passing": {
+        "mean": 1.2542612747058588,
+        "std": 0.13331836995389354,
+        "same_sign_in_all_folds": true
+      },
+      "curve": {
+        "mean": 0.12243414694146951,
+        "std": 0.07505174245058109,
+        "same_sign_in_all_folds": true
+      },
+      "dribbling": {
+        "mean": -1.366974340128818,
+        "std": 0.22330424707334803,
+        "same_sign_in_all_folds": true
+      },
+      "ball_control": {
+        "mean": 0.42370068224379354,
+        "std": 0.27540120678401153,
+        "same_sign_in_all_folds": true
+      },
+      "composure": {
+        "mean": -0.09694603799003493,
+        "std": 0.12412580771954945,
+        "same_sign_in_all_folds": false
+      },
+      "interceptions": {
+        "mean": 1.986758102097797,
+        "std": 0.054292133487398975,
+        "same_sign_in_all_folds": true
+      },
+      "def_awareness": {
+        "mean": 2.2183957177192712,
+        "std": 0.13857154889132917,
+        "same_sign_in_all_folds": true
+      },
+      "standing_tackle": {
+        "mean": 1.3861774941171165,
+        "std": 0.09036399449601647,
+        "same_sign_in_all_folds": true
+      },
+      "sliding_tackle": {
+        "mean": 0.4975201350688609,
+        "std": 0.20092862668227043,
+        "same_sign_in_all_folds": true
+      },
+      "jumping": {
+        "mean": 0.052027341481143755,
+        "std": 0.06915811592344781,
+        "same_sign_in_all_folds": false
+      },
+      "stamina": {
+        "mean": 0.5637523559174561,
+        "std": 0.052047692726189795,
+        "same_sign_in_all_folds": true
+      },
+      "strength": {
+        "mean": 0.12104692040943839,
+        "std": 0.04202462252404707,
+        "same_sign_in_all_folds": true
+      },
+      "aggression": {
+        "mean": 0.5967134044836597,
+        "std": 0.08326773276703238,
+        "same_sign_in_all_folds": true
+      },
+      "age": {
+        "mean": -0.3287619498056266,
+        "std": 0.04676450201311374,
+        "same_sign_in_all_folds": true
+      },
+      "height_cm": {
+        "mean": -0.0049512965851849465,
+        "std": 0.046434820656092925,
+        "same_sign_in_all_folds": false
+      },
+      "weight_kg": {
+        "mean": -0.13118569641913594,
+        "std": 0.07766642166996243,
+        "same_sign_in_all_folds": true
+      },
+      "right_footed": {
+        "mean": 0.36339880456783347,
+        "std": 0.03215058387803389,
+        "same_sign_in_all_folds": true
+      },
+      "weak_foot": {
+        "mean": -0.03302058642531768,
+        "std": 0.03720499824340328,
+        "same_sign_in_all_folds": false
+      },
+      "skill_moves": {
+        "mean": -0.5133870653142292,
+        "std": 0.03977623398702614,
+        "same_sign_in_all_folds": true
+      }
+    },
+    "CM": {
+      "acceleration": {
+        "mean": -0.7061410264926623,
+        "std": 0.15810798146479246,
+        "same_sign_in_all_folds": true
+      },
+      "sprint_speed": {
+        "mean": -0.5989086213753754,
+        "std": 0.0759654489610491,
+        "same_sign_in_all_folds": true
+      },
+      "agility": {
+        "mean": 0.17362397888061004,
+        "std": 0.08372493352004,
+        "same_sign_in_all_folds": true
+      },
+      "balance": {
+        "mean": 0.17610770228694758,
+        "std": 0.07535697072274271,
+        "same_sign_in_all_folds": true
+      },
+      "reactions": {
+        "mean": -0.011478057912121465,
+        "std": 0.04708760610706018,
+        "same_sign_in_all_folds": false
+      },
+      "attacking_positioning": {
+        "mean": -0.5228927596303805,
+        "std": 0.18623894693504262,
+        "same_sign_in_all_folds": true
+      },
+      "finishing": {
+        "mean": -0.8229572460566452,
+        "std": 0.09256767262842035,
+        "same_sign_in_all_folds": true
+      },
+      "shot_power": {
+        "mean": -0.16120116409751264,
+        "std": 0.03569463858543643,
+        "same_sign_in_all_folds": true
+      },
+      "long_shots": {
+        "mean": 0.6679648945112209,
+        "std": 0.08580131453161527,
+        "same_sign_in_all_folds": true
+      },
+      "volleys": {
+        "mean": 0.12911449483655504,
+        "std": 0.051860032889100426,
+        "same_sign_in_all_folds": true
+      },
+      "penalties": {
+        "mean": -0.01726996557602036,
+        "std": 0.1254796311299423,
+        "same_sign_in_all_folds": false
+      },
+      "heading_accuracy": {
+        "mean": -0.6942914952721088,
+        "std": 0.170436776975583,
+        "same_sign_in_all_folds": true
+      },
+      "vision": {
+        "mean": 1.4765380810671487,
+        "std": 0.12751381794148706,
+        "same_sign_in_all_folds": true
+      },
+      "crossing": {
+        "mean": -2.888524286389723,
+        "std": 0.10582191825421329,
+        "same_sign_in_all_folds": true
+      },
+      "free_kick_accuracy": {
+        "mean": 0.4758719720676322,
+        "std": 0.07714105036366431,
+        "same_sign_in_all_folds": true
+      },
+      "short_passing": {
+        "mean": 1.621497484942015,
+        "std": 0.10174697395140218,
+        "same_sign_in_all_folds": true
+      },
+      "long_passing": {
+        "mean": 2.010589885812156,
+        "std": 0.13020066828315602,
+        "same_sign_in_all_folds": true
+      },
+      "curve": {
+        "mean": 0.012645573730911599,
+        "std": 0.11369949110705715,
+        "same_sign_in_all_folds": false
+      },
+      "dribbling": {
+        "mean": -0.9126077216998166,
+        "std": 0.09251546864061194,
+        "same_sign_in_all_folds": true
+      },
+      "ball_control": {
+        "mean": 0.8378723449975323,
+        "std": 0.2245478560173114,
+        "same_sign_in_all_folds": true
+      },
+      "composure": {
+        "mean": -0.32939324938470227,
+        "std": 0.10127044139512816,
+        "same_sign_in_all_folds": true
+      },
+      "interceptions": {
+        "mean": 0.8684220161676511,
+        "std": 0.10535049398301445,
+        "same_sign_in_all_folds": true
+      },
+      "def_awareness": {
+        "mean": -0.8564575124232939,
+        "std": 0.07889675154576642,
+        "same_sign_in_all_folds": true
+      },
+      "standing_tackle": {
+        "mean": 0.9206627240376734,
+        "std": 0.15719074596324317,
+        "same_sign_in_all_folds": true
+      },
+      "sliding_tackle": {
+        "mean": -1.4987008703312394,
+        "std": 0.03053141209351978,
+        "same_sign_in_all_folds": true
+      },
+      "jumping": {
+        "mean": -0.0420261659918954,
+        "std": 0.1274630377193242,
+        "same_sign_in_all_folds": false
+      },
+      "stamina": {
+        "mean": 0.43632985789743456,
+        "std": 0.044643603884906964,
+        "same_sign_in_all_folds": true
+      },
+      "strength": {
+        "mean": -0.165915996431593,
+        "std": 0.07478857067651058,
+        "same_sign_in_all_folds": true
+      },
+      "aggression": {
+        "mean": 0.36073546110973087,
+        "std": 0.024666527442851336,
+        "same_sign_in_all_folds": true
+      },
+      "age": {
+        "mean": -0.38166122658831086,
+        "std": 0.04848144308102093,
+        "same_sign_in_all_folds": true
+      },
+      "height_cm": {
+        "mean": 0.03503803973347851,
+        "std": 0.06555660312364144,
+        "same_sign_in_all_folds": false
+      },
+      "weight_kg": {
+        "mean": -0.04996227838243612,
+        "std": 0.05878355677919569,
+        "same_sign_in_all_folds": false
+      },
+      "right_footed": {
+        "mean": 0.17854173823886307,
+        "std": 0.028383563091019488,
+        "same_sign_in_all_folds": true
+      },
+      "weak_foot": {
+        "mean": 0.028282376929106852,
+        "std": 0.03882532982006112,
+        "same_sign_in_all_folds": false
+      },
+      "skill_moves": {
+        "mean": -0.40457311040714017,
+        "std": 0.039980769673333576,
+        "same_sign_in_all_folds": true
+      }
+    },
+    "CAM": {
+      "acceleration": {
+        "mean": -0.5550510221285168,
+        "std": 0.14648332208813472,
+        "same_sign_in_all_folds": true
+      },
+      "sprint_speed": {
+        "mean": -0.3481268979955448,
+        "std": 0.08394942263661741,
+        "same_sign_in_all_folds": true
+      },
+      "agility": {
+        "mean": 0.04110630464051213,
+        "std": 0.07844449052693683,
+        "same_sign_in_all_folds": false
+      },
+      "balance": {
+        "mean": 0.1554765073783807,
+        "std": 0.08749067747380979,
+        "same_sign_in_all_folds": true
+      },
+      "reactions": {
+        "mean": -0.07808317550873962,
+        "std": 0.04529918010009136,
+        "same_sign_in_all_folds": true
+      },
+      "attacking_positioning": {
+        "mean": 0.3029263056988006,
+        "std": 0.12050380035088758,
+        "same_sign_in_all_folds": true
+      },
+      "finishing": {
+        "mean": 1.3133143194986427,
+        "std": 0.1365895851694781,
+        "same_sign_in_all_folds": true
+      },
+      "shot_power": {
+        "mean": -0.43750614772461816,
+        "std": 0.07837619261218914,
+        "same_sign_in_all_folds": true
+      },
+      "long_shots": {
+        "mean": 0.265289550038892,
+        "std": 0.08075996833293271,
+        "same_sign_in_all_folds": true
+      },
+      "volleys": {
+        "mean": 0.24214641596028882,
+        "std": 0.04355854349487892,
+        "same_sign_in_all_folds": true
+      },
+      "penalties": {
+        "mean": -0.1213150130130874,
+        "std": 0.0742973950062706,
+        "same_sign_in_all_folds": true
+      },
+      "heading_accuracy": {
+        "mean": -0.5246595483512448,
+        "std": 0.09833147687643759,
+        "same_sign_in_all_folds": true
+      },
+      "vision": {
+        "mean": 1.645003056200838,
+        "std": 0.1301602960873321,
+        "same_sign_in_all_folds": true
+      },
+      "crossing": {
+        "mean": -1.9907528861237103,
+        "std": 0.05974788395141998,
+        "same_sign_in_all_folds": true
+      },
+      "free_kick_accuracy": {
+        "mean": 0.5259147515941883,
+        "std": 0.11645591342261957,
+        "same_sign_in_all_folds": true
+      },
+      "short_passing": {
+        "mean": 1.284526677951464,
+        "std": 0.15849096056407408,
+        "same_sign_in_all_folds": true
+      },
+      "long_passing": {
+        "mean": 0.8221957638958879,
+        "std": 0.17837662061161863,
+        "same_sign_in_all_folds": true
+      },
+      "curve": {
+        "mean": -0.09633817298224469,
+        "std": 0.10659482829302168,
+        "same_sign_in_all_folds": false
+      },
+      "dribbling": {
+        "mean": 0.3391723171993676,
+        "std": 0.17251498174650806,
+        "same_sign_in_all_folds": true
+      },
+      "ball_control": {
+        "mean": 0.28350294473729754,
+        "std": 0.12725038513105227,
+        "same_sign_in_all_folds": true
+      },
+      "composure": {
+        "mean": -0.37882744336813995,
+        "std": 0.05168831694291358,
+        "same_sign_in_all_folds": true
+      },
+      "interceptions": {
+        "mean": -1.1828316737867521,
+        "std": 0.13638507873459219,
+        "same_sign_in_all_folds": true
+      },
+      "def_awareness": {
+        "mean": -0.8772585340081269,
+        "std": 0.1560719823725248,
+        "same_sign_in_all_folds": true
+      },
+      "standing_tackle": {
+        "mean": -0.7830005868923265,
+        "std": 0.10139689505657452,
+        "same_sign_in_all_folds": true
+      },
+      "sliding_tackle": {
+        "mean": -0.9019716578110545,
+        "std": 0.14054618954762782,
+        "same_sign_in_all_folds": true
+      },
+      "jumping": {
+        "mean": -0.004434033346558034,
+        "std": 0.10160036078523987,
+        "same_sign_in_all_folds": false
+      },
+      "stamina": {
+        "mean": 0.04654444429732845,
+        "std": 0.03191026484294824,
+        "same_sign_in_all_folds": true
+      },
+      "strength": {
+        "mean": -0.24412059671584205,
+        "std": 0.09889231327726382,
+        "same_sign_in_all_folds": true
+      },
+      "aggression": {
+        "mean": 0.2076491893902632,
+        "std": 0.051826183400939294,
+        "same_sign_in_all_folds": true
+      },
+      "age": {
+        "mean": -0.39332374451469754,
+        "std": 0.05747452924524262,
+        "same_sign_in_all_folds": true
+      },
+      "height_cm": {
+        "mean": 0.0002693493549387411,
+        "std": 0.06425723299132317,
+        "same_sign_in_all_folds": false
+      },
+      "weight_kg": {
+        "mean": -0.14968478205895513,
+        "std": 0.06905568162127378,
+        "same_sign_in_all_folds": true
+      },
+      "right_footed": {
+        "mean": 0.32005248963864535,
+        "std": 0.04313290674342771,
+        "same_sign_in_all_folds": true
+      },
+      "weak_foot": {
+        "mean": 0.01607536190395548,
+        "std": 0.024396111711664017,
+        "same_sign_in_all_folds": false
+      },
+      "skill_moves": {
+        "mean": 0.5403427111688857,
+        "std": 0.014837032159703228,
+        "same_sign_in_all_folds": true
+      }
+    },
+    "LM": {
+      "acceleration": {
+        "mean": 0.09127260284680253,
+        "std": 0.05814442473790785,
+        "same_sign_in_all_folds": true
+      },
+      "sprint_speed": {
+        "mean": 0.5677042713002814,
+        "std": 0.07611521763346896,
+        "same_sign_in_all_folds": true
+      },
+      "agility": {
+        "mean": -0.20231014489933616,
+        "std": 0.11029390409241167,
+        "same_sign_in_all_folds": true
+      },
+      "balance": {
+        "mean": 0.12562882303026573,
+        "std": 0.045214097704734536,
+        "same_sign_in_all_folds": true
+      },
+      "reactions": {
+        "mean": -0.28990169920836933,
+        "std": 0.05601977817967405,
+        "same_sign_in_all_folds": true
+      },
+      "attacking_positioning": {
+        "mean": 1.1106339331191744,
+        "std": 0.2424417668971241,
+        "same_sign_in_all_folds": true
+      },
+      "finishing": {
+        "mean": 0.9658564976021194,
+        "std": 0.0951261785103534,
+        "same_sign_in_all_folds": true
+      },
+      "shot_power": {
+        "mean": -0.2175719924228741,
+        "std": 0.08252955174301299,
+        "same_sign_in_all_folds": true
+      },
+      "long_shots": {
+        "mean": 0.04644246424244559,
+        "std": 0.11772061367350865,
+        "same_sign_in_all_folds": false
+      },
+      "volleys": {
+        "mean": -0.148910516072323,
+        "std": 0.01972383234534787,
+        "same_sign_in_all_folds": true
+      },
+      "penalties": {
+        "mean": -0.12516328772608884,
+        "std": 0.1044966842532999,
+        "same_sign_in_all_folds": true
+      },
+      "heading_accuracy": {
+        "mean": -0.4046849235702112,
+        "std": 0.09962120052973525,
+        "same_sign_in_all_folds": true
+      },
+      "vision": {
+        "mean": 0.07186801001514889,
+        "std": 0.10348494909239403,
+        "same_sign_in_all_folds": false
+      },
+      "crossing": {
+        "mean": 1.924784165829899,
+        "std": 0.039147516450502365,
+        "same_sign_in_all_folds": true
+      },
+      "free_kick_accuracy": {
+        "mean": -0.20725436310847387,
+        "std": 0.10732557296525799,
+        "same_sign_in_all_folds": true
+      },
+      "short_passing": {
+        "mean": -0.23360604339037916,
+        "std": 0.17954253443939935,
+        "same_sign_in_all_folds": true
+      },
+      "long_passing": {
+        "mean": -0.32670532052836543,
+        "std": 0.09123632602397846,
+        "same_sign_in_all_folds": true
+      },
+      "curve": {
+        "mean": -0.05884868698573557,
+        "std": 0.1007627467186237,
+        "same_sign_in_all_folds": false
+      },
+      "dribbling": {
+        "mean": 1.9707223985124793,
+        "std": 0.15972587982114386,
+        "same_sign_in_all_folds": true
+      },
+      "ball_control": {
+        "mean": -0.03189430058297251,
+        "std": 0.14463813652253454,
+        "same_sign_in_all_folds": false
+      },
+      "composure": {
+        "mean": -0.4673023091530715,
+        "std": 0.09379231504079645,
+        "same_sign_in_all_folds": true
+      },
+      "interceptions": {
+        "mean": -1.210013893422469,
+        "std": 0.07679481308236184,
+        "same_sign_in_all_folds": true
+      },
+      "def_awareness": {
+        "mean": -0.8078082435809143,
+        "std": 0.04718447532127173,
+        "same_sign_in_all_folds": true
+      },
+      "standing_tackle": {
+        "mean": -0.6121943291564922,
+        "std": 0.14260971406094028,
+        "same_sign_in_all_folds": true
+      },
+      "sliding_tackle": {
+        "mean": -0.9693624352496955,
+        "std": 0.10170981673617194,
+        "same_sign_in_all_folds": true
+      },
+      "jumping": {
+        "mean": 0.20313561761470883,
+        "std": 0.06190989729688894,
+        "same_sign_in_all_folds": true
+      },
+      "stamina": {
+        "mean": -0.016874162408054314,
+        "std": 0.02605896306021389,
+        "same_sign_in_all_folds": false
+      },
+      "strength": {
+        "mean": -0.3089057439584534,
+        "std": 0.048927037940729036,
+        "same_sign_in_all_folds": true
+      },
+      "aggression": {
+        "mean": 0.0440111078026253,
+        "std": 0.022693200905335956,
+        "same_sign_in_all_folds": true
+      },
+      "age": {
+        "mean": -0.0732477582961845,
+        "std": 0.04462675652373042,
+        "same_sign_in_all_folds": true
+      },
+      "height_cm": {
+        "mean": 0.04170906240689549,
+        "std": 0.06133342454580377,
+        "same_sign_in_all_folds": false
+      },
+      "weight_kg": {
+        "mean": -0.12907426311948345,
+        "std": 0.07217556721650821,
+        "same_sign_in_all_folds": true
+      },
+      "right_footed": {
+        "mean": -0.07299589772728303,
+        "std": 0.03523881786243693,
+        "same_sign_in_all_folds": true
+      },
+      "weak_foot": {
+        "mean": -0.02587146271903137,
+        "std": 0.00949465340515054,
+        "same_sign_in_all_folds": true
+      },
+      "skill_moves": {
+        "mean": 0.7056654345354093,
+        "std": 0.027467310783078937,
+        "same_sign_in_all_folds": true
+      }
+    },
+    "RM": {
+      "acceleration": {
+        "mean": 0.6754547456308717,
+        "std": 0.09594630885689748,
+        "same_sign_in_all_folds": true
+      },
+      "sprint_speed": {
+        "mean": 0.520585420452816,
+        "std": 0.10924469264035537,
+        "same_sign_in_all_folds": true
+      },
+      "agility": {
+        "mean": -0.26889626660442806,
+        "std": 0.0847729891861635,
+        "same_sign_in_all_folds": true
+      },
+      "balance": {
+        "mean": -0.09146785869437166,
+        "std": 0.052926585517344936,
+        "same_sign_in_all_folds": true
+      },
+      "reactions": {
+        "mean": -0.07132742809301042,
+        "std": 0.046558698097860174,
+        "same_sign_in_all_folds": true
+      },
+      "attacking_positioning": {
+        "mean": 1.230762508723077,
+        "std": 0.1798783954094601,
+        "same_sign_in_all_folds": true
+      },
+      "finishing": {
+        "mean": 0.9006508052907811,
+        "std": 0.12940889237853764,
+        "same_sign_in_all_folds": true
+      },
+      "shot_power": {
+        "mean": -0.019001023885361304,
+        "std": 0.06683827584048649,
+        "same_sign_in_all_folds": false
+      },
+      "long_shots": {
+        "mean": -0.1575016849518233,
+        "std": 0.05799655879899508,
+        "same_sign_in_all_folds": true
+      },
+      "volleys": {
+        "mean": -0.17179117934538388,
+        "std": 0.08185719466232949,
+        "same_sign_in_all_folds": true
+      },
+      "penalties": {
+        "mean": 0.08983293880398663,
+        "std": 0.10935502992558509,
+        "same_sign_in_all_folds": false
+      },
+      "heading_accuracy": {
+        "mean": -0.36772019618802015,
+        "std": 0.12598192393990604,
+        "same_sign_in_all_folds": true
+      },
+      "vision": {
+        "mean": 0.03621324961983603,
+        "std": 0.11843209177868577,
+        "same_sign_in_all_folds": false
+      },
+      "crossing": {
+        "mean": 2.303649223020504,
+        "std": 0.09970947435954726,
+        "same_sign_in_all_folds": true
+      },
+      "free_kick_accuracy": {
+        "mean": -0.32815397695991316,
+        "std": 0.08382780123318005,
+        "same_sign_in_all_folds": true
+      },
+      "short_passing": {
+        "mean": -0.252671730325016,
+        "std": 0.1482060009477149,
+        "same_sign_in_all_folds": true
+      },
+      "long_passing": {
+        "mean": -0.2909869127720967,
+        "std": 0.08978461018361002,
+        "same_sign_in_all_folds": true
+      },
+      "curve": {
+        "mean": -0.2303271279365342,
+        "std": 0.08424059824280021,
+        "same_sign_in_all_folds": true
+      },
+      "dribbling": {
+        "mean": 1.3698958265314998,
+        "std": 0.13506642735883845,
+        "same_sign_in_all_folds": true
+      },
+      "ball_control": {
+        "mean": -0.11158160395428528,
+        "std": 0.09389354403991977,
+        "same_sign_in_all_folds": false
+      },
+      "composure": {
+        "mean": -0.48066742200346085,
+        "std": 0.12731751390905566,
+        "same_sign_in_all_folds": true
+      },
+      "interceptions": {
+        "mean": -0.9632029503631857,
+        "std": 0.03875660062779009,
+        "same_sign_in_all_folds": true
+      },
+      "def_awareness": {
+        "mean": -0.8816611518233853,
+        "std": 0.09854513312889535,
+        "same_sign_in_all_folds": true
+      },
+      "standing_tackle": {
+        "mean": -1.1165269298860565,
+        "std": 0.13972490106184385,
+        "same_sign_in_all_folds": true
+      },
+      "sliding_tackle": {
+        "mean": -0.6069577585422514,
+        "std": 0.1750884760354328,
+        "same_sign_in_all_folds": true
+      },
+      "jumping": {
+        "mean": -0.026767711510270395,
+        "std": 0.10503500026972729,
+        "same_sign_in_all_folds": false
+      },
+      "stamina": {
+        "mean": 0.08513103230866585,
+        "std": 0.06112648132039352,
+        "same_sign_in_all_folds": true
+      },
+      "strength": {
+        "mean": -0.2620889530618534,
+        "std": 0.08065426319371338,
+        "same_sign_in_all_folds": true
+      },
+      "aggression": {
+        "mean": 0.06780305233719212,
+        "std": 0.04806119490881874,
+        "same_sign_in_all_folds": true
+      },
+      "age": {
+        "mean": -0.041942150093592284,
+        "std": 0.04710502784789255,
+        "same_sign_in_all_folds": false
+      },
+      "height_cm": {
+        "mean": -0.11601058857133191,
+        "std": 0.0977130516125852,
+        "same_sign_in_all_folds": true
+      },
+      "weight_kg": {
+        "mean": -0.00575410705556058,
+        "std": 0.06583573733641115,
+        "same_sign_in_all_folds": false
+      },
+      "right_footed": {
+        "mean": -0.18912308721115106,
+        "std": 0.06886506768190875,
+        "same_sign_in_all_folds": true
+      },
+      "weak_foot": {
+        "mean": -0.15371019950342987,
+        "std": 0.021697029327706677,
+        "same_sign_in_all_folds": true
+      },
+      "skill_moves": {
+        "mean": 0.6845015654668825,
+        "std": 0.03191797849620646,
+        "same_sign_in_all_folds": true
+      }
+    },
+    "LW": {
+      "acceleration": {
+        "mean": 0.7922751196070742,
+        "std": 0.07301343134913221,
+        "same_sign_in_all_folds": true
+      },
+      "sprint_speed": {
+        "mean": 0.120328845515015,
+        "std": 0.10458490843711947,
+        "same_sign_in_all_folds": false
+      },
+      "agility": {
+        "mean": -0.21188640813506393,
+        "std": 0.1343807625167236,
+        "same_sign_in_all_folds": false
+      },
+      "balance": {
+        "mean": -0.05505582463493205,
+        "std": 0.09583378793475154,
+        "same_sign_in_all_folds": false
+      },
+      "reactions": {
+        "mean": -0.2378622443465694,
+        "std": 0.017799638548074714,
+        "same_sign_in_all_folds": true
+      },
+      "attacking_positioning": {
+        "mean": 1.43809474776018,
+        "std": 0.1479939014761215,
+        "same_sign_in_all_folds": true
+      },
+      "finishing": {
+        "mean": 0.9098851656934099,
+        "std": 0.231309476531584,
+        "same_sign_in_all_folds": true
+      },
+      "shot_power": {
+        "mean": -0.0434548579791545,
+        "std": 0.09890297027826697,
+        "same_sign_in_all_folds": false
+      },
+      "long_shots": {
+        "mean": 0.4185572072083289,
+        "std": 0.23629954152057234,
+        "same_sign_in_all_folds": true
+      },
+      "volleys": {
+        "mean": 0.1827326598429117,
+        "std": 0.15171559851472202,
+        "same_sign_in_all_folds": true
+      },
+      "penalties": {
+        "mean": -0.28461854503772505,
+        "std": 0.09342265174140399,
+        "same_sign_in_all_folds": true
+      },
+      "heading_accuracy": {
+        "mean": -0.23933650003162296,
+        "std": 0.09358118097648004,
+        "same_sign_in_all_folds": true
+      },
+      "vision": {
+        "mean": -0.10486370863702836,
+        "std": 0.07282560764104896,
+        "same_sign_in_all_folds": true
+      },
+      "crossing": {
+        "mean": 1.414123979714227,
+        "std": 0.1193372898816502,
+        "same_sign_in_all_folds": true
+      },
+      "free_kick_accuracy": {
+        "mean": -0.2537877355182715,
+        "std": 0.03695433703918871,
+        "same_sign_in_all_folds": true
+      },
+      "short_passing": {
+        "mean": -0.4795956757484676,
+        "std": 0.1936430762304543,
+        "same_sign_in_all_folds": true
+      },
+      "long_passing": {
+        "mean": -0.3585653487090618,
+        "std": 0.2038082837857359,
+        "same_sign_in_all_folds": true
+      },
+      "curve": {
+        "mean": -0.2044778555761036,
+        "std": 0.11579921964695944,
+        "same_sign_in_all_folds": true
+      },
+      "dribbling": {
+        "mean": 2.3876632636031223,
+        "std": 0.301417167394013,
+        "same_sign_in_all_folds": true
+      },
+      "ball_control": {
+        "mean": 0.35572708738134545,
+        "std": 0.27277213112839915,
+        "same_sign_in_all_folds": true
+      },
+      "composure": {
+        "mean": -0.23324660132735148,
+        "std": 0.04103189258323154,
+        "same_sign_in_all_folds": true
+      },
+      "interceptions": {
+        "mean": -1.4792737191841352,
+        "std": 0.18558054223182754,
+        "same_sign_in_all_folds": true
+      },
+      "def_awareness": {
+        "mean": -1.1457804797975715,
+        "std": 0.08569699499175022,
+        "same_sign_in_all_folds": true
+      },
+      "standing_tackle": {
+        "mean": -1.0828202920637024,
+        "std": 0.16056453924059264,
+        "same_sign_in_all_folds": true
+      },
+      "sliding_tackle": {
+        "mean": -0.8187048440976786,
+        "std": 0.20348452842777648,
+        "same_sign_in_all_folds": true
+      },
+      "jumping": {
+        "mean": -0.30635982088308295,
+        "std": 0.11658888850195193,
+        "same_sign_in_all_folds": true
+      },
+      "stamina": {
+        "mean": 0.11152906999706863,
+        "std": 0.035662048736293375,
+        "same_sign_in_all_folds": true
+      },
+      "strength": {
+        "mean": -0.17642264483628506,
+        "std": 0.11591954031297436,
+        "same_sign_in_all_folds": false
+      },
+      "aggression": {
+        "mean": 0.1329777602765713,
+        "std": 0.07531386743444096,
+        "same_sign_in_all_folds": true
+      },
+      "age": {
+        "mean": -0.22093529008155388,
+        "std": 0.038226083904995795,
+        "same_sign_in_all_folds": true
+      },
+      "height_cm": {
+        "mean": 0.06446298052277862,
+        "std": 0.02052840334731728,
+        "same_sign_in_all_folds": true
+      },
+      "weight_kg": {
+        "mean": -0.01586739213838437,
+        "std": 0.04758497753794858,
+        "same_sign_in_all_folds": false
+      },
+      "right_footed": {
+        "mean": 0.41324574927783336,
+        "std": 0.026563137226988692,
+        "same_sign_in_all_folds": true
+      },
+      "weak_foot": {
+        "mean": -0.018626710976982253,
+        "std": 0.02412337125530855,
+        "same_sign_in_all_folds": false
+      },
+      "skill_moves": {
+        "mean": 0.747437308090588,
+        "std": 0.04727528627577596,
+        "same_sign_in_all_folds": true
+      }
+    },
+    "RW": {
+      "acceleration": {
+        "mean": 0.42958178286951165,
+        "std": 0.2760206429784113,
+        "same_sign_in_all_folds": true
+      },
+      "sprint_speed": {
+        "mean": 0.5017884597743124,
+        "std": 0.11726635566165707,
+        "same_sign_in_all_folds": true
+      },
+      "agility": {
+        "mean": 0.022864765029795744,
+        "std": 0.08813625987000175,
+        "same_sign_in_all_folds": false
+      },
+      "balance": {
+        "mean": -0.1462176637339669,
+        "std": 0.08095349757277212,
+        "same_sign_in_all_folds": true
+      },
+      "reactions": {
+        "mean": -0.3026765885817632,
+        "std": 0.051604833803183474,
+        "same_sign_in_all_folds": true
+      },
+      "attacking_positioning": {
+        "mean": 1.9122137324130462,
+        "std": 0.17794501394512405,
+        "same_sign_in_all_folds": true
+      },
+      "finishing": {
+        "mean": 1.5897493017692523,
+        "std": 0.13851121861713925,
+        "same_sign_in_all_folds": true
+      },
+      "shot_power": {
+        "mean": -0.09759269470648071,
+        "std": 0.18747771400839575,
+        "same_sign_in_all_folds": false
+      },
+      "long_shots": {
+        "mean": 0.1390492588088525,
+        "std": 0.12891656741643573,
+        "same_sign_in_all_folds": false
+      },
+      "volleys": {
+        "mean": 0.1961357806737372,
+        "std": 0.09268862084893525,
+        "same_sign_in_all_folds": true
+      },
+      "penalties": {
+        "mean": -0.2368608064641218,
+        "std": 0.08174018372081325,
+        "same_sign_in_all_folds": true
+      },
+      "heading_accuracy": {
+        "mean": 0.1390196647738,
+        "std": 0.16954840298823934,
+        "same_sign_in_all_folds": false
+      },
+      "vision": {
+        "mean": 0.019931128592514693,
+        "std": 0.13544269320805802,
+        "same_sign_in_all_folds": false
+      },
+      "crossing": {
+        "mean": 2.043973141374032,
+        "std": 0.08903202091362404,
+        "same_sign_in_all_folds": true
+      },
+      "free_kick_accuracy": {
+        "mean": -0.16324560940129906,
+        "std": 0.12599358687858248,
+        "same_sign_in_all_folds": false
+      },
+      "short_passing": {
+        "mean": -1.013202201753226,
+        "std": 0.07326788011950176,
+        "same_sign_in_all_folds": true
+      },
+      "long_passing": {
+        "mean": -0.4409289187167773,
+        "std": 0.10996999806293192,
+        "same_sign_in_all_folds": true
+      },
+      "curve": {
+        "mean": -0.15137273913663588,
+        "std": 0.18870801167647977,
+        "same_sign_in_all_folds": false
+      },
+      "dribbling": {
+        "mean": 1.815294318882305,
+        "std": 0.31579587388258723,
+        "same_sign_in_all_folds": true
+      },
+      "ball_control": {
+        "mean": 0.18688494614415915,
+        "std": 0.16815849731005852,
+        "same_sign_in_all_folds": false
+      },
+      "composure": {
+        "mean": -0.3289240296921584,
+        "std": 0.10379343016532251,
+        "same_sign_in_all_folds": true
+      },
+      "interceptions": {
+        "mean": -1.1952398969654578,
+        "std": 0.0849101474714837,
+        "same_sign_in_all_folds": true
+      },
+      "def_awareness": {
+        "mean": -1.2820173025720394,
+        "std": 0.08060620540274889,
+        "same_sign_in_all_folds": true
+      },
+      "standing_tackle": {
+        "mean": -1.000207094349684,
+        "std": 0.1670272921791191,
+        "same_sign_in_all_folds": true
+      },
+      "sliding_tackle": {
+        "mean": -0.8265398270924424,
+        "std": 0.09041867980258808,
+        "same_sign_in_all_folds": true
+      },
+      "jumping": {
+        "mean": -0.7588861293384654,
+        "std": 0.18972176570459426,
+        "same_sign_in_all_folds": true
+      },
+      "stamina": {
+        "mean": 0.12467337642539715,
+        "std": 0.0419443193663811,
+        "same_sign_in_all_folds": true
+      },
+      "strength": {
+        "mean": 0.06643094369472478,
+        "std": 0.10992197385309016,
+        "same_sign_in_all_folds": false
+      },
+      "aggression": {
+        "mean": 0.25971187116282946,
+        "std": 0.08912699572150228,
+        "same_sign_in_all_folds": true
+      },
+      "age": {
+        "mean": -0.35433713052125493,
+        "std": 0.05780821532717602,
+        "same_sign_in_all_folds": true
+      },
+      "height_cm": {
+        "mean": -0.17978194089961755,
+        "std": 0.06307615427514907,
+        "same_sign_in_all_folds": true
+      },
+      "weight_kg": {
+        "mean": 0.01639542057454326,
+        "std": 0.07813074128279231,
+        "same_sign_in_all_folds": false
+      },
+      "right_footed": {
+        "mean": -0.6633476082921607,
+        "std": 0.07057241108893852,
+        "same_sign_in_all_folds": true
+      },
+      "weak_foot": {
+        "mean": -0.1218650094587063,
+        "std": 0.039428390345032496,
+        "same_sign_in_all_folds": true
+      },
+      "skill_moves": {
+        "mean": 0.62896849731033,
+        "std": 0.05185642105404336,
+        "same_sign_in_all_folds": true
+      }
+    },
+    "ST": {
+      "acceleration": {
+        "mean": -0.12562818854674618,
+        "std": 0.16941483889413989,
+        "same_sign_in_all_folds": false
+      },
+      "sprint_speed": {
+        "mean": -0.08821869901089191,
+        "std": 0.12201504130774432,
+        "same_sign_in_all_folds": false
+      },
+      "agility": {
+        "mean": 0.25758254207808756,
+        "std": 0.08990716530423735,
+        "same_sign_in_all_folds": true
+      },
+      "balance": {
+        "mean": 0.1811459925489304,
+        "std": 0.10142037250813046,
+        "same_sign_in_all_folds": true
+      },
+      "reactions": {
+        "mean": 0.4391670234017532,
+        "std": 0.09987404662667088,
+        "same_sign_in_all_folds": true
+      },
+      "attacking_positioning": {
+        "mean": 3.72889335303069,
+        "std": 0.15933800433605563,
+        "same_sign_in_all_folds": true
+      },
+      "finishing": {
+        "mean": 3.9454451559967127,
+        "std": 0.29757302795486656,
+        "same_sign_in_all_folds": true
+      },
+      "shot_power": {
+        "mean": 0.20676625280457175,
+        "std": 0.12005885551832822,
+        "same_sign_in_all_folds": true
+      },
+      "long_shots": {
+        "mean": 0.15896095363350796,
+        "std": 0.0747857048466793,
+        "same_sign_in_all_folds": true
+      },
+      "volleys": {
+        "mean": 0.8342953353928151,
+        "std": 0.1294120567700677,
+        "same_sign_in_all_folds": true
+      },
+      "penalties": {
+        "mean": 0.209129347701213,
+        "std": 0.15238989139935058,
+        "same_sign_in_all_folds": true
+      },
+      "heading_accuracy": {
+        "mean": 0.5159221737792886,
+        "std": 0.14139310231838784,
+        "same_sign_in_all_folds": true
+      },
+      "vision": {
+        "mean": -1.4655089413124134,
+        "std": 0.11181794733723534,
+        "same_sign_in_all_folds": true
+      },
+      "crossing": {
+        "mean": -2.357010667026777,
+        "std": 0.1017646088463371,
+        "same_sign_in_all_folds": true
+      },
+      "free_kick_accuracy": {
+        "mean": -0.19612762335061895,
+        "std": 0.0957659522012914,
+        "same_sign_in_all_folds": true
+      },
+      "short_passing": {
+        "mean": 0.28954909432967657,
+        "std": 0.17515704313775893,
+        "same_sign_in_all_folds": true
+      },
+      "long_passing": {
+        "mean": -0.6567087017464079,
+        "std": 0.1833056710376083,
+        "same_sign_in_all_folds": true
+      },
+      "curve": {
+        "mean": -0.184998916950619,
+        "std": 0.05581747595441211,
+        "same_sign_in_all_folds": true
+      },
+      "dribbling": {
+        "mean": -1.6938116383567952,
+        "std": 0.2658828958552601,
+        "same_sign_in_all_folds": true
+      },
+      "ball_control": {
+        "mean": -0.04694504845998904,
+        "std": 0.3236890277665981,
+        "same_sign_in_all_folds": false
+      },
+      "composure": {
+        "mean": 0.25307067175775483,
+        "std": 0.1840104059817825,
+        "same_sign_in_all_folds": true
+      },
+      "interceptions": {
+        "mean": -1.4346050650515225,
+        "std": 0.20609316486776855,
+        "same_sign_in_all_folds": true
+      },
+      "def_awareness": {
+        "mean": -2.013871182551609,
+        "std": 0.12627368640945105,
+        "same_sign_in_all_folds": true
+      },
+      "standing_tackle": {
+        "mean": -0.3255563256830722,
+        "std": 0.11309008879418465,
+        "same_sign_in_all_folds": true
+      },
+      "sliding_tackle": {
+        "mean": -1.0056157648136599,
+        "std": 0.28046628767204573,
+        "same_sign_in_all_folds": true
+      },
+      "jumping": {
+        "mean": 0.40754491540887966,
+        "std": 0.07239169296831433,
+        "same_sign_in_all_folds": true
+      },
+      "stamina": {
+        "mean": -0.5995139118898245,
+        "std": 0.06017989015949686,
+        "same_sign_in_all_folds": true
+      },
+      "strength": {
+        "mean": 0.21678903555993262,
+        "std": 0.03853327820661083,
+        "same_sign_in_all_folds": true
+      },
+      "aggression": {
+        "mean": 0.22213310347450269,
+        "std": 0.09574268171597147,
+        "same_sign_in_all_folds": true
+      },
+      "age": {
+        "mean": -0.009782361313561866,
+        "std": 0.07307041460754424,
+        "same_sign_in_all_folds": false
+      },
+      "height_cm": {
+        "mean": 0.017945910280749218,
+        "std": 0.08240965100425775,
+        "same_sign_in_all_folds": false
+      },
+      "weight_kg": {
+        "mean": 0.11949041846200216,
+        "std": 0.08990973507750544,
+        "same_sign_in_all_folds": true
+      },
+      "right_footed": {
+        "mean": 0.07327114116895656,
+        "std": 0.09623449524240212,
+        "same_sign_in_all_folds": false
+      },
+      "weak_foot": {
+        "mean": -0.054384022851108806,
+        "std": 0.02723931207620374,
+        "same_sign_in_all_folds": true
+      },
+      "skill_moves": {
+        "mean": 0.22720851212976156,
+        "std": 0.02732917567531584,
+        "same_sign_in_all_folds": true
+      }
+    }
+  }
+}
