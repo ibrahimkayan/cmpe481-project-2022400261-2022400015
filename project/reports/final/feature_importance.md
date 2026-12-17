@@ -1,6 +1,6 @@
 # Feature importance in the final presentation
 
-Slides 12 and 13 use the six classifiers from the progress comparison. Tabular ResNet was added later. The tables below preserve the aggregate values from the PowerPoint slide notes and the precision recorded there. [Final presentation PDF](../../CMPE481_Final_Presentation.pdf)
+Slides 12 and 13 use the six classifiers from the progress comparison. Tabular ResNet was added later. The tables below preserve the aggregate values from the PowerPoint slide notes and the precision recorded there. [Final presentation PDF](../../../CMPE481_Final_Presentation.pdf)
 
 ## How the drops were measured
 
