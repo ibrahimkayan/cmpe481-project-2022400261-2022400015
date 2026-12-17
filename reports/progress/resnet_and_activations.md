@@ -3,9 +3,9 @@
 This note collects what is needed to update the progress slides. It covers two additions:
 
 1. A short explanation of the activation functions in our neural networks.
-2. A seventh method, a **tabular ResNet**, trained with exactly the same protocol as the MLP.
+2. A seventh method, a **tabular ResNet**, evaluated with the same development folds and test split as the MLP.
 
-Slide numbers refer to `CMPE481_Progress_Presentation.pdf` (17 slides). Every number below comes from the files linked in [Section 5](#5-files).
+Slide numbers in these planning notes refer to the 17-slide progress deck. The final materials use the current slide order and comparison. [Final presentation](../final/CMPE481_Final_Presentation.pdf) · [Seven-method evaluation](../final/seven_method_evaluation.md)
 
 ---
 
@@ -21,10 +21,10 @@ The code is in [models/mlp/classifier.py](../../models/mlp/classifier.py).
 
 **Why ReLU**
 - It is cheap to compute.
-- Its gradient is exactly 1 for positive inputs, so the learning signal does not shrink as it flows back through the layers (no vanishing gradient for active units).
+- Its derivative is 1 for positive inputs, so the activation itself preserves the gradient on that branch.
 - Negative inputs give exact zeros, so only part of the network is active for each player.
 - A ReLU network is piecewise linear: it splits the input space into many regions and fits a linear rule in each. This is why its boundary is more flexible than logistic regression.
-- Known risk: a "dead" unit that only receives negative inputs outputs 0 and stops learning. A small learning rate (0.0003) and dropout keep this under control.
+- A unit that consistently receives negative inputs can stop receiving a gradient through ReLU.
 
 The other two networks also build on ReLU. The ResNet below uses ReLU inside its blocks. The FT-Transformer's feed-forward block uses **ReGLU**, a gated variant in which one half of the values is multiplied by the ReLU of the other half ([models/ft_transformer/classifier.py](../../models/ft_transformer/classifier.py)).
 
@@ -36,11 +36,11 @@ The other two networks also build on ReLU. The ResNet below uses ReLU inside its
 | Output range | 0 to 1 | −1 to 1 |
 | Zero-centered | No | Yes |
 | Largest gradient | 0.25 | 1 |
-| Main problem | Saturates: for large \|z\| the gradient is almost 0 | Also saturates, but less than sigmoid |
+| Main problem | Saturates: for large \|z\| the gradient is almost 0 | Also saturates at large input magnitudes |
 | Typical use today | Binary outputs, gates | Recurrent networks (LSTM, GRU) |
 
-- **Sigmoid** squashes any value into 0–1. It was the classic hidden-layer activation. In deep networks the gradient shrinks at every layer (by at most 0.25 per layer), so early layers learn very slowly. Softmax is its multi-class generalization: with two classes, softmax reduces to sigmoid.
-- **Tanh** is a shifted and stretched sigmoid with outputs between −1 and 1. Its outputs are zero-centered and its gradient is larger, so it usually trains faster than sigmoid. It still saturates for large inputs.
+- **Sigmoid** squashes any value into 0–1. It was the classic hidden-layer activation. The derivative contributes a factor of at most 0.25 during backpropagation, and near saturation that factor approaches zero. For two classes, softmax gives the sigmoid of the difference between the two class scores.
+- **Tanh** is a shifted and stretched sigmoid with outputs between −1 and 1. Its outputs are zero-centered and its derivative is 1 at zero. Its derivative approaches zero for large input magnitudes.
 
 ---
 
@@ -58,12 +58,12 @@ A CNN assumes local structure, such as neighbouring pixels. Our 35 inputs have n
 ResNet block:  x + Dropout2( Dense(width)( Dropout1( ReLU( Dense(width x factor)( BatchNorm(x) )))))
 ```
 
-- **Skip connection (x + ...):** each block adds its output to its input, so it only has to learn a *correction*. This is what lets deeper stacks train as stably as a shallow MLP.
+- **Skip connection (x + ...):** each block adds its output to its input, so it only has to learn a *correction*. The shortcut carries the input forward and provides a direct path for gradients.
 - **Batch normalization** rescales the values inside the network at every step, which also stabilizes training.
 
 ### Training and search
 
-Training is identical to the MLP:
+ResNet and MLP use the same outer evaluation splits and inner early-stopping split.
 - Adam optimizer, cross-entropy loss and balanced class weights.
 - Early stopping on a stratified 10% of each training fold, with patience 15.
 - The same five folds, the same macro-F1 selection rule and the same batched search with a frozen plan.
@@ -82,7 +82,7 @@ The search ran **20 configurations in 41 minutes**: 4 starting architectures, th
 ### What the search showed
 
 - **Bigger was not better.** The smallest starting network scored highest and the widest scored lowest.
-- **The ResNet overfits fast.** The early-stopping loss reaches its minimum around epochs 8–12 and then rises: in fold 1 it goes from 0.72 to 0.87. The selected epochs were 8–36, with a mean of 19.4. The MLP kept a flat loss for about 80 epochs and stopped at epochs 40–65. The winning change, a lower learning rate, slows this overfitting down.
+- **The ResNet overfits fast.** The early-stopping loss reaches its minimum around epochs 8–12 and then rises: in fold 1 it goes from 0.72 to 0.87. The selected epochs were 8–36, with a mean of 19.4. The MLP kept a flat loss for about 80 epochs and stopped at epochs 40–65. The selected lower-learning-rate configuration achieved the best development macro-F1.
 - **The fold scores vary more** (SD 0.013, against 0.011 for the MLP and 0.005 for logistic regression).
 - **Uniform class weights** gave the highest CV accuracy of the search (74.7%) but a lower macro-F1 (0.6040). This is the same trade-off we saw in logistic regression.
 
@@ -107,7 +107,7 @@ The first six rows are from [six_method_evaluation.md](six_method_evaluation.md)
 - The ResNet is **5th of 7 in CV** and ties Random Forest on the test set: 0.61380 against 0.61383.
 - All seven test scores lie between 0.606 and 0.622. XGBoost still leads, and the slide 7 sentence ("RBF SVM and MLP were within 0.004 test macro-F1") still holds.
 
-**Test-set note.** The ResNet was added after the six held-out results were known. Its settings were chosen on the development folds only, and the test set was scored once with a guard against a second run. When we resample the test players (1,000 bootstrap samples), the ResNet's test macro-F1 varies with an SD of about 0.010, with a 95% interval of 0.594–0.633. Differences of one hundredth between methods are within this noise.
+**Test-set note.** The ResNet was added after the six held-out results were known. Its settings were chosen on the development folds only, and the test set was scored once with a guard against a second run. When we resample the test players (1,000 bootstrap samples), the ResNet's test macro-F1 varies with an SD of about 0.010, with a 95% interval of 0.594–0.633. This interval describes the ResNet score on its own. Comparisons between methods require paired differences on the same resampled players.
 
 ### Per-position test F1 (ResNet column for slide 9, in the slide's row order)
 

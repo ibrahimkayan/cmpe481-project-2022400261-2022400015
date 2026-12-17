@@ -98,11 +98,15 @@ The shared branch contains all seven model implementations, development records,
 
 ## Final results and presentation materials
 
-The [seven-method evaluation](reports/final/seven_method_evaluation.md) and [comparison CSV](reports/final/seven_method_comparison.csv)
-add Tabular ResNet to the shared test comparison. The command below regenerates them from the saved predictions after the dataset quick start.
+- [Final presentation (PDF)](reports/final/CMPE481_Final_Presentation.pdf)
+- [Seven-method evaluation](reports/final/seven_method_evaluation.md) and [comparison CSV](reports/final/seven_method_comparison.csv)
+- [Feature-importance tables and methodology from slides 12–13](reports/final/feature_importance.md)
 
-```
-python -m models.project_evaluation_report --final
+After the dataset quick start, install the reporting dependencies and regenerate the seven-method evaluation from the saved predictions.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-eda.txt
+.\.venv\Scripts\python.exe -m models.project_evaluation_report --final
 ```
 
 Tabular ResNet's [classifier](models/resnet/classifier.py), [frozen search plan](results/resnet/final_search/search_plan.json),
@@ -121,4 +125,4 @@ Install the optional dependencies for the methods you want to run.
 - [Random Forest reporting](requirements-eda.txt) and [XGBoost](requirements-xgboost.txt)
 - [MLP](requirements-mlp.txt), [FT-Transformer](requirements-ft-transformer.txt), and [Tabular ResNet](requirements-resnet.txt)
 
-Regenerate the six-method progress comparison from the saved test records with `python -m models.project_evaluation_report` in the project environment after preparing the audited dataset.
+With the reporting dependencies installed, regenerate the six-method progress comparison from the saved test records with `python -m models.project_evaluation_report` in the project environment after preparing the audited dataset.
