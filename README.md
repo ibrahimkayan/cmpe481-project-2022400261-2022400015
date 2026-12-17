@@ -4,7 +4,7 @@ Term project by İbrahim Kayan and Muhammet Sami Çakmak. The task is to predict
 
 ## Quick start
 
-Clone the private repository after accepting the GitHub invitation. On Windows, run the following commands in PowerShell.
+On Windows, clone the repository and run the setup commands in PowerShell.
 
 ```powershell
 git clone https://github.com/ibrahimkayan/cmpe481-project-2022400261-2022400015.git
