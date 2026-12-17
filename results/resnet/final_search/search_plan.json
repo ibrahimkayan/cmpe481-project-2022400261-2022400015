@@ -1,0 +1,803 @@
+{
+  "model": "Keras tabular ResNet",
+  "anchor": "base",
+  "selection_rule": "highest mean validation macro-F1; earliest configuration wins an exact tie",
+  "batch_size": 8,
+  "minimum_two_batch_gain": 0.003,
+  "total_configuration_cap": 50,
+  "reserve_seed": 481,
+  "candidates": [
+    {
+      "configuration": "small",
+      "stage": "initial",
+      "batch": 0,
+      "description": "Starting architecture 'small'",
+      "settings": {
+        "hidden_factor": 2,
+        "residual_dropout": 0.0,
+        "batch_size": 64,
+        "l2": 0.0,
+        "early_stopping": "macro_f1",
+        "class_weight": "balanced",
+        "width": 64,
+        "blocks": 1,
+        "dropout": 0.2,
+        "learning_rate": 0.001
+      }
+    },
+    {
+      "configuration": "base",
+      "stage": "initial",
+      "batch": 0,
+      "description": "Starting architecture 'base'",
+      "settings": {
+        "hidden_factor": 2,
+        "residual_dropout": 0.0,
+        "batch_size": 64,
+        "l2": 0.0,
+        "early_stopping": "macro_f1",
+        "class_weight": "balanced",
+        "width": 128,
+        "blocks": 2,
+        "dropout": 0.2,
+        "learning_rate": 0.001
+      }
+    },
+    {
+      "configuration": "deep",
+      "stage": "initial",
+      "batch": 0,
+      "description": "Starting architecture 'deep'",
+      "settings": {
+        "hidden_factor": 2,
+        "residual_dropout": 0.0,
+        "batch_size": 64,
+        "l2": 0.0,
+        "early_stopping": "macro_f1",
+        "class_weight": "balanced",
+        "width": 128,
+        "blocks": 4,
+        "dropout": 0.2,
+        "learning_rate": 0.001
+      }
+    },
+    {
+      "configuration": "wide",
+      "stage": "initial",
+      "batch": 0,
+      "description": "Starting architecture 'wide'",
+      "settings": {
+        "hidden_factor": 2,
+        "residual_dropout": 0.0,
+        "batch_size": 64,
+        "l2": 0.0,
+        "early_stopping": "macro_f1",
+        "class_weight": "balanced",
+        "width": 256,
+        "blocks": 2,
+        "dropout": 0.2,
+        "learning_rate": 0.001
+      }
+    },
+    {
+      "configuration": "search_01",
+      "stage": "search",
+      "batch": 1,
+      "description": "Learning rate 0.0003",
+      "settings": {
+        "hidden_factor": 2,
+        "residual_dropout": 0.0,
+        "batch_size": 64,
+        "l2": 0.0,
+        "early_stopping": "macro_f1",
+        "class_weight": "balanced",
+        "width": 128,
+        "blocks": 2,
+        "dropout": 0.2,
+        "learning_rate": 0.0003
+      }
+    },
+    {
+      "configuration": "search_02",
+      "stage": "search",
+      "batch": 1,
+      "description": "Learning rate 0.003",
+      "settings": {
+        "hidden_factor": 2,
+        "residual_dropout": 0.0,
+        "batch_size": 64,
+        "l2": 0.0,
+        "early_stopping": "macro_f1",
+        "class_weight": "balanced",
+        "width": 128,
+        "blocks": 2,
+        "dropout": 0.2,
+        "learning_rate": 0.003
+      }
+    },
+    {
+      "configuration": "search_03",
+      "stage": "search",
+      "batch": 1,
+      "description": "Batch size 32",
+      "settings": {
+        "hidden_factor": 2,
+        "residual_dropout": 0.0,
+        "batch_size": 32,
+        "l2": 0.0,
+        "early_stopping": "macro_f1",
+        "class_weight": "balanced",
+        "width": 128,
+        "blocks": 2,
+        "dropout": 0.2,
+        "learning_rate": 0.001
+      }
+    },
+    {
+      "configuration": "search_04",
+      "stage": "search",
+      "batch": 1,
+      "description": "Batch size 128",
+      "settings": {
+        "hidden_factor": 2,
+        "residual_dropout": 0.0,
+        "batch_size": 128,
+        "l2": 0.0,
+        "early_stopping": "macro_f1",
+        "class_weight": "balanced",
+        "width": 128,
+        "blocks": 2,
+        "dropout": 0.2,
+        "learning_rate": 0.001
+      }
+    },
+    {
+      "configuration": "search_05",
+      "stage": "search",
+      "batch": 1,
+      "description": "Dropout 0.1",
+      "settings": {
+        "hidden_factor": 2,
+        "residual_dropout": 0.0,
+        "batch_size": 64,
+        "l2": 0.0,
+        "early_stopping": "macro_f1",
+        "class_weight": "balanced",
+        "width": 128,
+        "blocks": 2,
+        "dropout": 0.1,
+        "learning_rate": 0.001
+      }
+    },
+    {
+      "configuration": "search_06",
+      "stage": "search",
+      "batch": 1,
+      "description": "Dropout 0.3",
+      "settings": {
+        "hidden_factor": 2,
+        "residual_dropout": 0.0,
+        "batch_size": 64,
+        "l2": 0.0,
+        "early_stopping": "macro_f1",
+        "class_weight": "balanced",
+        "width": 128,
+        "blocks": 2,
+        "dropout": 0.3,
+        "learning_rate": 0.001
+      }
+    },
+    {
+      "configuration": "search_07",
+      "stage": "search",
+      "batch": 1,
+      "description": "Residual dropout 0.1",
+      "settings": {
+        "hidden_factor": 2,
+        "residual_dropout": 0.1,
+        "batch_size": 64,
+        "l2": 0.0,
+        "early_stopping": "macro_f1",
+        "class_weight": "balanced",
+        "width": 128,
+        "blocks": 2,
+        "dropout": 0.2,
+        "learning_rate": 0.001
+      }
+    },
+    {
+      "configuration": "search_08",
+      "stage": "search",
+      "batch": 1,
+      "description": "Early stopping on holdout loss",
+      "settings": {
+        "hidden_factor": 2,
+        "residual_dropout": 0.0,
+        "batch_size": 64,
+        "l2": 0.0,
+        "early_stopping": "val_loss",
+        "class_weight": "balanced",
+        "width": 128,
+        "blocks": 2,
+        "dropout": 0.2,
+        "learning_rate": 0.001
+      }
+    },
+    {
+      "configuration": "search_09",
+      "stage": "search",
+      "batch": 2,
+      "description": "Learning rate 0.0003, batch size 32",
+      "settings": {
+        "hidden_factor": 2,
+        "residual_dropout": 0.0,
+        "batch_size": 32,
+        "l2": 0.0,
+        "early_stopping": "macro_f1",
+        "class_weight": "balanced",
+        "width": 128,
+        "blocks": 2,
+        "dropout": 0.2,
+        "learning_rate": 0.0003
+      }
+    },
+    {
+      "configuration": "search_10",
+      "stage": "search",
+      "batch": 2,
+      "description": "Learning rate 0.003, batch size 128",
+      "settings": {
+        "hidden_factor": 2,
+        "residual_dropout": 0.0,
+        "batch_size": 128,
+        "l2": 0.0,
+        "early_stopping": "macro_f1",
+        "class_weight": "balanced",
+        "width": 128,
+        "blocks": 2,
+        "dropout": 0.2,
+        "learning_rate": 0.003
+      }
+    },
+    {
+      "configuration": "search_11",
+      "stage": "search",
+      "batch": 2,
+      "description": "Width 256, dropout 0.3",
+      "settings": {
+        "hidden_factor": 2,
+        "residual_dropout": 0.0,
+        "batch_size": 64,
+        "l2": 0.0,
+        "early_stopping": "macro_f1",
+        "class_weight": "balanced",
+        "width": 256,
+        "blocks": 2,
+        "dropout": 0.3,
+        "learning_rate": 0.001
+      }
+    },
+    {
+      "configuration": "search_12",
+      "stage": "search",
+      "batch": 2,
+      "description": "Four blocks, residual dropout 0.1",
+      "settings": {
+        "hidden_factor": 2,
+        "residual_dropout": 0.1,
+        "batch_size": 64,
+        "l2": 0.0,
+        "early_stopping": "macro_f1",
+        "class_weight": "balanced",
+        "width": 128,
+        "blocks": 4,
+        "dropout": 0.2,
+        "learning_rate": 0.001
+      }
+    },
+    {
+      "configuration": "search_13",
+      "stage": "search",
+      "batch": 2,
+      "description": "L2 1e-4, dropout 0.1",
+      "settings": {
+        "hidden_factor": 2,
+        "residual_dropout": 0.0,
+        "batch_size": 64,
+        "l2": 0.0001,
+        "early_stopping": "macro_f1",
+        "class_weight": "balanced",
+        "width": 128,
+        "blocks": 2,
+        "dropout": 0.1,
+        "learning_rate": 0.001
+      }
+    },
+    {
+      "configuration": "search_14",
+      "stage": "search",
+      "batch": 2,
+      "description": "Hidden factor 1, early stopping on holdout loss",
+      "settings": {
+        "hidden_factor": 1,
+        "residual_dropout": 0.0,
+        "batch_size": 64,
+        "l2": 0.0,
+        "early_stopping": "val_loss",
+        "class_weight": "balanced",
+        "width": 128,
+        "blocks": 2,
+        "dropout": 0.2,
+        "learning_rate": 0.001
+      }
+    },
+    {
+      "configuration": "search_15",
+      "stage": "search",
+      "batch": 2,
+      "description": "Hidden factor 4, dropout 0.3",
+      "settings": {
+        "hidden_factor": 4,
+        "residual_dropout": 0.0,
+        "batch_size": 64,
+        "l2": 0.0,
+        "early_stopping": "macro_f1",
+        "class_weight": "balanced",
+        "width": 128,
+        "blocks": 2,
+        "dropout": 0.3,
+        "learning_rate": 0.001
+      }
+    },
+    {
+      "configuration": "search_16",
+      "stage": "search",
+      "batch": 2,
+      "description": "Uniform class weights",
+      "settings": {
+        "hidden_factor": 2,
+        "residual_dropout": 0.0,
+        "batch_size": 64,
+        "l2": 0.0,
+        "early_stopping": "macro_f1",
+        "class_weight": null,
+        "width": 128,
+        "blocks": 2,
+        "dropout": 0.2,
+        "learning_rate": 0.001
+      }
+    },
+    {
+      "configuration": "search_17",
+      "stage": "search",
+      "batch": 3,
+      "description": "Reserve combination",
+      "settings": {
+        "hidden_factor": 2,
+        "residual_dropout": 0.0,
+        "batch_size": 32,
+        "l2": 0.0,
+        "early_stopping": "macro_f1",
+        "class_weight": "balanced",
+        "width": 256,
+        "blocks": 2,
+        "dropout": 0.1,
+        "learning_rate": 0.0003
+      }
+    },
+    {
+      "configuration": "search_18",
+      "stage": "search",
+      "batch": 3,
+      "description": "Reserve combination",
+      "settings": {
+        "hidden_factor": 2,
+        "residual_dropout": 0.0,
+        "batch_size": 32,
+        "l2": 0.0001,
+        "early_stopping": "val_loss",
+        "class_weight": "balanced",
+        "width": 64,
+        "blocks": 2,
+        "dropout": 0.1,
+        "learning_rate": 0.001
+      }
+    },
+    {
+      "configuration": "search_19",
+      "stage": "search",
+      "batch": 3,
+      "description": "Reserve combination",
+      "settings": {
+        "hidden_factor": 2,
+        "residual_dropout": 0.0,
+        "batch_size": 64,
+        "l2": 0.0001,
+        "early_stopping": "macro_f1",
+        "class_weight": "balanced",
+        "width": 64,
+        "blocks": 4,
+        "dropout": 0.3,
+        "learning_rate": 0.001
+      }
+    },
+    {
+      "configuration": "search_20",
+      "stage": "search",
+      "batch": 3,
+      "description": "Reserve combination",
+      "settings": {
+        "hidden_factor": 2,
+        "residual_dropout": 0.1,
+        "batch_size": 128,
+        "l2": 0.0,
+        "early_stopping": "macro_f1",
+        "class_weight": "balanced",
+        "width": 64,
+        "blocks": 2,
+        "dropout": 0.2,
+        "learning_rate": 0.001
+      }
+    },
+    {
+      "configuration": "search_21",
+      "stage": "search",
+      "batch": 3,
+      "description": "Reserve combination",
+      "settings": {
+        "hidden_factor": 1,
+        "residual_dropout": 0.0,
+        "batch_size": 32,
+        "l2": 0.0001,
+        "early_stopping": "val_loss",
+        "class_weight": "balanced",
+        "width": 128,
+        "blocks": 4,
+        "dropout": 0.2,
+        "learning_rate": 0.0003
+      }
+    },
+    {
+      "configuration": "search_22",
+      "stage": "search",
+      "batch": 3,
+      "description": "Reserve combination",
+      "settings": {
+        "hidden_factor": 2,
+        "residual_dropout": 0.1,
+        "batch_size": 32,
+        "l2": 0.0001,
+        "early_stopping": "val_loss",
+        "class_weight": "balanced",
+        "width": 128,
+        "blocks": 2,
+        "dropout": 0.1,
+        "learning_rate": 0.003
+      }
+    },
+    {
+      "configuration": "search_23",
+      "stage": "search",
+      "batch": 3,
+      "description": "Reserve combination",
+      "settings": {
+        "hidden_factor": 1,
+        "residual_dropout": 0.1,
+        "batch_size": 128,
+        "l2": 0.0,
+        "early_stopping": "val_loss",
+        "class_weight": "balanced",
+        "width": 128,
+        "blocks": 4,
+        "dropout": 0.3,
+        "learning_rate": 0.0003
+      }
+    },
+    {
+      "configuration": "search_24",
+      "stage": "search",
+      "batch": 3,
+      "description": "Reserve combination",
+      "settings": {
+        "hidden_factor": 1,
+        "residual_dropout": 0.1,
+        "batch_size": 32,
+        "l2": 0.0,
+        "early_stopping": "macro_f1",
+        "class_weight": "balanced",
+        "width": 256,
+        "blocks": 4,
+        "dropout": 0.1,
+        "learning_rate": 0.0003
+      }
+    },
+    {
+      "configuration": "search_25",
+      "stage": "search",
+      "batch": 4,
+      "description": "Reserve combination",
+      "settings": {
+        "hidden_factor": 1,
+        "residual_dropout": 0.0,
+        "batch_size": 32,
+        "l2": 0.0,
+        "early_stopping": "val_loss",
+        "class_weight": "balanced",
+        "width": 256,
+        "blocks": 4,
+        "dropout": 0.3,
+        "learning_rate": 0.001
+      }
+    },
+    {
+      "configuration": "search_26",
+      "stage": "search",
+      "batch": 4,
+      "description": "Reserve combination",
+      "settings": {
+        "hidden_factor": 2,
+        "residual_dropout": 0.0,
+        "batch_size": 128,
+        "l2": 0.0,
+        "early_stopping": "macro_f1",
+        "class_weight": "balanced",
+        "width": 128,
+        "blocks": 2,
+        "dropout": 0.2,
+        "learning_rate": 0.0003
+      }
+    },
+    {
+      "configuration": "search_27",
+      "stage": "search",
+      "batch": 4,
+      "description": "Reserve combination",
+      "settings": {
+        "hidden_factor": 2,
+        "residual_dropout": 0.1,
+        "batch_size": 64,
+        "l2": 0.0,
+        "early_stopping": "macro_f1",
+        "class_weight": "balanced",
+        "width": 128,
+        "blocks": 2,
+        "dropout": 0.3,
+        "learning_rate": 0.001
+      }
+    },
+    {
+      "configuration": "search_28",
+      "stage": "search",
+      "batch": 4,
+      "description": "Reserve combination",
+      "settings": {
+        "hidden_factor": 1,
+        "residual_dropout": 0.0,
+        "batch_size": 64,
+        "l2": 0.0,
+        "early_stopping": "val_loss",
+        "class_weight": "balanced",
+        "width": 64,
+        "blocks": 2,
+        "dropout": 0.2,
+        "learning_rate": 0.0003
+      }
+    },
+    {
+      "configuration": "search_29",
+      "stage": "search",
+      "batch": 4,
+      "description": "Reserve combination",
+      "settings": {
+        "hidden_factor": 2,
+        "residual_dropout": 0.0,
+        "batch_size": 32,
+        "l2": 0.0,
+        "early_stopping": "val_loss",
+        "class_weight": "balanced",
+        "width": 128,
+        "blocks": 4,
+        "dropout": 0.3,
+        "learning_rate": 0.003
+      }
+    },
+    {
+      "configuration": "search_30",
+      "stage": "search",
+      "batch": 4,
+      "description": "Reserve combination",
+      "settings": {
+        "hidden_factor": 2,
+        "residual_dropout": 0.1,
+        "batch_size": 32,
+        "l2": 0.0,
+        "early_stopping": "val_loss",
+        "class_weight": "balanced",
+        "width": 128,
+        "blocks": 4,
+        "dropout": 0.1,
+        "learning_rate": 0.003
+      }
+    },
+    {
+      "configuration": "search_31",
+      "stage": "search",
+      "batch": 4,
+      "description": "Reserve combination",
+      "settings": {
+        "hidden_factor": 1,
+        "residual_dropout": 0.0,
+        "batch_size": 64,
+        "l2": 0.0001,
+        "early_stopping": "macro_f1",
+        "class_weight": "balanced",
+        "width": 64,
+        "blocks": 4,
+        "dropout": 0.2,
+        "learning_rate": 0.001
+      }
+    },
+    {
+      "configuration": "search_32",
+      "stage": "search",
+      "batch": 4,
+      "description": "Reserve combination",
+      "settings": {
+        "hidden_factor": 2,
+        "residual_dropout": 0.0,
+        "batch_size": 32,
+        "l2": 0.0001,
+        "early_stopping": "val_loss",
+        "class_weight": "balanced",
+        "width": 256,
+        "blocks": 4,
+        "dropout": 0.2,
+        "learning_rate": 0.001
+      }
+    },
+    {
+      "configuration": "search_33",
+      "stage": "search",
+      "batch": 5,
+      "description": "Reserve combination",
+      "settings": {
+        "hidden_factor": 2,
+        "residual_dropout": 0.0,
+        "batch_size": 32,
+        "l2": 0.0001,
+        "early_stopping": "val_loss",
+        "class_weight": "balanced",
+        "width": 64,
+        "blocks": 1,
+        "dropout": 0.1,
+        "learning_rate": 0.003
+      }
+    },
+    {
+      "configuration": "search_34",
+      "stage": "search",
+      "batch": 5,
+      "description": "Reserve combination",
+      "settings": {
+        "hidden_factor": 2,
+        "residual_dropout": 0.1,
+        "batch_size": 32,
+        "l2": 0.0001,
+        "early_stopping": "val_loss",
+        "class_weight": "balanced",
+        "width": 128,
+        "blocks": 2,
+        "dropout": 0.3,
+        "learning_rate": 0.0003
+      }
+    },
+    {
+      "configuration": "search_35",
+      "stage": "search",
+      "batch": 5,
+      "description": "Reserve combination",
+      "settings": {
+        "hidden_factor": 2,
+        "residual_dropout": 0.1,
+        "batch_size": 64,
+        "l2": 0.0001,
+        "early_stopping": "macro_f1",
+        "class_weight": "balanced",
+        "width": 64,
+        "blocks": 4,
+        "dropout": 0.1,
+        "learning_rate": 0.0003
+      }
+    },
+    {
+      "configuration": "search_36",
+      "stage": "search",
+      "batch": 5,
+      "description": "Reserve combination",
+      "settings": {
+        "hidden_factor": 1,
+        "residual_dropout": 0.1,
+        "batch_size": 64,
+        "l2": 0.0,
+        "early_stopping": "val_loss",
+        "class_weight": "balanced",
+        "width": 128,
+        "blocks": 2,
+        "dropout": 0.2,
+        "learning_rate": 0.0003
+      }
+    },
+    {
+      "configuration": "search_37",
+      "stage": "search",
+      "batch": 5,
+      "description": "Reserve combination",
+      "settings": {
+        "hidden_factor": 2,
+        "residual_dropout": 0.1,
+        "batch_size": 128,
+        "l2": 0.0,
+        "early_stopping": "macro_f1",
+        "class_weight": "balanced",
+        "width": 256,
+        "blocks": 1,
+        "dropout": 0.2,
+        "learning_rate": 0.001
+      }
+    },
+    {
+      "configuration": "search_38",
+      "stage": "search",
+      "batch": 5,
+      "description": "Reserve combination",
+      "settings": {
+        "hidden_factor": 2,
+        "residual_dropout": 0.1,
+        "batch_size": 32,
+        "l2": 0.0001,
+        "early_stopping": "macro_f1",
+        "class_weight": "balanced",
+        "width": 64,
+        "blocks": 4,
+        "dropout": 0.3,
+        "learning_rate": 0.001
+      }
+    },
+    {
+      "configuration": "search_39",
+      "stage": "search",
+      "batch": 5,
+      "description": "Reserve combination",
+      "settings": {
+        "hidden_factor": 1,
+        "residual_dropout": 0.0,
+        "batch_size": 64,
+        "l2": 0.0001,
+        "early_stopping": "macro_f1",
+        "class_weight": "balanced",
+        "width": 64,
+        "blocks": 4,
+        "dropout": 0.3,
+        "learning_rate": 0.0003
+      }
+    },
+    {
+      "configuration": "search_40",
+      "stage": "search",
+      "batch": 5,
+      "description": "Reserve combination",
+      "settings": {
+        "hidden_factor": 2,
+        "residual_dropout": 0.0,
+        "batch_size": 32,
+        "l2": 0.0,
+        "early_stopping": "macro_f1",
+        "class_weight": "balanced",
+        "width": 128,
+        "blocks": 4,
+        "dropout": 0.3,
+        "learning_rate": 0.003
+      }
+    }
+  ]
+}
