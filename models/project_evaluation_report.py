@@ -1,5 +1,6 @@
-"""Build one comparison from the six committed validation and holdout records."""
+"""Build a comparison from saved development and holdout records."""
 
+import argparse
 from csv import DictWriter
 import math
 from statistics import mean, stdev
@@ -26,6 +27,8 @@ REPLAY_MODELS = {
     "svm": ("tuning/comparison.json",),
     "mlp": ("final_search/comparison.json",),
 }
+SEARCH_RECORDS = {**REPLAY_MODELS, "resnet": ("final_search/comparison.json",)}
+NEURAL_SEARCH_MODELS = {"mlp", "resnet"}
 
 
 def checked_matrix(metrics, expected):
@@ -53,11 +56,18 @@ def checked_matrix(metrics, expected):
 
 
 def selection_revision(model, folder, metrics):
-    if model in REPLAY_MODELS:
-        records = [(path, read_json(folder / path)) for path in REPLAY_MODELS[model]]
+    if model in SEARCH_RECORDS:
+        records = [(path, read_json(folder / path)) for path in SEARCH_RECORDS[model]]
         trials = []
         for path, record in records:
-            candidates = record["trials"] if model == "mlp" else record["results"]
+            candidates = record["trials"] if model in NEURAL_SEARCH_MODELS else record["results"]
+            if model == "resnet":
+                planned = read_json(folder / "final_search/search_plan.json")["candidates"]
+                if len(candidates) > len(planned) or any(
+                    any(candidate[key] != value for key, value in specification.items())
+                    for candidate, specification in zip(candidates, planned)
+                ):
+                    raise ValueError("ResNet trial records differ from the frozen search plan")
             for candidate in candidates:
                 folds = candidate["folds"]
                 if [entry["fold"] for entry in folds] != list(range(1, 6)):
@@ -69,13 +79,13 @@ def selection_revision(model, folder, metrics):
                         raise ValueError(f"{model} recorded validation summaries fail the fold check")
                 trials.append((candidate, record, path))
         selected, record, path = max(trials, key=lambda entry: entry[0]["macro_f1"]["mean"])
-        if model == "mlp":
+        if model in NEURAL_SEARCH_MODELS:
             configuration = selected["configuration"]
             if (not record["complete"] or configuration != record["selected_configuration"]
                     or configuration != metrics["configuration"]
                     or selected["settings"] != metrics["settings"]
                     or selected["settings"] != record["selected_settings"]):
-                raise ValueError("MLP test did not use the selected development settings")
+                raise ValueError(f"{model} test did not use the selected development settings")
         else:
             if selected["C"] != record["best_C"] or metrics["C"] != selected["C"]:
                 raise ValueError(f"{model} test did not use the selected regularization")
@@ -109,35 +119,47 @@ def selection_revision(model, folder, metrics):
 
 def read_evaluation(model, folder, original_path, expected, data_hash, split_hash, configuration, validation_path):
     held_out = original_path.parent
-    if model not in REPLAY_MODELS:
+    if model not in SEARCH_RECORDS:
         _, metrics, predictions, matrix = verify_test_record(model, folder, expected, data_hash, split_hash)
         return held_out, metrics, predictions, matrix
 
-    directory = held_out / "replay"
-    metrics = read_json(directory / "metrics.json")
     fingerprints = {
-        "model": model,
-        "evaluation": "shared_held_out_replay",
         "configuration": configuration,
-        "published_metrics_sha256": fingerprint(original_path),
-        "validation_record_sha256": fingerprint(PROJECT / validation_path),
         "prepared_data_sha256": data_hash,
         "shared_split_sha256": split_hash,
         "test_players": len(expected),
     }
+    selection_hash = fingerprint(PROJECT / validation_path)
+    if model == "resnet":
+        directory = held_out
+        fingerprints.update({
+            "model": "Keras tabular ResNet",
+            "evaluation": "shared_held_out_test",
+            "selection_record_sha256": selection_hash,
+            "development_players": 13736,
+        })
+    else:
+        directory = held_out / "replay"
+        fingerprints.update({
+            "model": model,
+            "evaluation": "shared_held_out_replay",
+            "published_metrics_sha256": fingerprint(original_path),
+            "validation_record_sha256": selection_hash,
+        })
+    metrics = read_json(directory / "metrics.json")
     if any(metrics[key] != value for key, value in fingerprints.items()):
-        raise ValueError(f"{model} replay provenance is inconsistent")
+        raise ValueError(f"{model} held-out provenance is inconsistent")
     predictions = pd.read_csv(directory / "predictions.csv")
     if (list(predictions) != ["player_id", "actual_position", "predicted_position"]
             or not predictions[["player_id", "actual_position"]].equals(expected)):
-        raise ValueError(f"{model} replay does not match the canonical test assignments")
+        raise ValueError(f"{model} predictions do not match the canonical test assignments")
     scores = evaluate_predictions(predictions["actual_position"], predictions["predicted_position"])
     if any(metrics[key] != value for key, value in scores.items()):
-        raise ValueError(f"{model} replay metrics disagree with saved predictions")
+        raise ValueError(f"{model} held-out metrics disagree with saved predictions")
     return directory, metrics, predictions, checked_matrix(metrics, expected)
 
 
-def method_summary(model, name, expected, data_hash, split_hash):
+def method_summary(model, name, expected, data_hash, split_hash, *, refresh_replay_artifacts=True):
     folder = PROJECT / "results" / model
     original_path = folder / "held_out/metrics.json"
     original = read_json(original_path)
@@ -148,13 +170,13 @@ def method_summary(model, name, expected, data_hash, split_hash):
     )
 
     archived = read_json(PROJECT / validation_path)
-    if model == "mlp" or model not in REPLAY_MODELS:
-        first = archived["trials"][0]
-    else:
+    if model in REPLAY_MODELS and model not in NEURAL_SEARCH_MODELS:
         first = archived["results"][0]
-    starting_f1 = first["macro_f1"]["mean"] if model in REPLAY_MODELS else first["macro_f1_mean"]
+    else:
+        first = archived["trials"][0]
+    starting_f1 = first["macro_f1"]["mean"] if model in SEARCH_RECORDS else first["macro_f1_mean"]
     roles, wide_errors, wide_matches = diagnostic_rates(predictions, matrix)
-    if directory.name == "replay":
+    if directory.name == "replay" and refresh_replay_artifacts:
         table = pd.DataFrame(metrics["per_class"]).T
         table["support"] = table["support"].astype(int)
         table.to_csv(directory / "per_class_metrics.csv", index_label="position", lineterminator="\n")
@@ -193,14 +215,23 @@ def method_summary(model, name, expected, data_hash, split_hash):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--final", action="store_true", help="include the ResNet and write reports/final")
+    final = parser.parse_args().final
     test = load_test()
     expected = pd.DataFrame({"player_id": test.y.index.to_numpy(), "actual_position": test.y.to_numpy()})
     if len(expected) != 2425 or not expected["player_id"].is_unique:
         raise ValueError("Expected 2,425 canonical test players")
     data_hash, split_hash = fingerprint(OUTPUT_FILE), fingerprint(SPLIT_FILE)
-    rows = [method_summary(*method, expected, data_hash, split_hash) for method in METHODS]
-    output = PROJECT / "reports/progress"
-    with (output / "six_method_comparison.csv").open("w", encoding="utf-8", newline="") as handle:
+    methods = (*METHODS, ("resnet", "Tabular ResNet")) if final else METHODS
+    rows = [
+        method_summary(*method, expected, data_hash, split_hash, refresh_replay_artifacts=not final)
+        for method in methods
+    ]
+    output = PROJECT / "reports" / ("final" if final else "progress")
+    output.mkdir(parents=True, exist_ok=True)
+    prefix = "seven_method" if final else "six_method"
+    with (output / f"{prefix}_comparison.csv").open("w", encoding="utf-8", newline="") as handle:
         writer = DictWriter(handle, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
@@ -245,15 +276,29 @@ def main():
                    f"**{best_accuracy['method']}** led primary accuracy at **{best_accuracy['test_primary_accuracy']:.2%}**.")
     published_best = max(rows, key=lambda row: row["published_test_macro_f1"])
     mlp = next(row for row in rows if row["method"] == "MLP")
-    markdown = f"""# Six-method evaluation
+    count_word = "seven" if final else "six"
+    early_stopping = (
+        "The MLP and Tabular ResNet each use 1,374 development players to choose when to stop training "
+        "and fit their weights on the remaining 12,362."
+        if final else
+        "The MLP uses 1,374 development players to choose when to stop training and fits its weights on the remaining 12,362."
+    )
+    chronology = (
+        "\n\nTabular ResNet was added after the first six test results were known. Its configuration "
+        "was selected on the development folds. The shared test set was then scored with the selected configuration."
+        if final else ""
+    )
+    command_flag = " --final" if final else ""
+    regeneration = "the final tables" if final else "both tables and the replay figures"
+    markdown = f"""# {count_word.title()}-method evaluation
 
-All six methods use the same 35 input features, 12 primary labels, five development folds and **2,425 test players**. Each test row below pairs primary-position scores and any-listed-position scores from the same saved predictions. The MLP uses 1,374 development players to choose when to stop training and fits its weights on the remaining 12,362. The other five test-time fits use all 13,736 development players.
+All {count_word} methods use the same 35 input features, 12 primary labels, five development folds and **2,425 test players**. Each test row below pairs primary-position scores and any-listed-position scores from the same saved predictions. {early_stopping} The other five test-time fits use all 13,736 development players.
 
 | Method | Mean CV macro-F1 | CV fold SD | Test macro-F1 | Primary test accuracy | Any-listed-position hit rate |
 | --- | ---: | ---: | ---: | ---: | ---: |
 {chr(10).join(table)}
 
-In the prediction-backed comparison, {leaders} The CV standard deviation describes variation across the five development folds. The test values come from a single split.
+In the prediction-backed comparison, {leaders} The CV standard deviation describes variation across the five development folds. The test values come from a single split.{chronology}
 
 The any-listed-position hit rate is supplementary. It counts the same single prediction as a hit when it matches the primary role or any recorded alternative. Primary-position metrics use the recorded primary label.
 
@@ -291,9 +336,9 @@ The original logistic regression, RBF SVM and MLP reports contained aggregate te
 
 {chr(10).join(sources)}
 
-The [comparison CSV](six_method_comparison.csv) includes exact scores, counts, settings and source paths. Use {chr(96)}python -m models.project_evaluation_report{chr(96)} to regenerate both tables and the replay figures from the saved predictions.
+The [comparison CSV]({prefix}_comparison.csv) includes exact scores, counts, settings and source paths. Use {chr(96)}python -m models.project_evaluation_report{command_flag}{chr(96)} to regenerate {regeneration} from the saved predictions.
 """
-    (output / "six_method_evaluation.md").write_text(markdown, encoding="utf-8", newline="\n")
+    (output / f"{prefix}_evaluation.md").write_text(markdown, encoding="utf-8", newline="\n")
     for row in rows:
         print(f"{row['method']}: test F1={row['test_macro_f1']:.4f}, "
               f"accuracy={row['test_primary_accuracy']:.2%}, "

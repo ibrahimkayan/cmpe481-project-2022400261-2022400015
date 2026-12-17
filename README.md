@@ -94,9 +94,22 @@ Open the notebook with the `.venv` interpreter in VS Code and run all cells to g
 
 ## Working together
 
-The shared branch contains all six model implementations, development records, and held-out evaluations. The raw download, prepared input table, and Python environment are local. The tracked evaluation predictions, experiment settings, and dependency files document how to reproduce the results.
+The shared branch contains all seven model implementations, development records, and held-out evaluations. The raw download, prepared input table, and Python environment are local. The tracked evaluation predictions, experiment settings, and dependency files document how to reproduce the results.
 
-## Six-method results and presentation materials
+## Final results and presentation materials
+
+The [seven-method evaluation](reports/final/seven_method_evaluation.md) and [comparison CSV](reports/final/seven_method_comparison.csv)
+add Tabular ResNet to the shared test comparison. The command below regenerates them from the saved predictions after the dataset quick start.
+
+```
+python -m models.project_evaluation_report --final
+```
+
+Tabular ResNet's [classifier](models/resnet/classifier.py), [frozen search plan](results/resnet/final_search/search_plan.json),
+[validation results](results/resnet/final_search/comparison.json), and [test predictions](results/resnet/held_out/predictions.csv)
+document the seventh run. The [ResNet and activation notes](reports/progress/resnet_and_activations.md) describe the architecture and search.
+
+## Progress presentation results
 
 The [six-method evaluation](reports/progress/six_method_evaluation.md) compares the shared development and held-out results. Each test row matches its primary-position and any-listed-position metrics to the same saved predictions. The report also preserves the original published scores and explains where a frozen replay differed. The [comparison CSV](reports/progress/six_method_comparison.csv) contains the full-precision values.
 
@@ -106,6 +119,6 @@ Install the optional dependencies for the methods you want to run.
 
 - [Logistic Regression](requirements-logistic-regression.txt) and [RBF SVM](requirements-svm.txt)
 - [Random Forest reporting](requirements-eda.txt) and [XGBoost](requirements-xgboost.txt)
-- [MLP](requirements-mlp.txt) and [FT-Transformer](requirements-ft-transformer.txt)
+- [MLP](requirements-mlp.txt), [FT-Transformer](requirements-ft-transformer.txt), and [Tabular ResNet](requirements-resnet.txt)
 
-Regenerate the comparison from the saved test records with `python -m models.project_evaluation_report` in the project environment after preparing the audited dataset.
+Regenerate the six-method progress comparison from the saved test records with `python -m models.project_evaluation_report` in the project environment after preparing the audited dataset.
