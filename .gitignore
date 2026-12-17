@@ -1,13 +1,4 @@
-# Local Python environment and caches
 .venv/
 __pycache__/
 .ipynb_checkpoints/
-
-# Raw FC 25 data and generated tables
-/Dataset/FIFA25/nyagami-male_players.csv
-/Dataset/prepared/
-
-# Local archive from the proposal and dataset comparison
-/Dataset/FIFA22/
-/Dataset/FIFA25/dataset_comparison.json
-/Presentation/
+/Dataset/prepared/.*_cache/
